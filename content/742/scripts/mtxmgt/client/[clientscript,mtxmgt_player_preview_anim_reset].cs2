@@ -1,0 +1,7 @@
+// 6445
+[clientscript,mtxmgt_player_preview_anim_reset](component $component0, boolean $boolean1, int $int2)
+if ($boolean1 = false) {
+    if_setontimer(interface_1311:com_138, "mtxmgt_player_preview_idle_anim(event_com, $component0, 0, $int2)");
+} else {
+    if_setontimer(interface_1311:com_138, "mtxmgt_player_preview_equip_anim(event_com, $component0, 0, $int2)");
+}

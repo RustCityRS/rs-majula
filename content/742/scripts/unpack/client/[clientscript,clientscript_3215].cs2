@@ -23,7 +23,7 @@ if ($key0 = ^key_left) {
     $string1 = append($string1, substring($string0, %varclient_1660, string_length($string0)));
     %varclient_1660 = calc(%varclient_1660 + string_length($string2));
 } else {
-    $string1, %varclient_1660 = ~clientscript_802(%varclient_1660, $string0, 3, $key0, $char1);
+    $string1, %varclient_1660 = ~add_to_inputstring_for_caret(%varclient_1660, $string0, 3, $key0, $char1);
 }
 if_settext(lobbyscreen:com_306, $string1);
 def_int $int2 = stringwidth(substring($string1, 0, %varclient_1660), op1028(lobbyscreen:com_306));

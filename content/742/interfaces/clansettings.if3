@@ -1111,7 +1111,7 @@ layer=clan_tab_layer
 transmitop=1
 op1=Toggle
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5143(clansettings:com_772, clansettings:com_727)
+onop=clan_permissions_toggle_select_check(clansettings:com_772, clansettings:com_727)
 onmouserepeat=aif_tooltip(clansettings:tooltip_layer, event_com, -1, "Check to allow guests into your clan chat channel.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 3, event_mousex, event_mousey)
 
 // 1096:99
@@ -1125,7 +1125,7 @@ layer=clan_tab_layer
 transmitop=1
 op1=Toggle
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5143(clansettings:com_776, clansettings:com_774)
+onop=clan_permissions_toggle_select_check(clansettings:com_776, clansettings:com_774)
 onmouserepeat=aif_tooltip(clansettings:tooltip_layer, event_com, -1, "Check to allow guests (and all ranks) to talk in your clan chat channel.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 3, event_mousex, event_mousey)
 
 // 1096:100
@@ -2298,7 +2298,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_200_
-onload=clientscript_4494(event_com, struct_1784)
+onload=aif_build_dropdown_layer(event_com, struct_1784)
 
 // 1096:202
 [com_202_]
@@ -2309,7 +2309,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_200_
-onload=clientscript_4494(event_com, struct_1785)
+onload=aif_build_dropdown_layer(event_com, struct_1785)
 
 // 1096:203
 [com_203_]
@@ -2320,7 +2320,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_200_
-onload=clientscript_4494(event_com, struct_1786)
+onload=aif_build_dropdown_layer(event_com, struct_1786)
 
 // 1096:204
 [com_204_]
@@ -2331,7 +2331,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_200_
-onload=clientscript_4494(event_com, struct_1787)
+onload=aif_build_dropdown_layer(event_com, struct_1787)
 
 // 1096:205
 [com_205]
@@ -2426,7 +2426,7 @@ width=16
 widthmode=minus
 heightmode=minus
 layer=com_208
-onload=clientscript_4495(event_com, struct_1788)
+onload=aif_build_dropdown_list_border(event_com, struct_1788)
 
 // 1096:214
 [com_214]
@@ -2456,7 +2456,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_215
-onload=clientscript_4494(event_com, struct_1784)
+onload=aif_build_dropdown_layer(event_com, struct_1784)
 
 // 1096:217
 [com_217_]
@@ -2467,7 +2467,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_215
-onload=clientscript_4494(event_com, struct_1785)
+onload=aif_build_dropdown_layer(event_com, struct_1785)
 
 // 1096:218
 [com_218_]
@@ -2478,7 +2478,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_215
-onload=clientscript_4494(event_com, struct_1786)
+onload=aif_build_dropdown_layer(event_com, struct_1786)
 
 // 1096:219
 [com_219]
@@ -2489,7 +2489,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_215
-onload=clientscript_4494(event_com, struct_1787)
+onload=aif_build_dropdown_layer(event_com, struct_1787)
 
 // 1096:220
 [com_220_]
@@ -2583,7 +2583,7 @@ width=16
 widthmode=minus
 heightmode=minus
 layer=com_223_
-onload=clientscript_4495(event_com, struct_1788)
+onload=aif_build_dropdown_list_border(event_com, struct_1788)
 
 // 1096:229
 [com_217]
@@ -2634,7 +2634,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_220
-onload=clientscript_4494(event_com, struct_1784)
+onload=aif_build_dropdown_layer(event_com, struct_1784)
 
 // 1096:234
 [com_222]
@@ -2645,7 +2645,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_220
-onload=clientscript_4494(event_com, struct_1785)
+onload=aif_build_dropdown_layer(event_com, struct_1785)
 
 // 1096:235
 [com_223]
@@ -2656,7 +2656,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_220
-onload=clientscript_4494(event_com, struct_1786)
+onload=aif_build_dropdown_layer(event_com, struct_1786)
 
 // 1096:236
 [com_224]
@@ -2682,7 +2682,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_220
-onload=clientscript_4494(event_com, struct_1787)
+onload=aif_build_dropdown_layer(event_com, struct_1787)
 
 // 1096:238
 [com_226]
@@ -2775,7 +2775,7 @@ width=16
 widthmode=minus
 heightmode=minus
 layer=com_229
-onload=clientscript_4495(event_com, struct_1788)
+onload=aif_build_dropdown_list_border(event_com, struct_1788)
 
 // 1096:247
 [com_235]
@@ -2874,7 +2874,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_247
-onload=clientscript_4494(event_com, struct_1784)
+onload=aif_build_dropdown_layer(event_com, struct_1784)
 
 // 1096:257
 [com_249]
@@ -2885,7 +2885,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_247
-onload=clientscript_4494(event_com, struct_1785)
+onload=aif_build_dropdown_layer(event_com, struct_1785)
 
 // 1096:258
 [com_250]
@@ -2896,7 +2896,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_247
-onload=clientscript_4494(event_com, struct_1786)
+onload=aif_build_dropdown_layer(event_com, struct_1786)
 
 // 1096:259
 [com_251]
@@ -2907,7 +2907,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_247
-onload=clientscript_4494(event_com, struct_1787)
+onload=aif_build_dropdown_layer(event_com, struct_1787)
 
 // 1096:260
 [com_252]
@@ -2999,7 +2999,7 @@ width=16
 widthmode=minus
 heightmode=minus
 layer=com_255
-onload=clientscript_4495(event_com, struct_1788)
+onload=aif_build_dropdown_list_border(event_com, struct_1788)
 
 // 1096:269
 [com_261]
@@ -3018,7 +3018,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_261
-onload=clientscript_4494(event_com, struct_1784)
+onload=aif_build_dropdown_layer(event_com, struct_1784)
 
 // 1096:271
 [com_263]
@@ -3029,7 +3029,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_261
-onload=clientscript_4494(event_com, struct_1785)
+onload=aif_build_dropdown_layer(event_com, struct_1785)
 
 // 1096:272
 [com_264]
@@ -3040,7 +3040,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_261
-onload=clientscript_4494(event_com, struct_1786)
+onload=aif_build_dropdown_layer(event_com, struct_1786)
 
 // 1096:273
 [com_265]
@@ -3051,7 +3051,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_261
-onload=clientscript_4494(event_com, struct_1787)
+onload=aif_build_dropdown_layer(event_com, struct_1787)
 
 // 1096:274
 [com_266]
@@ -3144,7 +3144,7 @@ width=16
 widthmode=minus
 heightmode=minus
 layer=com_269
-onload=clientscript_4495(event_com, struct_1788)
+onload=aif_build_dropdown_list_border(event_com, struct_1788)
 
 // 1096:283
 [com_275]
@@ -3165,7 +3165,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_275
-onload=clientscript_4494(event_com, struct_1784)
+onload=aif_build_dropdown_layer(event_com, struct_1784)
 
 // 1096:285
 [com_277]
@@ -3176,7 +3176,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_275
-onload=clientscript_4494(event_com, struct_1785)
+onload=aif_build_dropdown_layer(event_com, struct_1785)
 
 // 1096:286
 [com_278]
@@ -3187,7 +3187,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_275
-onload=clientscript_4494(event_com, struct_1786)
+onload=aif_build_dropdown_layer(event_com, struct_1786)
 
 // 1096:287
 [com_279]
@@ -3198,7 +3198,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_275
-onload=clientscript_4494(event_com, struct_1787)
+onload=aif_build_dropdown_layer(event_com, struct_1787)
 
 // 1096:288
 [com_280]
@@ -3291,7 +3291,7 @@ width=16
 widthmode=minus
 heightmode=minus
 layer=com_283
-onload=clientscript_4495(event_com, struct_1788)
+onload=aif_build_dropdown_list_border(event_com, struct_1788)
 
 // 1096:297
 [com_292]
@@ -3841,7 +3841,7 @@ height=14281
 widthmode=proportion
 heightmode=proportion
 hide=yes
-onclick=clientscript_4483(event_com, clansettings:com_232, clansettings:com_258, clansettings:com_272, clansettings:com_286, clansettings:com_379, clansettings:com_226_, clansettings:com_211, null, null, null)
+onclick=aif_dropdown_closer10(event_com, clansettings:com_232, clansettings:com_258, clansettings:com_272, clansettings:com_286, clansettings:com_379, clansettings:com_226_, clansettings:com_211, null, null, null)
 
 // 1096:345
 [clan_data_waiting]
@@ -3999,7 +3999,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_368
-onload=clientscript_4494(event_com, struct_1784)
+onload=aif_build_dropdown_layer(event_com, struct_1784)
 
 // 1096:361
 [com_370]
@@ -4010,7 +4010,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_368
-onload=clientscript_4494(event_com, struct_1785)
+onload=aif_build_dropdown_layer(event_com, struct_1785)
 
 // 1096:362
 [com_371]
@@ -4021,7 +4021,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_368
-onload=clientscript_4494(event_com, struct_1786)
+onload=aif_build_dropdown_layer(event_com, struct_1786)
 
 // 1096:363
 [com_372]
@@ -4032,7 +4032,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_368
-onload=clientscript_4494(event_com, struct_1787)
+onload=aif_build_dropdown_layer(event_com, struct_1787)
 
 // 1096:364
 [com_373]
@@ -4125,7 +4125,7 @@ width=16
 widthmode=minus
 heightmode=minus
 layer=com_376
-onload=clientscript_4495(event_com, struct_1788)
+onload=aif_build_dropdown_list_border(event_com, struct_1788)
 
 // 1096:373
 [com_373_]
@@ -4134,7 +4134,7 @@ width=4096
 widthmode=proportion
 heightmode=minus
 layer=com_38
-onvarctransmit=clientscript_5128{varclient_1569, varclient_1572, varclient_1574, varclient_1576, varclient_1577, varclient_1578, varclient_1579, varclient_1580, varclient_1581, varclient_1582, varclient_1583, varclient_1584, varclient_1585, varclient_1586, varclient_1587, varclient_1588, varclient_1589, varclient_1590}
+onvarctransmit=clan_permissions_rank_refresh{varclient_1569, varclient_1572, varclient_1574, varclient_1576, varclient_1577, varclient_1578, varclient_1579, varclient_1580, varclient_1581, varclient_1582, varclient_1583, varclient_1584, varclient_1585, varclient_1586, varclient_1587, varclient_1588, varclient_1589, varclient_1590}
 
 // 1096:374
 [com_374_]
@@ -4424,7 +4424,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5125
+onop=clan_permissions_rank_loading_show
 
 // 1096:399
 [com_399]
@@ -4516,7 +4516,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5125
+onop=clan_permissions_rank_loading_show
 
 // 1096:407
 [com_407]
@@ -4608,7 +4608,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5125
+onop=clan_permissions_rank_loading_show
 
 // 1096:415
 [com_415]
@@ -4700,7 +4700,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5125
+onop=clan_permissions_rank_loading_show
 
 // 1096:423
 [com_423]
@@ -4792,7 +4792,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5125
+onop=clan_permissions_rank_loading_show
 
 // 1096:431
 [com_431]
@@ -4884,7 +4884,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5125
+onop=clan_permissions_rank_loading_show
 
 // 1096:439
 [com_439]
@@ -4976,7 +4976,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5125
+onop=clan_permissions_rank_loading_show
 
 // 1096:447
 [com_447]
@@ -5068,7 +5068,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5125
+onop=clan_permissions_rank_loading_show
 
 // 1096:455
 [com_455]
@@ -5160,7 +5160,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5125
+onop=clan_permissions_rank_loading_show
 
 // 1096:463
 [com_463]
@@ -5252,7 +5252,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5125
+onop=clan_permissions_rank_loading_show
 
 // 1096:471
 [com_471]
@@ -5344,7 +5344,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5125
+onop=clan_permissions_rank_loading_show
 
 // 1096:479
 [com_479]
@@ -5430,8 +5430,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_485)
-onmouserepeat=clientscript_5139("Toggle whether this rank can recruit new clan members.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_485)
+onmouserepeat=clan_permissions_tooltip_invert("Toggle whether this rank can recruit new clan members.", event_com)
 
 // 1096:487
 [com_487]
@@ -5441,7 +5441,7 @@ heightmode=minus
 layer=com_379_
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5139("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip_invert("You may not alter this clan setting.", event_com)
 
 // 1096:488
 [com_488]
@@ -5934,8 +5934,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_535)
-onmouserepeat=clientscript_5138("Toggle whether this rank can lock lower ranks from the keep.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_535)
+onmouserepeat=clan_permissions_tooltip("Toggle whether this rank can lock lower ranks from the keep.", event_com)
 
 // 1096:538
 [com_538]
@@ -5945,7 +5945,7 @@ heightmode=minus
 layer=com_528
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5138("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip("You may not alter this clan setting.", event_com)
 
 // 1096:539
 [com_539]
@@ -6076,8 +6076,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_548)
-onmouserepeat=clientscript_5138("Toggle whether this rank can lock lower ranks from the citadel.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_548)
+onmouserepeat=clan_permissions_tooltip("Toggle whether this rank can lock lower ranks from the citadel.", event_com)
 
 // 1096:551
 [com_551]
@@ -6087,7 +6087,7 @@ heightmode=minus
 layer=com_540
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5138("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip("You may not alter this clan setting.", event_com)
 
 // 1096:552
 [com_552]
@@ -6195,8 +6195,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5142(clansettings:com_559)
-onmouserepeat=clientscript_5138("Set this rank as the minimum to talk in Clan Chat.", event_com)
+onop=clan_permissions_toggle_activate(clansettings:com_559)
+onmouserepeat=clan_permissions_tooltip("Set this rank as the minimum to talk in Clan Chat.", event_com)
 
 // 1096:562
 [com_562]
@@ -6206,7 +6206,7 @@ heightmode=minus
 layer=com_380_
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5138("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip("You may not alter this clan setting.", event_com)
 
 // 1096:563
 [com_563]
@@ -6325,8 +6325,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5142(clansettings:com_571)
-onmouserepeat=clientscript_5138("Set this rank as the minimum able to kick from the Clan Chat.", event_com)
+onop=clan_permissions_toggle_activate(clansettings:com_571)
+onmouserepeat=clan_permissions_tooltip("Set this rank as the minimum able to kick from the Clan Chat.", event_com)
 
 // 1096:574
 [com_574]
@@ -6336,7 +6336,7 @@ heightmode=minus
 layer=com_564
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5138("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip("You may not alter this clan setting.", event_com)
 
 // 1096:575
 [com_575]
@@ -6444,8 +6444,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_582)
-onmouserepeat=clientscript_5139("Toggle whether this rank may add to the Signpost.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_582)
+onmouserepeat=clan_permissions_tooltip_invert("Toggle whether this rank may add to the Signpost.", event_com)
 
 // 1096:585
 [com_585]
@@ -6455,7 +6455,7 @@ heightmode=minus
 layer=com_746
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5139("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip_invert("You may not alter this clan setting.", event_com)
 
 // 1096:586
 [com_586]
@@ -6563,8 +6563,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_593)
-onmouserepeat=clientscript_5138("Toggle whether this rank may add to the Noticeboard.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_593)
+onmouserepeat=clan_permissions_tooltip("Toggle whether this rank may add to the Noticeboard.", event_com)
 
 // 1096:596
 [com_596]
@@ -6574,7 +6574,7 @@ heightmode=minus
 layer=com_10_
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5138("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip("You may not alter this clan setting.", event_com)
 
 // 1096:597
 [com_597]
@@ -6682,8 +6682,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_604)
-onmouserepeat=clientscript_5138("Toggle whether this rank may mark a Citadel building for upgrading.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_604)
+onmouserepeat=clan_permissions_tooltip("Toggle whether this rank may mark a Citadel building for upgrading.", event_com)
 
 // 1096:607
 [com_607]
@@ -6693,7 +6693,7 @@ heightmode=minus
 layer=com_3
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5138("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip("You may not alter this clan setting.", event_com)
 
 // 1096:608
 [com_608]
@@ -6801,8 +6801,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_615)
-onmouserepeat=clientscript_5138("Toggle whether this rank may mark a Citadel building for downgrading.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_615)
+onmouserepeat=clan_permissions_tooltip("Toggle whether this rank may mark a Citadel building for downgrading.", event_com)
 
 // 1096:618
 [com_618]
@@ -6812,7 +6812,7 @@ heightmode=minus
 layer=com_4
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5138("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip("You may not alter this clan setting.", event_com)
 
 // 1096:619
 [com_619]
@@ -6920,8 +6920,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_626)
-onmouserepeat=clientscript_5139("Toggle whether this rank may edit the Clan Battlefield.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_626)
+onmouserepeat=clan_permissions_tooltip_invert("Toggle whether this rank may edit the Clan Battlefield.", event_com)
 
 // 1096:629
 [com_629]
@@ -6931,7 +6931,7 @@ heightmode=minus
 layer=com_6
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5139("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip_invert("You may not alter this clan setting.", event_com)
 
 // 1096:630
 [com_630]
@@ -7039,8 +7039,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_637)
-onmouserepeat=clientscript_5138("Toggle whether this rank may transfer Clan resources.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_637)
+onmouserepeat=clan_permissions_tooltip("Toggle whether this rank may transfer Clan resources.", event_com)
 
 // 1096:640
 [com_640]
@@ -7050,7 +7050,7 @@ heightmode=minus
 layer=com_381_
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5138("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip("You may not alter this clan setting.", event_com)
 
 // 1096:641
 [com_641]
@@ -7170,8 +7170,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_649)
-onmouserepeat=clientscript_5138("Toggle whether this rank may start an event on the Clan Battlefield.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_649)
+onmouserepeat=clan_permissions_tooltip("Toggle whether this rank may start an event on the Clan Battlefield.", event_com)
 
 // 1096:652
 [com_652]
@@ -7181,7 +7181,7 @@ heightmode=minus
 layer=com_642
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5138("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip("You may not alter this clan setting.", event_com)
 
 // 1096:653
 [com_653]
@@ -7289,8 +7289,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_660)
-onmouserepeat=clientscript_5139("Toggle whether this rank may lead the Clan in a Rated Clan War.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_660)
+onmouserepeat=clan_permissions_tooltip_invert("Toggle whether this rank may lead the Clan in a Rated Clan War.", event_com)
 
 // 1096:663
 [com_663]
@@ -7300,7 +7300,7 @@ heightmode=minus
 layer=com_541
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5139("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip_invert("You may not alter this clan setting.", event_com)
 
 // 1096:664
 [com_664]
@@ -7419,8 +7419,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_672)
-onmouserepeat=clientscript_5138("Toggle whether this rank may initiate a Clan vote.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_672)
+onmouserepeat=clan_permissions_tooltip("Toggle whether this rank may initiate a Clan vote.", event_com)
 
 // 1096:675
 [com_675]
@@ -7430,7 +7430,7 @@ heightmode=minus
 layer=com_665
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5138("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip("You may not alter this clan setting.", event_com)
 
 // 1096:676
 [com_676]
@@ -7561,8 +7561,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_685)
-onmouserepeat=clientscript_5138("Toggle whether this rank may begin/invite to a private meeting.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_685)
+onmouserepeat=clan_permissions_tooltip("Toggle whether this rank may begin/invite to a private meeting.", event_com)
 
 // 1096:688
 [com_688]
@@ -7572,7 +7572,7 @@ heightmode=minus
 layer=com_677
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5138("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip("You may not alter this clan setting.", event_com)
 
 // 1096:689
 [com_689]
@@ -7692,8 +7692,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_697)
-onmouserepeat=clientscript_5139("Toggle whether this rank may operate the Party Room.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_697)
+onmouserepeat=clan_permissions_tooltip_invert("Toggle whether this rank may operate the Party Room.", event_com)
 
 // 1096:700
 [com_700]
@@ -7703,7 +7703,7 @@ heightmode=minus
 layer=com_690
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5139("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip_invert("You may not alter this clan setting.", event_com)
 
 // 1096:701
 [com_701]
@@ -7823,8 +7823,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_709)
-onmouserepeat=clientscript_5139("Toggle whether this rank may set a gathering objective for the Clan.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_709)
+onmouserepeat=clan_permissions_tooltip_invert("Toggle whether this rank may set a gathering objective for the Clan.", event_com)
 
 // 1096:712
 [com_712]
@@ -7834,7 +7834,7 @@ heightmode=minus
 layer=com_702
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5139("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip_invert("You may not alter this clan setting.", event_com)
 
 // 1096:713
 [com_713]
@@ -7954,8 +7954,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_721)
-onmouserepeat=clientscript_5138("Toggle whether this rank may change the timing of the weekly build tick.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_721)
+onmouserepeat=clan_permissions_tooltip("Toggle whether this rank may change the timing of the weekly build tick.", event_com)
 
 // 1096:724
 [com_724]
@@ -7965,7 +7965,7 @@ heightmode=minus
 layer=com_714
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5138("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip("You may not alter this clan setting.", event_com)
 
 // 1096:725
 [com_725]
@@ -8162,8 +8162,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_740)
-onmouserepeat=clientscript_5138("Toggle whether this rank is allowed into the keep.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_740)
+onmouserepeat=clan_permissions_tooltip("Toggle whether this rank is allowed into the keep.", event_com)
 
 // 1096:743
 [com_743]
@@ -8173,7 +8173,7 @@ heightmode=minus
 layer=com_733
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5138("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip("You may not alter this clan setting.", event_com)
 
 // 1096:744
 [com_744]
@@ -8304,8 +8304,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_753)
-onmouserepeat=clientscript_5138("Toggle whether this rank is allowed into the citadel.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_753)
+onmouserepeat=clan_permissions_tooltip("Toggle whether this rank is allowed into the citadel.", event_com)
 
 // 1096:756
 [com_756]
@@ -8315,7 +8315,7 @@ heightmode=minus
 layer=com_745
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5138("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip("You may not alter this clan setting.", event_com)
 
 // 1096:757
 [com_757]
@@ -8630,8 +8630,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_783)
-onmouserepeat=clientscript_5139("Toggle whether this rank may change the Citadel language.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_783)
+onmouserepeat=clan_permissions_tooltip_invert("Toggle whether this rank may change the Citadel language.", event_com)
 
 // 1096:786
 [com_786]
@@ -8641,7 +8641,7 @@ heightmode=minus
 layer=com_5
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5139("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip_invert("You may not alter this clan setting.", event_com)
 
 // 1096:787
 [com_787]
@@ -8749,8 +8749,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_794)
-onmouserepeat=clientscript_5139("Toggle whether this rank may operate the Theatre.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_794)
+onmouserepeat=clan_permissions_tooltip_invert("Toggle whether this rank may operate the Theatre.", event_com)
 
 // 1096:797
 [com_797]
@@ -8760,7 +8760,7 @@ heightmode=minus
 layer=com_678
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5139("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip_invert("You may not alter this clan setting.", event_com)
 
 // 1096:798
 [com_798]
@@ -8868,8 +8868,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_805)
-onmouserepeat=clientscript_5139("Toggle whether this rank may set skill plot locks.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_805)
+onmouserepeat=clan_permissions_tooltip_invert("Toggle whether this rank may set skill plot locks.", event_com)
 
 // 1096:808
 [com_808]
@@ -8879,7 +8879,7 @@ heightmode=minus
 layer=com_1
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5139("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip_invert("You may not alter this clan setting.", event_com)
 
 // 1096:809
 [com_809]
@@ -8987,8 +8987,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_816)
-onmouserepeat=clientscript_5138("Toggle whether this rank may check the resource contributions of other members.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_816)
+onmouserepeat=clan_permissions_tooltip("Toggle whether this rank may check the resource contributions of other members.", event_com)
 
 // 1096:819
 [com_819]
@@ -8998,7 +8998,7 @@ heightmode=minus
 layer=com_0_
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5139("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip_invert("You may not alter this clan setting.", event_com)
 
 // 1096:820
 [com_820]
@@ -9106,8 +9106,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_827)
-onmouserepeat=clientscript_5139("Toggle whether this rank may customise the appearance of Clan Avatars.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_827)
+onmouserepeat=clan_permissions_tooltip_invert("Toggle whether this rank may customise the appearance of Clan Avatars.", event_com)
 
 // 1096:830
 [com_830]
@@ -9117,7 +9117,7 @@ heightmode=minus
 layer=com_9_
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5139("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip_invert("You may not alter this clan setting.", event_com)
 
 // 1096:831
 [com_831]
@@ -9225,8 +9225,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_838)
-onmouserepeat=clientscript_5139("Toggle whether this rank may add a buff to a Clan Avatar buff slot.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_838)
+onmouserepeat=clan_permissions_tooltip_invert("Toggle whether this rank may add a buff to a Clan Avatar buff slot.", event_com)
 
 // 1096:841
 [com_841]
@@ -9236,7 +9236,7 @@ heightmode=minus
 layer=com_8
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5139("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip_invert("You may not alter this clan setting.", event_com)
 
 // 1096:842
 [com_842]
@@ -9344,8 +9344,8 @@ op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onop=clientscript_5140(clansettings:com_849)
-onmouserepeat=clientscript_5139("Toggle whether this rank may remove the Avatar Habitat.", event_com)
+onop=clan_permissions_toggle_select(clansettings:com_849)
+onmouserepeat=clan_permissions_tooltip_invert("Toggle whether this rank may remove the Avatar Habitat.", event_com)
 
 // 1096:852
 [com_852]
@@ -9355,7 +9355,7 @@ heightmode=minus
 layer=com_7
 noclickthrough=yes
 onmouseleave=deltooltip(clansettings:tooltip_layer)
-onmouserepeat=clientscript_5139("You may not alter this clan setting.", event_com)
+onmouserepeat=clan_permissions_tooltip_invert("You may not alter this clan setting.", event_com)
 
 // 1096:853
 [com_853]

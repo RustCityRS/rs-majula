@@ -1,0 +1,50 @@
+// 6349
+[proc,if_highlight_resolve_by_case](component $component0, int $int1, int $int2)(component, int)
+switch_int ($int2) {
+    case 0, 2, 3, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 :
+        $component0 = ~if_highlight_getside($int2);
+        $int1 = -1;
+    case 20 :
+        if (~getsidehidden(4) = true | $int1 = -1) {
+            $component0 = ~if_highlight_getside(4);
+            $int1 = -1;
+        }
+    case 21 :
+        if (~getsidehidden(5) = true) {
+            $component0 = ~if_highlight_getside(5);
+            $int1 = -1;
+        }
+    case 23 :
+        if (%varplayer_2565 = 1) {
+            $component0 = interface_1265:com_28;
+            $int1 = -1;
+        }
+    case 24 :
+        if (getwindowmode >= ^windowmode_resizable) {
+            if (if_hassubmodal(toplevel_fullscreen:sidemodal, interface_1266) = false) {
+                $component0 = null;
+            }
+            $int1 = -1;
+        } else {
+            if (if_hassubmodal(toplevel:sidemodal, interface_1266) = false) {
+                $component0 = null;
+            }
+            $int1 = -1;
+        }
+    case 25 :
+        if (~getsidehidden(6) = true | $int1 = -1) {
+            $component0 = ~if_highlight_getside(6);
+            $int1 = -1;
+        }
+    case 26 :
+        if (if_gethide(lore_pouch_creation_combined:lore_pouch_layer) = true) {
+            $component0 = lore_pouch_creation_combined:com_26;
+            $int1 = -1;
+        }
+    case 27 :
+        if (~getsidehidden(5) = true) {
+            $component0 = ~if_highlight_getside(5);
+            $int1 = -1;
+        }
+}
+return($component0, $int1);

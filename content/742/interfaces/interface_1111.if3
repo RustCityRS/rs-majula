@@ -5,7 +5,7 @@ widthmode=minus
 heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
-onload=clientscript_5037(event_com)
+onload=clan_field_editor_init(event_com)
 
 // 1111:1
 [com_1]
@@ -19,7 +19,7 @@ hide=yes
 noclickthrough=yes
 transmitop=1
 op1=Editor
-onop=clientscript_5038(0)
+onop=clan_field_editor_hidedisplay(0)
 
 // 1111:2
 [com_2]
@@ -334,7 +334,7 @@ layer=com_32
 graphic=graphic_7595
 transmitop=1
 op1=Close
-onop=clientscript_5072(true)
+onop=clan_field_editor_hidedetails(true)
 
 // 1111:34
 [com_34]
@@ -1165,7 +1165,7 @@ layer=com_108
 graphic="aif_bronze_close_button_1,0"
 transmitop=1
 op1=Hide
-onop=clientscript_5038(1)
+onop=clan_field_editor_hidedisplay(1)
 
 // 1111:110
 [com_110]

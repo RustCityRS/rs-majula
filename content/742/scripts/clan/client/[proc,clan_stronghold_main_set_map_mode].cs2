@@ -1,0 +1,60 @@
+// 4899
+[proc,clan_stronghold_main_set_map_mode](int $int0)
+%varplayerbit_9552 = $int0;
+~clan_stronghold_main_hide_build_panel;
+~clan_stronghold_main_hide_custom_panel;
+switch_int ($int0) {
+    case 0 :
+        if_sethide(interface_1261:com_47, true);
+        if_sethide(interface_1258:com_106, true);
+        if_sethide(interface_1258:com_105, true);
+        if_sethide(interface_1259:com_5, false);
+        if_settext(interface_1259:com_153, ^string_empty);
+        if_sethide(interface_1259:com_150, true);
+    case 1 :
+        if_sethide(interface_1261:com_47, false);
+        if_sethide(interface_1258:com_106, true);
+        if_sethide(interface_1258:com_105, true);
+        if_settext(interface_1261:com_266, ^string_empty);
+        if_sethide(interface_1261:com_263, true);
+        if_sethide(interface_1259:com_5, true);
+        ~clan_stronghold_main_buildings_hotspot_info_cursor;
+        ~clan_stronghold_main_buildings_buttons_info_cursor;
+    case 2 :
+        ~clan_stronghold_main_restore_filled_hotspots;
+        ~clan_stronghold_main_restore_empty_hotspots;
+        ~clan_stronghold_main_show_available_custom_spots;
+        if_sethide(interface_1261:com_47, true);
+        if_sethide(interface_1258:com_106, false);
+        if_sethide(interface_1258:com_105, false);
+        if_settext(interface_1258:com_197, ^string_empty);
+        if_sethide(interface_1258:com_194, true);
+        if_sethide(interface_1259:com_5, true);
+        ~clan_stronghold_main_buildings_hotspot_info_cursor;
+    case 4 :
+        if_sethide(interface_1261:com_47, false);
+        if_sethide(interface_1258:com_106, true);
+        if_sethide(interface_1258:com_105, true);
+        if_settext(interface_1261:com_266, "Please select an available spot from the map.");
+        if_sethide(interface_1261:com_263, false);
+        if_sethide(interface_1259:com_5, true);
+        ~clan_stronghold_main_buildings_hotspot_build_cursor;
+        ~clan_stronghold_main_hide_build_panel;
+    case 3 :
+        if_sethide(interface_1261:com_47, false);
+        if_sethide(interface_1258:com_106, true);
+        if_sethide(interface_1258:com_105, true);
+        if_settext(interface_1261:com_266, "Please select a spot from the map.");
+        if_sethide(interface_1261:com_263, false);
+        if_sethide(interface_1259:com_5, true);
+        ~clan_stronghold_main_buildings_hotspot_build_cursor;
+    case 5 :
+        if_sethide(interface_1261:com_47, true);
+        if_sethide(interface_1258:com_106, false);
+        if_sethide(interface_1258:com_105, false);
+        if_settext(interface_1258:com_197, "Please select an available spot from the map.");
+        if_sethide(interface_1258:com_194, false);
+        if_sethide(interface_1259:com_5, true);
+        ~clan_stronghold_main_buildings_hotspot_info_cursor;
+}
+~clan_stronghold_main_showhide_hotspots_by_map_mode;

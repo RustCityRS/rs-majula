@@ -8,11 +8,11 @@ if ($int0 = 1) {
         return;
     } else {
         %varclient_1752 = 1;
-        if_setontimer(interface_1218:com_74, "clientscript_5706(interface_1218:com_32, calc(if_gety(interface_1218:com_32) + 320))");
+        if_setontimer(interface_1218:com_74, "skillguide_scrolltimer(interface_1218:com_32, calc(if_gety(interface_1218:com_32) + 320))");
     }
 } else if (if_gety(interface_1218:com_32) <= -960) {
     return;
 } else {
     %varclient_1752 = 1;
-    if_setontimer(interface_1218:com_74, "clientscript_5706(interface_1218:com_32, calc(if_gety(interface_1218:com_32) - 320))");
+    if_setontimer(interface_1218:com_74, "skillguide_scrolltimer(interface_1218:com_32, calc(if_gety(interface_1218:com_32) - 320))");
 }

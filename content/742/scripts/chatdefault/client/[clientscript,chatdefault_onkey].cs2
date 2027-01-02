@@ -92,7 +92,7 @@ if (staffmodlevel > 0) {
     }
 } else if (userdetail_quickchat = true | map_quickchat = true) {
     if ($key0 = ^key_return) {
-        $int6, $int7, $int8, $int9, $int10, $int11 = ~clientscript_4590;
+        $int6, $int7, $int8, $int9, $int10, $int11 = ~chatdefault_clan_channel_get_details;
         if (%chat_view = 4) {
             ~quickchat_open(2, ^string_empty);
         }
@@ -132,10 +132,10 @@ def_string $string4 = ^string_empty;
 def_string $string5 = ^string_empty;
 def_string $string6 = ^string_empty;
 def_string $string7 = ^string_empty;
-$string0, $string4, $string1, $string5, $string2, $string6, $string3, $string7 = ~clientscript_4729;
+$string0, $string4, $string1, $string5, $string2, $string6, $string3, $string7 = ~chatdefault_slash_setup;
 switch_int ($key0) {
     case ^key_return :
-        $int6, $int7, $int8, $int9, $int10, $int11 = ~clientscript_4590;
+        $int6, $int7, $int8, $int9, $int10, $int11 = ~chatdefault_clan_channel_get_details;
         if (string_length(%varclient_2023) <= 0) {
             %varclient_1650 = false;
             %varclient_2023 = ^string_empty;
@@ -428,7 +428,7 @@ switch_int ($key0) {
         if (keyheld_shift = false) {
             return;
         }
-        %chat_caret = ~clientscript_1553($key0, %chat_caret, %varclient_2023);
+        %chat_caret = ~caret_movecaret_key($key0, %chat_caret, %varclient_2023);
     case ^key_escape :
         if (%varclient_1650 = true) {
             if (string_length(%varclient_2023) < 1) {
@@ -482,12 +482,12 @@ switch_int ($key0) {
             ~chatdefault_init_inputline(false);
             return;
         }
-        %varclient_2023, %chat_caret = ~clientscript_802(%chat_caret, %varclient_2023, 0, $key0, $char1);
+        %varclient_2023, %chat_caret = ~add_to_inputstring_for_caret(%chat_caret, %varclient_2023, 0, $key0, $char1);
     case default :
         if (%varclient_1652 = true) {
             %varclient_1652 = false;
             return;
         }
-        %varclient_2023, %chat_caret = ~clientscript_802(%chat_caret, %varclient_2023, 0, $key0, $char1);
+        %varclient_2023, %chat_caret = ~add_to_inputstring_for_caret(%chat_caret, %varclient_2023, 0, $key0, $char1);
 }
 ~chatdefault_init_inputline(false);

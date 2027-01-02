@@ -257,7 +257,7 @@ while ($int18 < 100) {
 $int20 = max($int20, if_getheight(chatdefault:scrollarea));
 if_setscrollsize(chatdefault:scrollarea, 463, $int20);
 if (getwindowmode >= ^windowmode_resizable) {
-    ~clientscript_5509(chatdefault:scrollbar, chatdefault:scrollarea, calc(%chat_lastscrollpos + if_getscrollheight(chatdefault:scrollarea) - %chat_lastscrollsize));
+    ~tli_scrollbar_resize(chatdefault:scrollbar, chatdefault:scrollarea, calc(%chat_lastscrollpos + if_getscrollheight(chatdefault:scrollarea) - %chat_lastscrollsize));
 } else {
     ~scrollbar_resize(chatdefault:scrollbar, chatdefault:scrollarea, calc(%chat_lastscrollpos + if_getscrollheight(chatdefault:scrollarea) - %chat_lastscrollsize));
 }

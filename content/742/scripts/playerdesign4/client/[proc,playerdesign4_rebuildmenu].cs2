@@ -127,32 +127,32 @@ if_setonmouseleave($component0, "playerdesign4_tooltip_clear");
 ~playerdesign4_colourhighlight(playerdesign4:tabs, $component0, -1, 0xdfba38, 0xc37c00, 0, 0);
 if ($component0 ! playerdesign4:skin) {
     if_setonmouseover(playerdesign4:skin, "playerdesign4_colourhighlight(playerdesign4:tabs, event_com, -1, 0xbfa549, 0xbfa549, 0, 6)");
-    if_setonmouseleave(playerdesign4:skin, "clientscript_377(playerdesign4:tabs, 6)");
+    if_setonmouseleave(playerdesign4:skin, "playerdesign4_colourhighlightclear(playerdesign4:tabs, 6)");
 }
 if_setonmouserepeat(playerdesign4:skin, "playerdesign4_tooltip(if_getop(playerdesign4:skin, 1), event_com, -1, event_mousex)");
 if ($component0 ! playerdesign4:hair) {
     if_setonmouseover(playerdesign4:hair, "playerdesign4_colourhighlight(playerdesign4:tabs, event_com, -1, 0xbfa549, 0xbfa549, 0, 6)");
-    if_setonmouseleave(playerdesign4:hair, "clientscript_377(playerdesign4:tabs, 6)");
+    if_setonmouseleave(playerdesign4:hair, "playerdesign4_colourhighlightclear(playerdesign4:tabs, 6)");
 }
 if_setonmouserepeat(playerdesign4:hair, "playerdesign4_tooltip(if_getop(playerdesign4:hair, 1), event_com, -1, event_mousex)");
 if ($component0 ! playerdesign4:beard) {
     if_setonmouseover(playerdesign4:beard, "playerdesign4_colourhighlight(playerdesign4:tabs, event_com, -1, 0xbfa549, 0xbfa549, 0, 6)");
-    if_setonmouseleave(playerdesign4:beard, "clientscript_377(playerdesign4:tabs, 6)");
+    if_setonmouseleave(playerdesign4:beard, "playerdesign4_colourhighlightclear(playerdesign4:tabs, 6)");
 }
 if_setonmouserepeat(playerdesign4:beard, "playerdesign4_tooltip(if_getop(playerdesign4:beard, 1), event_com, -1, event_mousex)");
 if ($component0 ! playerdesign4:torso) {
     if_setonmouseover(playerdesign4:torso, "playerdesign4_colourhighlight(playerdesign4:tabs, event_com, -1, 0xbfa549, 0xbfa549, 0, 6)");
-    if_setonmouseleave(playerdesign4:torso, "clientscript_377(playerdesign4:tabs, 6)");
+    if_setonmouseleave(playerdesign4:torso, "playerdesign4_colourhighlightclear(playerdesign4:tabs, 6)");
 }
 if_setonmouserepeat(playerdesign4:torso, "playerdesign4_tooltip(if_getop(playerdesign4:torso, 1), event_com, -1, event_mousex)");
 if ($component0 ! playerdesign4:legs) {
     if_setonmouseover(playerdesign4:legs, "playerdesign4_colourhighlight(playerdesign4:tabs, event_com, -1, 0xbfa549, 0xbfa549, 0, 6)");
-    if_setonmouseleave(playerdesign4:legs, "clientscript_377(playerdesign4:tabs, 6)");
+    if_setonmouseleave(playerdesign4:legs, "playerdesign4_colourhighlightclear(playerdesign4:tabs, 6)");
 }
 if_setonmouserepeat(playerdesign4:legs, "playerdesign4_tooltip(if_getop(playerdesign4:legs, 1), event_com, -1, event_mousex)");
 if ($component0 ! playerdesign4:boots) {
     if_setonmouseover(playerdesign4:boots, "playerdesign4_colourhighlight(playerdesign4:tabs, event_com, -1, 0xbfa549, 0xbfa549, 0, 6)");
-    if_setonmouseleave(playerdesign4:boots, "clientscript_377(playerdesign4:tabs, 6)");
+    if_setonmouseleave(playerdesign4:boots, "playerdesign4_colourhighlightclear(playerdesign4:tabs, 6)");
 }
 if_setonmouserepeat(playerdesign4:boots, "playerdesign4_tooltip(if_getop(playerdesign4:boots, 1), event_com, -1, event_mousex)");
 def_int $int11 = 0;
@@ -196,7 +196,7 @@ if ($enum1 ! null & $enum2 ! null & $int4 ! -1) {
             }
             cc_setonmouseleave("playerdesign4_tooltip_clear");
         } else {
-            cc_setonop("clientscript_355(event_op, $idkit16, $int4)");
+            cc_setonop("playerdesign4_idkitbutton(event_op, $idkit16, $int4)");
             cc_setonmouseover("playerdesign4_mouseover(event_com, event_comsubid, calc($int12 + 1), 2, true)");
             cc_setonmouseleave("playerdesign4_mouseover(event_com, event_comsubid, calc($int12 + 1), 2, false)");
         }
@@ -226,7 +226,7 @@ if ($int13 > if_getheight(playerdesign4:menu)) {
     } else if (calc($int18 + 65) >= calc(if_getscrolly(playerdesign4:menu) + if_getheight(playerdesign4:menu))) {
         if_setscrollpos(playerdesign4:menu, 0, calc($int18 + 65 + 15 - if_getheight(playerdesign4:menu)));
     }
-    ~clientscript_186(playerdesign4:menu_scrollbar, playerdesign4:menu, graphic_6118, graphic_6119, graphic_6120, graphic_6115, graphic_6116, graphic_6117, graphic_6122, graphic_6121, graphic_6124, graphic_6123, graphic_6126, graphic_6125);
+    ~tli_scrollbar_vertical(playerdesign4:menu_scrollbar, playerdesign4:menu, graphic_6118, graphic_6119, graphic_6120, graphic_6115, graphic_6116, graphic_6117, graphic_6122, graphic_6121, graphic_6124, graphic_6123, graphic_6126, graphic_6125);
 } else {
     if_setscrollpos(playerdesign4:menu, 0, 0);
     if_setscrollsize(playerdesign4:menu, 0, 0);
@@ -263,7 +263,7 @@ if ($enum6 ! null & $enum7 ! null & $int9 ! -1) {
         } else {
             cc_setonop("playerdesign4_colourbutton(event_op, $colourindex20, $int9)");
             cc_setonmouseover("playerdesign4_colourhighlight(event_com, event_com, event_comsubid, 0xbfa549, 0xbfa549, 1, $int21)");
-            cc_setonmouseleave("clientscript_377(event_com, $int21)");
+            cc_setonmouseleave("playerdesign4_colourhighlightclear(event_com, $int21)");
         }
         if (string_length($string1) > 0) {
             cc_setonmouserepeat("playerdesign4_sidetooltip($string1, event_com, event_comsubid, event_mousey)");
@@ -284,7 +284,7 @@ if ($int13 > calc(if_getheight(playerdesign4:colours_container) - 12)) {
         if_setscrollpos(playerdesign4:colours, 0, calc($int18 + 17 + 5 - if_getheight(playerdesign4:colours)));
     }
     if_sethide(playerdesign4:colours_scrollbar, false);
-    ~clientscript_186(playerdesign4:colours_scrollbar, playerdesign4:colours, graphic_6118, graphic_6119, graphic_6120, graphic_6115, graphic_6116, graphic_6117, graphic_6122, graphic_6121, graphic_6124, graphic_6123, graphic_6126, graphic_6125);
+    ~tli_scrollbar_vertical(playerdesign4:colours_scrollbar, playerdesign4:colours, graphic_6118, graphic_6119, graphic_6120, graphic_6115, graphic_6116, graphic_6117, graphic_6122, graphic_6121, graphic_6124, graphic_6123, graphic_6126, graphic_6125);
 } else {
     if_setsize(playerdesign4:colours, 10, 12, ^setsize_minus, ^setsize_minus);
     if_setposition(playerdesign4:colours, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre);

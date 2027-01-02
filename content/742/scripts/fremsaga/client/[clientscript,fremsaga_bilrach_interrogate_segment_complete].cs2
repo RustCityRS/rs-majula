@@ -1,0 +1,13 @@
+// 6148
+[clientscript,fremsaga_bilrach_interrogate_segment_complete](component $component0, int $int1, int $int2, int $int3, int $int4, int $int5)
+if (%varclient_1903 >= 3) {
+    if_setoncamfinished($component0, null);
+    return;
+}
+if ($int5 < calc(spline_length(0) - 2)) {
+    $int5 = calc($int5 + 1);
+    cam_movealong(0, $int5, $int4, $int4, 1, 0);
+    if_setoncamfinished($component0, "fremsaga_bilrach_interrogate_segment_complete($component0, $int1, $int2, $int3, $int4, $int5)");
+} else {
+    ~fremsaga_bilrach_interrogate_new_spline($component0, $int1, $int2, $int4, $int3);
+}

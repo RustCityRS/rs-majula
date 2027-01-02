@@ -19,7 +19,7 @@ while ($int4 <= $int3) {
             cc_setdragdeadzone(5);
             cc_setdragdeadtime(5);
             cc_setondragcomplete("inventory_drag(event_com, event_comsubid, event_com2, event_comsubid2)");
-            cc_setonop("clientscript_1620(event_com, event_comsubid, 100, 0, 8)");
+            cc_setonop("swap_transparency_temporarily(event_com, event_comsubid, 100, 0, 8)");
         } else {
             cc_setcolour(^black);
             cc_settrans(255);
@@ -49,8 +49,8 @@ while ($int4 < $int2) {
             }
             ~inventory_setophelds($obj8);
             cc_setdraggable($component0, -1);
-            cc_setonmouserepeat("clientscript_5495($obj8)");
-            cc_setonmouseleave("clientscript_5495(null)");
+            cc_setonmouserepeat("tli_info_text_object($obj8)");
+            cc_setonmouseleave("tli_info_text_object(null)");
         } else {
             cc_sethide(true);
             cc_setonvartransmit(null);

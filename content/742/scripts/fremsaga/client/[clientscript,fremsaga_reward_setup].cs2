@@ -1,0 +1,12 @@
+// 4671
+[clientscript,fremsaga_reward_setup](component $component0)
+%varclient_1526 = 0;
+%varclient_1527 = 0;
+%varclient_1528 = 0;
+%varclient_1529 = 0;
+%varclient_1530 = 0;
+%varclient_1531 = 0;
+~fremsaga_reward_setup_head(%varplayerbit_9306);
+~fremsaga_reward_set_speech;
+~fremsaga_reward_setup_objectives(%varplayerbit_9306);
+if_setontimer(interface_102:com_62, "fremsaga_reward_progress_bar_update");

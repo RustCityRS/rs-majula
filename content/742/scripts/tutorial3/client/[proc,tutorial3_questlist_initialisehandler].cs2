@@ -1,0 +1,5 @@
+// 214
+[proc,tutorial3_questlist_initialisehandler](component $component0, int $int1)
+def_component $component2 = if_getlayer($component0);
+if_setonvartransmit($component2, "tutorial3_questlist_reinitialisearrow($component0, $int1, $component2){tutorial, tutorial2_tracking}");
+~tutorial3_questlist_reinitialisearrow($component0, $int1, $component2);

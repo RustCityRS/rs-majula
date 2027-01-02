@@ -1,0 +1,6 @@
+// 314
+[proc,clan_permission_canaddnotice](int $int0)(boolean)
+if (activeclansettings_find_affined = true) {
+    return(~clan_permission_canaddnotice_nofind($int0));
+}
+return(false);

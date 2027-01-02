@@ -1,0 +1,12 @@
+// 4646
+[clientscript,fremsaga_map_setup]
+switch_int (%varplayerbit_9306) {
+    case default :
+        return;
+    case 1 :
+        ~fremsaga_signature_mapsetup;
+    case 2 :
+        ~fremsaga_vengeance_mapsetup;
+    case 4 :
+        ~fremsaga_thok_mapsetup;
+}

@@ -261,8 +261,8 @@ textfont=p12_full
 text=When teleporting, arrive:
 textshadow=yes
 colour=0xff981f
-onload=clientscript_2682
-onvartransmit=clientscript_2682{poh_house_data}
+onload=poh_options_update_teleport_in
+onvartransmit=poh_options_update_teleport_in{poh_house_data}
 
 // 398:23
 [com_21]
@@ -318,7 +318,7 @@ width=84
 height=36
 transmitop=1
 op1=When teleporting, arrive at portal
-onop=clientscript_2683
+onop=poh_options_update_teleport_in_1
 
 // 398:28
 [com_26]
@@ -329,7 +329,7 @@ width=84
 height=36
 transmitop=1
 op1=When teleporting, arrive in house
-onop=clientscript_2684
+onop=poh_options_update_teleport_in_0
 
 // 398:29
 [expel_guests]

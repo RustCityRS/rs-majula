@@ -11,7 +11,7 @@ dragdepth=1
 dragdeadzone=5
 dragdeadtime=20
 dragrenderbehaviour=1
-ondrag=clientscript_3972(event_mousex, event_mousey, interface_1220:com_1, event_com)
+ondrag=task_window_drag(event_mousex, event_mousey, interface_1220:com_1, event_com)
 
 // 1220:1
 [com_1]
@@ -130,7 +130,7 @@ widthmode=minus
 heightmode=minus
 xmode=abs_centre
 layer=com_0
-onvartransmit=clientscript_5790{varplayer_1960}
+onvartransmit=task_active_refresh_clear_button{varplayer_1960}
 
 // 1220:12
 [com_12]
@@ -210,7 +210,7 @@ width=4
 height=76
 widthmode=minus
 layer=com_17
-onvartransmit=clientscript_5789{varplayer_2083, varplayer_1962, varplayer_1960}
+onvartransmit=task_active_refresh{varplayer_2083, varplayer_1962, varplayer_1960}
 onvarcstrtransmit=clientscript_5869{varclient_2382}
 
 // 1220:19
@@ -714,7 +714,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_12
-onload=clientscript_5387(event_com, struct_2750)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2750)
 
 // 1220:66
 [com_66]
@@ -724,7 +724,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_12
-onload=clientscript_5387(event_com, struct_2751)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2751)
 
 // 1220:67
 [com_67]
@@ -734,7 +734,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_12
-onload=clientscript_5387(event_com, struct_2753)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2753)
 
 // 1220:68
 [com_68]
@@ -744,7 +744,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_12
-onload=clientscript_5387(event_com, struct_2752)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2752)
 
 // 1220:69
 [com_69]
@@ -766,7 +766,7 @@ widthmode=proportion
 ymode=abs_centre
 layer=com_12
 noclickthrough=yes
-onload=clientscript_5387(event_com, struct_2754)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2754)
 
 // 1220:71
 [com_71]

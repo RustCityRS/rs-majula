@@ -153,8 +153,8 @@ y=21
 width=128
 height=128
 layer=content_layer
-onclick=clientscript_5162(event_com, 72482832, clan_colour:sample, event_mousex, event_mousey)
-onhold=clientscript_5163(event_com, 72482832, clan_colour:sample, event_mousex, event_mousey)
+onclick=colour_picker_sl_click(event_com, 72482832, clan_colour:sample, event_mousex, event_mousey)
+onhold=colour_picker_sl_hold(event_com, 72482832, clan_colour:sample, event_mousex, event_mousey)
 
 // 1106:15
 [com_15]
@@ -174,8 +174,8 @@ y=21
 width=24
 height=128
 layer=content_layer
-onclick=clientscript_5159(clan_colour:com_14, event_com, clan_colour:sample, event_mousex, event_mousey)
-onhold=clientscript_5160(clan_colour:com_14, event_com, clan_colour:sample, event_mousex, event_mousey)
+onclick=colour_picker_hue_click(clan_colour:com_14, event_com, clan_colour:sample, event_mousex, event_mousey)
+onhold=colour_picker_hue_hold(clan_colour:com_14, event_com, clan_colour:sample, event_mousex, event_mousey)
 
 // 1106:17
 [com_17]
@@ -218,7 +218,7 @@ width=120
 height=30
 xmode=abs_centre
 layer=content_layer
-onclick=clientscript_5165
+onclick=colour_picker_click_ok
 
 // 1106:22
 [com_25]
@@ -656,7 +656,7 @@ height=280
 xmode=abs_centre
 ymode=abs_centre
 layer=com_43
-onvartransmit=clientscript_5158(clan_colour:com_14, clan_colour:com_16, clan_colour:sample){varplayer_2347}
+onvartransmit=colour_picker_get_colour(clan_colour:com_14, clan_colour:com_16, clan_colour:sample){varplayer_2347}
 
 // 1106:62
 [close_button]
@@ -666,7 +666,7 @@ height=13
 xmode=abs_right
 layer=close_button_layer_2
 graphic="aif_bronze_close_button_1,0"
-onclick=clientscript_5166
+onclick=colour_picker_click_close
 
 // 1106:63
 [com_66]

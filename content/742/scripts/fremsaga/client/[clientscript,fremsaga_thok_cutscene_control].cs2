@@ -1,0 +1,8 @@
+// 4669
+[clientscript,fremsaga_thok_cutscene_control](component $component0)
+switch_int (%varclient_1525) {
+    case default :
+        cam_reset;
+    case 1 :
+        ~fremsaga_thok_cutscene_1($component0);
+}

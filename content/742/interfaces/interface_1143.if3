@@ -58,7 +58,7 @@ y=103
 width=546
 height=360
 layer=com_17
-onvartransmit=clientscript_5349(-1, event_com){varplayer_2226, varplayer_2391, varplayer_2392, varplayer_2393, varplayer_2394}
+onvartransmit=loy_shop_set_view(-1, event_com){varplayer_2226, varplayer_2391, varplayer_2392, varplayer_2393, varplayer_2394}
 
 // 1143:6
 [com_6]
@@ -308,7 +308,7 @@ heightmode=minus
 layer=com_15
 hide=yes
 noclickthrough=yes
-onmouseleave=clientscript_4753
+onmouseleave=loy_shop_dropdown_mouseleave
 
 // 1143:27
 [com_27]
@@ -320,7 +320,7 @@ transmitop=1
 op1=Sort-by
 onmouseover=graphic_swapper3(interface_1143:com_28, 7850, interface_1143:com_30, 7851, interface_1143:com_29, 7852)
 onmouseleave=graphic_swapper3(interface_1143:com_28, 7847, interface_1143:com_30, 7848, interface_1143:com_29, 7849)
-onop=clientscript_4752
+onop=loy_shop_dropdown
 
 // 1143:28
 [com_28]
@@ -1114,7 +1114,7 @@ y=9
 width=749
 height=63
 layer=com_0
-onload=clientscript_5347
+onload=loy_shop_onload
 
 // 1143:105
 [com_105]
@@ -1362,7 +1362,7 @@ textalignh=centre
 textalignv=centre
 textshadow=yes
 colour=0xe6be78
-onvarctransmit=clientscript_5348(event_com){varclient_1648}
+onvarctransmit=loy_shop_set_balance(event_com){varclient_1648}
 
 // 1143:128
 [com_128]
@@ -1500,8 +1500,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_50
-onmouseover=clientscript_5364(interface_1143:com_36, interface_1143:com_37, interface_1143:com_38, 0)
-onmouseleave=clientscript_5364(interface_1143:com_36, interface_1143:com_37, interface_1143:com_38, 1)
+onmouseover=aif_3_component_fade_set(interface_1143:com_36, interface_1143:com_37, interface_1143:com_38, 0)
+onmouseleave=aif_3_component_fade_set(interface_1143:com_36, interface_1143:com_37, interface_1143:com_38, 1)
 
 // 1143:138
 [com_138]
@@ -1509,8 +1509,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_50
-onclick=clientscript_5361(interface_1143:com_170, interface_1143:com_171, interface_1143:com_172, 0)
-onrelease=clientscript_5361(interface_1143:com_170, interface_1143:com_171, interface_1143:com_172, 1)
+onclick=aif_3_component_fade_jump(interface_1143:com_170, interface_1143:com_171, interface_1143:com_172, 0)
+onrelease=aif_3_component_fade_jump(interface_1143:com_170, interface_1143:com_171, interface_1143:com_172, 1)
 
 // 1143:139
 [com_139]
@@ -1592,8 +1592,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_51
-onmouseover=clientscript_5364(interface_1143:com_33, interface_1143:com_34, interface_1143:com_35, 0)
-onmouseleave=clientscript_5364(interface_1143:com_33, interface_1143:com_34, interface_1143:com_35, 1)
+onmouseover=aif_3_component_fade_set(interface_1143:com_33, interface_1143:com_34, interface_1143:com_35, 0)
+onmouseleave=aif_3_component_fade_set(interface_1143:com_33, interface_1143:com_34, interface_1143:com_35, 1)
 
 // 1143:147
 [com_147]
@@ -1601,8 +1601,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_51
-onclick=clientscript_5361(interface_1143:com_173, interface_1143:com_174, interface_1143:com_175, 0)
-onrelease=clientscript_5361(interface_1143:com_173, interface_1143:com_174, interface_1143:com_175, 1)
+onclick=aif_3_component_fade_jump(interface_1143:com_173, interface_1143:com_174, interface_1143:com_175, 0)
+onrelease=aif_3_component_fade_jump(interface_1143:com_173, interface_1143:com_174, interface_1143:com_175, 1)
 
 // 1143:148
 [com_148]
@@ -1651,8 +1651,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_43
-onmouseover=clientscript_5364(interface_1143:com_176, interface_1143:com_177, interface_1143:com_178, 0)
-onmouseleave=clientscript_5364(interface_1143:com_176, interface_1143:com_177, interface_1143:com_178, 1)
+onmouseover=aif_3_component_fade_set(interface_1143:com_176, interface_1143:com_177, interface_1143:com_178, 0)
+onmouseleave=aif_3_component_fade_set(interface_1143:com_176, interface_1143:com_177, interface_1143:com_178, 1)
 
 // 1143:153
 [com_153]
@@ -1660,8 +1660,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_43
-onclick=clientscript_5361(interface_1143:com_179, interface_1143:com_180, interface_1143:com_181, 0)
-onrelease=clientscript_5361(interface_1143:com_179, interface_1143:com_180, interface_1143:com_181, 1)
+onclick=aif_3_component_fade_jump(interface_1143:com_179, interface_1143:com_180, interface_1143:com_181, 0)
+onrelease=aif_3_component_fade_jump(interface_1143:com_179, interface_1143:com_180, interface_1143:com_181, 1)
 
 // 1143:154
 [com_154]
@@ -1710,8 +1710,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_44
-onmouseover=clientscript_5364(interface_1143:com_182, interface_1143:com_183, interface_1143:com_184, 0)
-onmouseleave=clientscript_5364(interface_1143:com_182, interface_1143:com_183, interface_1143:com_184, 1)
+onmouseover=aif_3_component_fade_set(interface_1143:com_182, interface_1143:com_183, interface_1143:com_184, 0)
+onmouseleave=aif_3_component_fade_set(interface_1143:com_182, interface_1143:com_183, interface_1143:com_184, 1)
 
 // 1143:159
 [com_159]
@@ -1719,8 +1719,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_44
-onclick=clientscript_5361(interface_1143:com_185, interface_1143:com_186, interface_1143:com_187, 0)
-onrelease=clientscript_5361(interface_1143:com_185, interface_1143:com_186, interface_1143:com_187, 1)
+onclick=aif_3_component_fade_jump(interface_1143:com_185, interface_1143:com_186, interface_1143:com_187, 0)
+onrelease=aif_3_component_fade_jump(interface_1143:com_185, interface_1143:com_186, interface_1143:com_187, 1)
 
 // 1143:160
 [com_160]
@@ -1809,8 +1809,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_163
-onmouseover=clientscript_5364(interface_1143:com_188, interface_1143:com_189, interface_1143:com_190, 0)
-onmouseleave=clientscript_5364(interface_1143:com_188, interface_1143:com_189, interface_1143:com_190, 1)
+onmouseover=aif_3_component_fade_set(interface_1143:com_188, interface_1143:com_189, interface_1143:com_190, 0)
+onmouseleave=aif_3_component_fade_set(interface_1143:com_188, interface_1143:com_189, interface_1143:com_190, 1)
 
 // 1143:168
 [com_168]
@@ -1818,8 +1818,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_163
-onclick=clientscript_5361(interface_1143:com_191, interface_1143:com_192, interface_1143:com_193, 0)
-onrelease=clientscript_5361(interface_1143:com_191, interface_1143:com_192, interface_1143:com_193, 1)
+onclick=aif_3_component_fade_jump(interface_1143:com_191, interface_1143:com_192, interface_1143:com_193, 0)
+onrelease=aif_3_component_fade_jump(interface_1143:com_191, interface_1143:com_192, interface_1143:com_193, 1)
 
 // 1143:169
 [com_169]

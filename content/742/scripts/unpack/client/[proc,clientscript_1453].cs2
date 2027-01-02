@@ -16,5 +16,5 @@ cc_setdragdeadzone(5);
 cc_setdragdeadtime(5);
 cc_setondrag("bank_v2_bankitemdrag(event_mousey)");
 cc_setondragcomplete("bank_v2_bankitemdrop(event_com2)");
-cc_setonmouserepeat("clientscript_5495($obj1)");
-cc_setonmouseleave("clientscript_5495(null)");
+cc_setonmouserepeat("tli_info_text_object($obj1)");
+cc_setonmouseleave("tli_info_text_object(null)");

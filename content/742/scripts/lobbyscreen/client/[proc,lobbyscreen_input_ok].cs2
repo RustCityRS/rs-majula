@@ -12,7 +12,7 @@ if (string_length(%lobbyscreen_input) > 0) {
         case 0 :
             if (string_length(%lobbyscreen_input) > 0 & string_length($string0) > 0) {
                 if (chat_getfilter_private = ^chatfilter_off) {
-                    ~clientscript_3047(1);
+                    ~lobbyscreen_pane_friendslist_pmfilter_set(1);
                 }
                 chat_sendprivate(removetags($string0), %lobbyscreen_input);
             }
@@ -62,7 +62,7 @@ if (string_length(%lobbyscreen_input) > 0) {
             ~lobbyscreen_input_close;
             unknown_command_5626;
             %login_reply_last = -1;
-            ~clientscript_4701(1, %varclient_1553, %varclient_1554, %varclient_2150);
+            ~lobby_worldswitch_rightop(1, %varclient_1553, %varclient_1554, %varclient_2150);
             return;
     }
 }

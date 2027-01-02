@@ -1,0 +1,9 @@
+// 6113
+[clientscript,fremsaga_thok2_ending_montage_fade_out_component](component $component0, int $int1)
+def_int $int2 = if_gettrans($component0);
+$int2 = calc($int2 - $int1);
+if ($int2 < 0) {
+    $int2 = 0;
+    if_setontimer($component0, null);
+}
+if_settrans($component0, $int2);

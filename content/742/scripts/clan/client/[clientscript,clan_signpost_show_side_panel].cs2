@@ -1,0 +1,9 @@
+// 5111
+[clientscript,clan_signpost_show_side_panel](int $int0, boolean $boolean1)
+%varplayer_2317 = $int0;
+if ($boolean1 = true) {
+    ~clan_signpost_setup_side_tabs(1);
+} else {
+    ~clan_signpost_setup_side_tabs(0);
+}
+~clan_signpost_show_side_panel($boolean1);

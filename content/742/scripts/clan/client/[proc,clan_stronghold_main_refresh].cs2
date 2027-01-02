@@ -1,0 +1,23 @@
+// 4919
+[proc,clan_stronghold_main_refresh]
+def_int $int0 = 0;
+if (op718 = 1) {
+    if (%varplayerbit_9550 > 0) {
+        if (if_gethide(interface_1261:com_103) = false) {
+            ~clan_stronghold_main_show_hotspot_details(~clan_stronghold_main_hotspot_type_to_hotspot_id(%varplayerbit_9550));
+        }
+    } else {
+        ~clan_stronghold_main_clear_hotspot_details;
+        ~clan_stronghold_main_hide_build_panel;
+        ~clan_stronghold_main_update_hotspot_positions;
+        ~clan_stronghold_main_update_hotspot_appearances;
+        ~clan_stronghold_main_update_teleport_buttons;
+        ~clan_stronghold_main_save_layout_button_update;
+        ~clientscript_4864;
+        ~clientscript_4994;
+        ~clan_stronghold_main_custom_tiercheck;
+        ~clan_stronghold_main_update_custom_spot_tooltips;
+    }
+    ~clan_stronghold_main_showhide_hotspots_by_map_mode;
+}
+return;

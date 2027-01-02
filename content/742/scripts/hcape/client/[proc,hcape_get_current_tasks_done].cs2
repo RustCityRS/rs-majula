@@ -1,0 +1,13 @@
+// 5194
+[proc,hcape_get_current_tasks_done]()(int)
+def_int $int0 = -1;
+def_int $int1 = -1;
+switch_int (%varplayerbit_9646) {
+    case 1 :
+        $int0, $int1 = ~task_done_in_lumbridge;
+    case 2 :
+        $int0, $int1 = ~task_done_in_varrock;
+    case 3 :
+        $int0, $int1 = ~task_done_in_falador;
+}
+return($int0);

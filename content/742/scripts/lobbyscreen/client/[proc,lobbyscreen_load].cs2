@@ -1,10 +1,10 @@
 // 1299
 [proc,lobbyscreen_load](boolean $boolean0, int $int1)
 ~clientscript_6382;
-if_setonvartransmit(lobbyscreen:com_0, "clientscript_2354{varplayer_2411}");
-if_setonvartransmit(lobbyscreen:com_236, "clientscript_5950{varplayer_2536}");
+if_setonvartransmit(lobbyscreen:com_0, "lobbyscreen_email_validation_timer{varplayer_2411}");
+if_setonvartransmit(lobbyscreen:com_236, "lobbyscreen_launch_billing{varplayer_2536}");
 if (%varplayerbit_11162 < 1 & userdetail_quickchat = false) {
-    if_setonvartransmit(lobbyscreen:com_235, "clientscript_5937{email_validation}");
+    if_setonvartransmit(lobbyscreen:com_235, "evalid_show_popup{email_validation}");
 }
 if_settrans(lobbyscreen:com_336, 0);
 if ($int1 = 0) {
@@ -72,4 +72,4 @@ if (userdetail_lobby_lastloginday < date_runeday) {
 }
 if_setontimer(lobbyscreen:update_timer, "lobbyscreen_reboot_check(lobbyscreen:update_timer)");
 ~lobby_resize;
-if_setontimer(lobbyscreen:com_335, "clientscript_5954(lobbyscreen:com_336)");
+if_setontimer(lobbyscreen:com_335, "lobbyscreen_blackout_timer(lobbyscreen:com_336)");

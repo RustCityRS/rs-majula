@@ -1,0 +1,8 @@
+// 4958
+[proc,clan_stronghold_main_get_hotspot_details_by_hotspot_id](int $int0)(int, int, struct, struct, int)
+def_int $int1 = ~clan_stronghold_main_hotspot_id_to_hotspot_type($int0);
+def_int $int2 = ~clan_stronghold_main_hotspot_id_to_hotspot_tier($int0);
+def_int $int3 = ~clan_stronghold_main_building_type_to_hotspot_state($int1);
+def_struct $struct4 = ~clan_stronghold_main_building_type_to_building_struct($int1);
+def_struct $struct5 = ~clan_stronghold_main_building_type_to_upkeep_struct($int1);
+return($int1, $int2, $struct4, $struct5, $int3);

@@ -17,7 +17,7 @@ width=245
 height=270
 xmode=abs_centre
 layer=com_32
-onload=clientscript_5427
+onload=dom_handicap_spin_start
 
 // 1167:2
 [com_2]
@@ -384,8 +384,8 @@ ymode=abs_centre
 layer=com_51
 transmitop=1
 op1=Stop!
-onmouseover=clientscript_5411(interface_1167:com_46, interface_1167:com_48, interface_1167:com_47)
-onmouseleave=clientscript_5415(interface_1167:com_46, interface_1167:com_48, interface_1167:com_47)
+onmouseover=dom_button_swapper_red_on(interface_1167:com_46, interface_1167:com_48, interface_1167:com_47)
+onmouseleave=dom_button_swapper_red_off(interface_1167:com_46, interface_1167:com_48, interface_1167:com_47)
 
 // 1167:34
 [com_34]
@@ -412,8 +412,8 @@ ymode=abs_centre
 layer=com_50
 transmitop=1
 op1=Respin
-onmouseover=clientscript_5407(interface_1167:com_36, interface_1167:com_38, interface_1167:com_37)
-onmouseleave=clientscript_5408(interface_1167:com_36, interface_1167:com_38, interface_1167:com_37)
+onmouseover=dom_button_swapper_brown_on(interface_1167:com_36, interface_1167:com_38, interface_1167:com_37)
+onmouseleave=dom_button_swapper_brown_off(interface_1167:com_36, interface_1167:com_38, interface_1167:com_37)
 
 // 1167:36
 [com_36]
@@ -455,8 +455,8 @@ ymode=abs_centre
 layer=com_50
 transmitop=1
 op1=Stick
-onmouseover=clientscript_5411(interface_1167:com_24, interface_1167:com_26, interface_1167:com_25)
-onmouseleave=clientscript_5415(interface_1167:com_24, interface_1167:com_26, interface_1167:com_25)
+onmouseover=dom_button_swapper_red_on(interface_1167:com_24, interface_1167:com_26, interface_1167:com_25)
+onmouseleave=dom_button_swapper_red_off(interface_1167:com_24, interface_1167:com_26, interface_1167:com_25)
 
 // 1167:40
 [com_40]
@@ -468,8 +468,8 @@ ymode=abs_centre
 layer=com_50
 transmitop=1
 op1=Nudge down
-onmouseover=clientscript_5407(interface_1167:com_43, interface_1167:com_44, interface_1167:com_45)
-onmouseleave=clientscript_5408(interface_1167:com_43, interface_1167:com_44, interface_1167:com_45)
+onmouseover=dom_button_swapper_brown_on(interface_1167:com_43, interface_1167:com_44, interface_1167:com_45)
+onmouseleave=dom_button_swapper_brown_off(interface_1167:com_43, interface_1167:com_44, interface_1167:com_45)
 
 // 1167:41
 [com_41]
@@ -1424,8 +1424,8 @@ width=19
 height=19
 transmitop=1
 op1=Close
-onmouseover=clientscript_5399(interface_1167:com_136)
-onmouseleave=clientscript_5400(interface_1167:com_136)
+onmouseover=dom_close_button_swapper_on(interface_1167:com_136)
+onmouseleave=dom_close_button_swapper_off(interface_1167:com_136)
 onop=closebutton_click
 
 // 1167:136

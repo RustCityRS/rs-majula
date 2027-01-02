@@ -1,0 +1,53 @@
+// 5059
+[proc,clan_field_editor_configureelement](component $component0, obj $obj1, int $int2)
+def_int $int3 = calc($obj1 * 12);
+if ($int2 = 1) {
+    if (cc_find($component0, calc($int3 + 2)) = true) {
+        cc_setgraphic(graphic_7555);
+    }
+    if (cc_find($component0, calc($int3 + 3)) = true) {
+        cc_setgraphic(graphic_7554);
+    }
+    if (cc_find($component0, calc($int3 + 4)) = true) {
+        cc_setgraphic(graphic_7556);
+    }
+    if (cc_find($component0, $int3) = true) {
+        cc_setonmouseover(null);
+        cc_setonmouseleave(null);
+    }
+    if (if_gethide(interface_1111:com_18) = true) {
+        ~clan_field_editor_mouseoversettings($component0, $obj1, false);
+        if (cc_find($component0, calc($int3 + 1)) = true) {
+            cc_setonmouseover(clan_field_editor_mouseoversettings, event_com, $obj1, true, false, "Ii11");
+            cc_setonmouseleave(clan_field_editor_mouseoversettings, event_com, $obj1, false, false, "Ii11");
+        }
+    } else {
+        if (cc_find($component0, calc($int3 + 5)) = true) {
+            cc_setgraphic(graphic_7555);
+        }
+        if (cc_find($component0, calc($int3 + 6)) = true) {
+            cc_setgraphic(graphic_7554);
+        }
+        if (cc_find($component0, calc($int3 + 7)) = true) {
+            cc_setgraphic(graphic_7556);
+        }
+        if (cc_find($component0, calc($int3 + 10)) = true) {
+            cc_setgraphic(graphic_7408);
+        }
+        if (cc_find($component0, calc($int3 + 1)) = true) {
+            cc_setonmouseover(null);
+            cc_setonmouseleave(null);
+        }
+    }
+} else {
+    ~clan_field_editor_mouseoverelement($component0, $obj1, false);
+    ~clan_field_editor_mouseoversettings($component0, $obj1, false);
+    if (cc_find($component0, $int3) = true) {
+        cc_setonmouseover(clan_field_editor_mouseoverelement, event_com, $obj1, true, "Ii1");
+        cc_setonmouseleave(clan_field_editor_mouseoverelement, event_com, $obj1, false, "Ii1");
+    }
+    if (cc_find($component0, calc($int3 + 1)) = true) {
+        cc_setonmouseover(clan_field_editor_mouseoversettings, event_com, $obj1, true, true, "Ii11");
+        cc_setonmouseleave(clan_field_editor_mouseoversettings, event_com, $obj1, false, true, "Ii11");
+    }
+}

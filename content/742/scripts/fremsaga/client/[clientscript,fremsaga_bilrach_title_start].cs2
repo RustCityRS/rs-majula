@@ -1,0 +1,5 @@
+// 6151
+[clientscript,fremsaga_bilrach_title_start](string $string0)
+if_settext(interface_1268:com_1, $string0);
+%varclient_1888 = 0;
+if_setontimer(interface_1268:com_0, "fremsaga_bilrach_title_handler(1)");

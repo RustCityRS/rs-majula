@@ -1,0 +1,8 @@
+// 6685
+[clientscript,bigchinchompa_shop_info_init](component $component0)
+cc_deleteall(interface_1340:com_24);
+~aif_gold_frame_3(interface_1340:com_24);
+if_sethide(interface_1340:com_24, true);
+%varclient_2015 = null;
+if_setonclick($component0, "bigchinchompa_shop_info_close");
+if_setonclick(interface_1340:com_26, "bigchinchompa_shop_info_close");

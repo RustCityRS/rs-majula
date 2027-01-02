@@ -1,0 +1,9 @@
+// 6068
+[clientscript,chatv2_destroy_keypress](int $key0, char $char1, component $component2, component $component3, component $component4, component $component5)
+if (map_lang = 0 & $key0 = ^key_y | map_lang = 1 & $key0 = ^key_j | map_lang = 2 & $key0 = ^key_o | map_lang = 3 & $key0 = ^key_s) {
+    if_settrans($component4, 0);
+    if_sendtofront($component2);
+} else if ($key0 = ^key_n) {
+    if_settrans($component5, 0);
+    if_sendtofront($component3);
+}

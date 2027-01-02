@@ -310,8 +310,8 @@ if (getwindowmode >= ^windowmode_resizable) {
                 if_setonmouseleave(~clientscript_2459($int0), null);
                 if_setgraphic(~clientscript_2459($int0), graphic_1835);
             } else {
-                if_setonmouseover(~clientscript_2459($int0), "clientscript_2462(event_com, true)");
-                if_setonmouseleave(~clientscript_2459($int0), "clientscript_2462(event_com, false)");
+                if_setonmouseover(~clientscript_2459($int0), "if_side_stone_hover(event_com, true)");
+                if_setonmouseleave(~clientscript_2459($int0), "if_side_stone_hover(event_com, false)");
             }
             $int0 = calc($int0 + 1);
         }

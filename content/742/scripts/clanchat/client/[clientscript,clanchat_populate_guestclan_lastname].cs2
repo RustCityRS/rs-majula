@@ -1,0 +1,7 @@
+// 4625
+[clientscript,clanchat_populate_guestclan_lastname]
+if (compare(%last_guestclanchannel, ^string_empty) ! 0 & compare(%last_guestclanchannel, null) ! 0) {
+    %stringdialog_suggested_string = %last_guestclanchannel;
+} else {
+    %stringdialog_suggested_string = ^string_empty;
+}

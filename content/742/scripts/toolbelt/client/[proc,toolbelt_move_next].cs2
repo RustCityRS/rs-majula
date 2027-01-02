@@ -1,0 +1,11 @@
+// 5547
+[proc,toolbelt_move_next](int $int0)
+def_int $int1 = 0;
+if (%varclient_1724 < ~clientscript_5550 & %varclient_1726 = false) {
+    %varclient_1808 = %varclient_1809;
+    sound_vorbis_volume(vorbis_9178, 1, 0, 50);
+    %varclient_1724 = calc(%varclient_1724 + 1);
+    $int1 = ~toolbelt_draw_anim;
+    if_setontimer(interface_1178:com_78, "toolbelt_move_timer(-100, $int1, 0, $int0)");
+    %varclient_1726 = true;
+}

@@ -1,0 +1,14 @@
+// 4845
+[clientscript,clan_custom_details_tab_onop](int $int0)
+if (~clan_custom_slot_disabled(%varplayerbit_9558) = true) {
+    return;
+}
+switch_int (%varplayerbit_9558) {
+    case 1 :
+        %varplayerbit_9563 = $int0;
+    case 2 :
+        %varplayerbit_9572 = $int0;
+    case 3 :
+        %varplayerbit_9581 = $int0;
+}
+~clan_custom_details_tab_update($int0);

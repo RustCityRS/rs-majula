@@ -37,10 +37,10 @@ if_setonmouseleave(lobbyscreen:clanchat_tab, "text_colour_swapper(lobbyscreen:cl
 if_setonmouseleave(lobbyscreen:com_191, "text_colour_swapper(lobbyscreen:com_255, 0xebe0bc)");
 if_setonmouseleave(lobbyscreen:options_tab, "text_colour_swapper(lobbyscreen:options_tab_text, 0xebe0bc)");
 if ($int0 ! 5) {
-    ~clientscript_3161(0);
+    ~lobbyscreen_pane_clanchat_inputonoff(0);
 }
 if ($int0 ! 3) {
-    ~clientscript_4556(0);
+    ~lobbyscreen_pane_friendschat_inputonoff(0);
 }
 if ($int0 = 1) {
     if_setposition(lobbyscreen:update_timer, 0, 3, ^setpos_abs_centre, ^setpos_abs_bottom);
@@ -78,13 +78,13 @@ switch_int ($int0) {
         if_setonmouseover(lobbyscreen:clanchat_tab, null);
         if_setonmouseleave(lobbyscreen:clanchat_tab, null);
         cc_deleteall(lobbyscreen:clanchat_tab);
-        ~clientscript_3161(1);
+        ~lobbyscreen_pane_clanchat_inputonoff(1);
     case 3 :
         if_setgraphic(lobbyscreen:com_254, graphic_4671);
         if_setonmouseover(lobbyscreen:com_191, null);
         if_setonmouseleave(lobbyscreen:com_191, null);
         cc_deleteall(lobbyscreen:com_191);
-        ~clientscript_4556(1);
+        ~lobbyscreen_pane_friendschat_inputonoff(1);
     case 4 :
         if_setgraphic(lobbyscreen:options_tab_graphic, graphic_4671);
         if_setonmouseover(lobbyscreen:options_tab, null);

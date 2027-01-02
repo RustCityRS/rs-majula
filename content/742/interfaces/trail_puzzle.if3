@@ -32,8 +32,8 @@ y=279
 width=42
 height=44
 layer=content_layer
-onmouseover=clientscript_3629(trail_puzzle:puzzle_complete_layer1, trail_puzzle:puzzle_hint_text, ^white)
-onmouseleave=clientscript_3630(trail_puzzle:puzzle_complete_layer1, trail_puzzle:puzzle_hint_text, 0xfad782)
+onmouseover=trail_show_hiddenrunes(trail_puzzle:puzzle_complete_layer1, trail_puzzle:puzzle_hint_text, ^white)
+onmouseleave=trail_hide_hiddenrunes(trail_puzzle:puzzle_complete_layer1, trail_puzzle:puzzle_hint_text, 0xfad782)
 
 // 363:3
 [puzzletop]

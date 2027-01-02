@@ -1,0 +1,26 @@
+// 6360
+[proc,if_highlight_set_blocker](component $component0)
+~if_highlight_cleanup_blockers_from_index(0);
+if (~if3_component_is_showing($component0) = false) {
+    return;
+}
+if (~if_highlight_is_blocker($component0) = true) {
+    return;
+}
+if (~if3_component_is_showing(%varclient_1939) = false) {
+    %varclient_1939 = $component0;
+} else if (~if3_component_is_showing(%varclient_1940) = false) {
+    %varclient_1940 = $component0;
+} else if (~if3_component_is_showing(%varclient_1941) = false) {
+    %varclient_1941 = $component0;
+} else if (~if3_component_is_showing(%varclient_1942) = false) {
+    %varclient_1942 = $component0;
+} else if (~if3_component_is_showing(%varclient_1943) = false) {
+    %varclient_1943 = $component0;
+} else if (~if3_component_is_showing(%varclient_1944) = false) {
+    %varclient_1944 = $component0;
+} else if (~if3_component_is_showing(%varclient_1945) = false) {
+    %varclient_1945 = $component0;
+} else if (~if3_component_is_showing(%varclient_1946) = false) {
+    %varclient_1946 = $component0;
+}

@@ -2,6 +2,6 @@
 [proc,options_poh]
 def_string $string0 = null;
 $string0 = "House options";
-if_setonmouserepeat(options:houseoptions, "clientscript_5332(event_com, options:options_tooltip, $string0, 25, 180)");
+if_setonmouserepeat(options:houseoptions, "addtooltip_graphics(event_com, options:options_tooltip, $string0, 25, 180)");
 %tooltip_built = 0;
 ~clientscript_5641(options:houseoptions, 0);

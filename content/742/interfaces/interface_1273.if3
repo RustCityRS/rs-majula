@@ -124,7 +124,7 @@ width=765
 height=503
 xmode=abs_centre
 ymode=abs_centre
-onload=clientscript_6160
+onload=rcsiphonxp_shop_init
 
 // 1273:11
 [com_11]
@@ -349,7 +349,7 @@ layer=com_10
 transmitop=1
 op1=Items
 onmouseleave=deltooltip(interface_1273:com_36)
-onop=clientscript_6163(0)
+onop=rcsiphon_shop_set_tab(0)
 onmouserepeat=addtooltip(event_com, interface_1273:com_36, "Buy runecrafting related rewards.", 5, 300)
 
 // 1273:34
@@ -363,7 +363,7 @@ layer=com_10
 transmitop=1
 op1=Esteem
 onmouseleave=deltooltip(interface_1273:com_36)
-onop=clientscript_6163(1)
+onop=rcsiphon_shop_set_tab(1)
 onmouserepeat=addtooltip(event_com, interface_1273:com_36, "Show off your achievements in the runespan with an esteem icon for your wicked robes.", 5, 300)
 
 // 1273:35
@@ -377,7 +377,7 @@ layer=com_10
 transmitop=1
 op1=Re-colour
 onmouseleave=deltooltip(interface_1273:com_36)
-onop=clientscript_6163(2)
+onop=rcsiphon_shop_set_tab(2)
 onmouserepeat=addtooltip(event_com, interface_1273:com_36, "Change the colour of your wicked robes.", 5, 300)
 
 // 1273:36
@@ -741,7 +741,7 @@ text=2147000000
 textalignv=centre
 textshadow=yes
 colour=0xe6be78
-onvarctransmit=clientscript_6161{varclient_1909}
+onvarctransmit=rcsiphonxp_shop_update_points{varclient_1909}
 
 // 1273:67
 [com_67]
@@ -769,7 +769,7 @@ text=0
 textalignv=centre
 textshadow=yes
 colour=0xe6be78
-onvartransmit=clientscript_6183{varplayer_2575}
+onvartransmit=rcsiphonxp_update_cost{varplayer_2575}
 
 // 1273:69
 [com_69]
@@ -781,7 +781,7 @@ height=20
 layer=com_25
 transmitop=1
 op1=Select colour
-onop=clientscript_6182(event_com, 0)
+onop=rcsiphonxp_recol_model(event_com, 0)
 
 // 1273:70
 [com_70]
@@ -793,8 +793,8 @@ height=20
 layer=com_25
 transmitop=1
 op1=Select colour
-onop=clientscript_6182(event_com, 1)
-onclick=clientscript_6182(event_com, 1)
+onop=rcsiphonxp_recol_model(event_com, 1)
+onclick=rcsiphonxp_recol_model(event_com, 1)
 
 // 1273:71
 [com_71]
@@ -807,7 +807,7 @@ xmode=abs_right
 layer=com_25
 transmitop=1
 op1=Select colour
-onop=clientscript_6182(event_com, 2)
+onop=rcsiphonxp_recol_model(event_com, 2)
 
 // 1273:72
 [com_72]
@@ -820,7 +820,7 @@ xmode=abs_right
 layer=com_25
 transmitop=1
 op1=Select colour
-onop=clientscript_6182(event_com, 3)
+onop=rcsiphonxp_recol_model(event_com, 3)
 
 // 1273:73
 [com_73]
@@ -832,7 +832,7 @@ height=20
 layer=com_25
 transmitop=1
 op1=Select colour
-onop=clientscript_6182(event_com, 4)
+onop=rcsiphonxp_recol_model(event_com, 4)
 
 // 1273:74
 [com_74]
@@ -844,7 +844,7 @@ height=20
 layer=com_25
 transmitop=1
 op1=Select colour
-onop=clientscript_6182(event_com, 5)
+onop=rcsiphonxp_recol_model(event_com, 5)
 
 // 1273:75
 [com_75]
@@ -857,7 +857,7 @@ xmode=abs_right
 layer=com_25
 transmitop=1
 op1=Select colour
-onop=clientscript_6182(event_com, 6)
+onop=rcsiphonxp_recol_model(event_com, 6)
 
 // 1273:76
 [com_76]
@@ -870,7 +870,7 @@ xmode=abs_right
 layer=com_25
 transmitop=1
 op1=Select colour
-onop=clientscript_6182(event_com, 7)
+onop=rcsiphonxp_recol_model(event_com, 7)
 
 // 1273:77
 [com_77]
@@ -882,7 +882,7 @@ height=20
 layer=com_25
 transmitop=1
 op1=Select colour
-onop=clientscript_6182(event_com, 8)
+onop=rcsiphonxp_recol_model(event_com, 8)
 
 // 1273:78
 [com_78]
@@ -894,7 +894,7 @@ height=20
 layer=com_25
 transmitop=1
 op1=Select colour
-onop=clientscript_6182(event_com, 9)
+onop=rcsiphonxp_recol_model(event_com, 9)
 
 // 1273:79
 [com_79]
@@ -907,7 +907,7 @@ xmode=abs_right
 layer=com_25
 transmitop=1
 op1=Select colour
-onop=clientscript_6182(event_com, 10)
+onop=rcsiphonxp_recol_model(event_com, 10)
 
 // 1273:80
 [com_80]
@@ -920,7 +920,7 @@ xmode=abs_right
 layer=com_25
 transmitop=1
 op1=Select colour
-onop=clientscript_6182(event_com, 11)
+onop=rcsiphonxp_recol_model(event_com, 11)
 
 // 1273:81
 [com_81]
@@ -932,7 +932,7 @@ height=20
 layer=com_25
 transmitop=1
 op1=Select colour
-onop=clientscript_6182(event_com, 12)
+onop=rcsiphonxp_recol_model(event_com, 12)
 
 // 1273:82
 [com_82]
@@ -944,7 +944,7 @@ height=20
 layer=com_25
 transmitop=1
 op1=Select colour
-onop=clientscript_6182(event_com, 13)
+onop=rcsiphonxp_recol_model(event_com, 13)
 
 // 1273:83
 [com_83]
@@ -957,7 +957,7 @@ xmode=abs_right
 layer=com_25
 transmitop=1
 op1=Select colour
-onop=clientscript_6182(event_com, 14)
+onop=rcsiphonxp_recol_model(event_com, 14)
 
 // 1273:84
 [com_84]
@@ -970,7 +970,7 @@ xmode=abs_right
 layer=com_25
 transmitop=1
 op1=Select colour
-onop=clientscript_6182(event_com, 15)
+onop=rcsiphonxp_recol_model(event_com, 15)
 
 // 1273:85
 [com_85]
@@ -1006,8 +1006,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_7
-onmouseover=clientscript_5364(interface_1273:com_89, interface_1273:com_90, interface_1273:com_91, 0)
-onmouseleave=clientscript_5364(interface_1273:com_89, interface_1273:com_90, interface_1273:com_91, 1)
+onmouseover=aif_3_component_fade_set(interface_1273:com_89, interface_1273:com_90, interface_1273:com_91, 0)
+onmouseleave=aif_3_component_fade_set(interface_1273:com_89, interface_1273:com_90, interface_1273:com_91, 1)
 
 // 1273:89
 [com_89]
@@ -1046,8 +1046,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_7
-onclick=clientscript_5361(interface_1273:com_93, interface_1273:com_94, interface_1273:com_95, 0)
-onrelease=clientscript_5361(interface_1273:com_93, interface_1273:com_94, interface_1273:com_95, 1)
+onclick=aif_3_component_fade_jump(interface_1273:com_93, interface_1273:com_94, interface_1273:com_95, 0)
+onrelease=aif_3_component_fade_jump(interface_1273:com_93, interface_1273:com_94, interface_1273:com_95, 1)
 
 // 1273:93
 [com_93]
@@ -1127,8 +1127,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_8
-onmouseover=clientscript_5364(interface_1273:com_101, interface_1273:com_102, interface_1273:com_103, 0)
-onmouseleave=clientscript_5364(interface_1273:com_101, interface_1273:com_102, interface_1273:com_103, 1)
+onmouseover=aif_3_component_fade_set(interface_1273:com_101, interface_1273:com_102, interface_1273:com_103, 0)
+onmouseleave=aif_3_component_fade_set(interface_1273:com_101, interface_1273:com_102, interface_1273:com_103, 1)
 
 // 1273:101
 [com_101]
@@ -1167,8 +1167,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_8
-onclick=clientscript_5361(interface_1273:com_105, interface_1273:com_106, interface_1273:com_107, 0)
-onrelease=clientscript_5361(interface_1273:com_105, interface_1273:com_106, interface_1273:com_107, 1)
+onclick=aif_3_component_fade_jump(interface_1273:com_105, interface_1273:com_106, interface_1273:com_107, 0)
+onrelease=aif_3_component_fade_jump(interface_1273:com_105, interface_1273:com_106, interface_1273:com_107, 1)
 
 // 1273:105
 [com_105]

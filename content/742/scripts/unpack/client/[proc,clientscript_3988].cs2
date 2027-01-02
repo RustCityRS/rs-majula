@@ -20,7 +20,7 @@ def_int $int15 = 15;
 def_int $int16 = 0;
 while ($int9 < calc(enum_getoutputcount(enum_3485) + 6)) {
     $int2 = enum(int, int, $enum10, $int1);
-    $struct4 = ~clientscript_6798($int2);
+    $struct4 = ~task_get_struct($int2);
     if ($struct4 = struct_1643) {
         $int1 = 0;
         if ($enum10 = enum_3484) {

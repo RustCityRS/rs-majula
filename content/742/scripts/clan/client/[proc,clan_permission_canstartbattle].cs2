@@ -1,0 +1,6 @@
+// 6013
+[proc,clan_permission_canstartbattle](int $int0)(int)
+if (activeclansettings_find_affined = true) {
+    return(~clan_permission_canstartbattle_nofind($int0));
+}
+return(0);

@@ -146,7 +146,7 @@ switch_int ($int0) {
             }
             $string0 = "You may gather the Tears of Guthix once every week.";
         } else if ($int1 = 3) {
-            if (%qp >= %tog_qp_before_return | ~clientscript_4218 <= 0) {
+            if (%qp >= %tog_qp_before_return | ~tog_xp_needed_before_return <= 0) {
                 $int2 = 1;
             }
             $string0 = "You must have gained a Quest Point or 100,000 total experience to enter Juna's cavern.";
@@ -296,15 +296,15 @@ switch_int ($int0) {
         }
     case 911 :
         if ($int1 = 1) {
-            $string0 = "You should have a combat level of at least <tostring(struct_param(~clientscript_6798($int0), param_2233))>.";
-            if (~comlevel >= struct_param(~clientscript_6798($int0), param_2233)) {
+            $string0 = "You should have a combat level of at least <tostring(struct_param(~task_get_struct($int0), param_2233))>.";
+            if (~comlevel >= struct_param(~task_get_struct($int0), param_2233)) {
                 $int2 = 1;
             }
         }
     case 916, 915 :
         if ($int1 = 1) {
-            $string0 = "You should have a combat level of at least <tostring(struct_param(~clientscript_6798($int0), param_2233))>.";
-            if (~comlevel >= struct_param(~clientscript_6798($int0), param_2233)) {
+            $string0 = "You should have a combat level of at least <tostring(struct_param(~task_get_struct($int0), param_2233))>.";
+            if (~comlevel >= struct_param(~task_get_struct($int0), param_2233)) {
                 $int2 = 1;
             }
         }
@@ -338,29 +338,29 @@ switch_int ($int0) {
         }
     case 818 :
         if ($int1 = 2) {
-            $string0 = "You need a combat level of at least <tostring(struct_param(~clientscript_6798($int0), param_2233))>.";
-            if (~comlevel >= struct_param(~clientscript_6798($int0), param_2233)) {
+            $string0 = "You need a combat level of at least <tostring(struct_param(~task_get_struct($int0), param_2233))>.";
+            if (~comlevel >= struct_param(~task_get_struct($int0), param_2233)) {
                 $int2 = 1;
             }
         }
     case 819 :
         if ($int1 = 2) {
-            $string0 = "You need a combat level of at least <tostring(struct_param(~clientscript_6798($int0), param_2233))>.";
-            if (~comlevel >= struct_param(~clientscript_6798($int0), param_2233)) {
+            $string0 = "You need a combat level of at least <tostring(struct_param(~task_get_struct($int0), param_2233))>.";
+            if (~comlevel >= struct_param(~task_get_struct($int0), param_2233)) {
                 $int2 = 1;
             }
         }
     case 820 :
         if ($int1 = 3) {
-            $string0 = "You need a combat level of at least <tostring(struct_param(~clientscript_6798($int0), param_2233))>.";
-            if (~comlevel >= struct_param(~clientscript_6798($int0), param_2233)) {
+            $string0 = "You need a combat level of at least <tostring(struct_param(~task_get_struct($int0), param_2233))>.";
+            if (~comlevel >= struct_param(~task_get_struct($int0), param_2233)) {
                 $int2 = 1;
             }
         }
     case 822 :
         if ($int1 = 3) {
-            $string0 = "You need a combat level of at least <tostring(struct_param(~clientscript_6798($int0), param_2233))>.";
-            if (~comlevel >= struct_param(~clientscript_6798($int0), param_2233)) {
+            $string0 = "You need a combat level of at least <tostring(struct_param(~task_get_struct($int0), param_2233))>.";
+            if (~comlevel >= struct_param(~task_get_struct($int0), param_2233)) {
                 $int2 = 1;
             }
         }
@@ -380,8 +380,8 @@ switch_int ($int0) {
         }
     case 908 :
         if ($int1 = 1) {
-            $string0 = "You need a combat level of at least <tostring(struct_param(~clientscript_6798($int0), param_2233))>.";
-            if (~comlevel >= struct_param(~clientscript_6798($int0), param_2233)) {
+            $string0 = "You need a combat level of at least <tostring(struct_param(~task_get_struct($int0), param_2233))>.";
+            if (~comlevel >= struct_param(~task_get_struct($int0), param_2233)) {
                 $int2 = 1;
             }
         }
@@ -423,7 +423,7 @@ switch_int ($int0) {
     case 991 :
         if ($int1 = 1) {
             $string0 = "You need to have a combined level of 500 or more for your Temple Trekking companions.";
-            if (~clientscript_6034 >= 500) {
+            if (~tt2_get_sum_level >= 500) {
                 $int2 = 1;
             }
         }

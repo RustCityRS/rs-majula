@@ -4,12 +4,12 @@ def_string $string0 = null;
 if (%option_chat = 1) {
     if_setgraphic(options:optchat, "options_boxes,0");
     $string0 = "Chat effects<br>(currently off)";
-    if_setonmouserepeat(options:optchat, "clientscript_5332(event_com, options:options_tooltip, $string0, 25, 180)");
+    if_setonmouserepeat(options:optchat, "addtooltip_graphics(event_com, options:options_tooltip, $string0, 25, 180)");
     %tooltip_built = 0;
 } else if (%option_chat = 0) {
     if_setgraphic(options:optchat, "options_boxes,1");
     $string0 = "Chat effects<br>(currently on)";
-    if_setonmouserepeat(options:optchat, "clientscript_5332(event_com, options:options_tooltip, $string0, 25, 180)");
+    if_setonmouserepeat(options:optchat, "addtooltip_graphics(event_com, options:options_tooltip, $string0, 25, 180)");
     %tooltip_built = 0;
 }
 ~clientscript_5641(options:optchat, calc((%option_chat + 1) % 2));

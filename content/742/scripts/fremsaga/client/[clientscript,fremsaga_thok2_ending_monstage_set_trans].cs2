@@ -1,0 +1,9 @@
+// 6119
+[clientscript,fremsaga_thok2_ending_monstage_set_trans](component $component0, int $int1, int $int2, int $int3)
+$int3 = calc($int3 + 1);
+if ($int3 > $int2) {
+    if_settrans($component0, $int1);
+    if_setontimer($component0, null);
+} else {
+    if_setontimer($component0, "fremsaga_thok2_ending_monstage_set_trans(event_com, $int1, $int2, $int3)");
+}

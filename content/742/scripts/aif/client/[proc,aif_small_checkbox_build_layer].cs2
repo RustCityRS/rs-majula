@@ -1,0 +1,28 @@
+// 5717
+[proc,aif_small_checkbox_build_layer](component $component0, graphic $graphic1, graphic $graphic2, graphic $graphic3)
+def_int $int4 = 0;
+if ($component0 = null) {
+    return;
+}
+cc_deleteall($component0);
+$int4 = if_getnextsubid($component0);
+cc_create($component0, ^iftype_graphic, $int4);
+cc_setsize(16384, 16384, ^setsize_rel, ^setsize_rel);
+cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre);
+cc_setgraphic($graphic1);
+$int4 = if_getnextsubid($component0);
+cc_create($component0, ^iftype_graphic, $int4);
+cc_setsize(16384, 16384, ^setsize_rel, ^setsize_rel);
+cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre);
+cc_setgraphic($graphic2);
+cc_settrans(255);
+cc_setonmouseover("aif_component_fade_child_set($component0, $int4, 0)");
+cc_setonmouseleave("aif_component_fade_child_set($component0, $int4, 1)");
+$int4 = if_getnextsubid($component0);
+cc_create($component0, ^iftype_graphic, $int4);
+cc_setsize(16384, 16384, ^setsize_rel, ^setsize_rel);
+cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre);
+cc_setgraphic($graphic3);
+cc_settrans(255);
+cc_setonclick("aif_component_fade_child_jump($component0, $int4, 0)");
+cc_setonrelease("aif_component_fade_child_jump($component0, $int4, 255)");

@@ -10,7 +10,7 @@ switch_int ($key3) {
         if (keyheld_shift = false) {
             return;
         }
-        ~clientscript_1553($key3, %clan_create_input_caret_varc, %clan_create_input_varc);
+        ~caret_movecaret_key($key3, %clan_create_input_caret_varc, %clan_create_input_varc);
     case ^key_backspace :
         if (string_length(%clan_create_input_varc) > 0) {
             %clan_create_input_varc = substring(%clan_create_input_varc, 0, calc(string_length(%clan_create_input_varc) - 1));

@@ -1,0 +1,13 @@
+// 6168
+[proc,rcsiphonxp_build_esteem_page]
+def_int $int0 = 0;
+def_int $int1 = 10;
+if_sethide(interface_1273:com_15, false);
+~rcsiphonxp_shop_esteem_icons(interface_1273:com_15);
+$int1 = ~rcsiphonxp_shop_esteem_background($int1, interface_1273:com_15);
+while ($int0 < 10) {
+    if (cc_find(interface_1273:com_15, $int0) = true) {
+        op377;
+    }
+    $int0 = calc($int0 + 1);
+}

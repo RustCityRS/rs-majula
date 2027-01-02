@@ -4,7 +4,7 @@ def_int $int2 = 0;
 def_obj $obj3 = inv_getobj(worn, 3);
 def_int $int4 = 0;
 if ($obj3 = greater_runic_staff_24203 | $obj3 = runic_staff_24200) {
-    $int2 = ~clientscript_6185($obj0, $component1);
+    $int2 = ~rcsiphonxp_rune_cost($obj0, $component1);
 }
 if ($obj0 = airrune) {
     if (oc_param($obj3, param_972) = 1) {
@@ -71,7 +71,7 @@ if ($obj0 = airrune) {
     if (($component1 = magic:wind_surge | $component1 = magic:water_surge | $component1 = magic:earth_surge | $component1 = magic:fire_surge | $component1 = rand_magic:wind_surge | $component1 = rand_magic:earth_surge | $component1 = rand_magic:water_surge | $component1 = rand_magic:fire_surge) & (inv_getobj(worn, 5) = rand_reward_wave_surge_box | inv_getobj(worn, 5) = rand_wave_surge_box | inv_getobj(worn, 5) = rand_wave_surge_box_b) & %rand_reward_spell_box_surge_charges > 0) {
         $int2 = calc($int2 + %rand_reward_spell_box_surge_charges * 7);
     }
-    if (~clientscript_5481 = true) {
+    if (~use_hvh_runes = true) {
         $int2 = calc($int2 + inv_total(inv, hvh_elemental_rune));
     }
     return($int2);
@@ -144,7 +144,7 @@ if ($obj0 = waterrune) {
         return(99999999);
     }
     $int2 = calc($int2 + inv_total(inv, waterrune) + inv_total(inv, rand_waterrune) + inv_total(inv, rand_waterrune_b) + ~inv_total_available(inv, steamrune) + ~inv_total_available(inv, mistrune) + ~inv_total_available(inv, mudrune) + inv_total(inv, water_rune_20940));
-    if (~clientscript_5481 = true) {
+    if (~use_hvh_runes = true) {
         $int2 = calc($int2 + inv_total(inv, hvh_elemental_rune));
     }
     return($int2);
@@ -214,7 +214,7 @@ if ($obj0 = earthrune) {
         return(99999999);
     }
     $int2 = calc($int2 + inv_total(inv, earthrune) + inv_total(inv, rand_earthrune) + inv_total(inv, rand_earthrune_b) + ~inv_total_available(inv, dustrune) + ~inv_total_available(inv, lavarune) + ~inv_total_available(inv, mudrune) + inv_total(inv, earth_rune_20942));
-    if (~clientscript_5481 = true) {
+    if (~use_hvh_runes = true) {
         $int2 = calc($int2 + inv_total(inv, hvh_elemental_rune));
     }
     return($int2);
@@ -284,7 +284,7 @@ if ($obj0 = firerune) {
         return(99999999);
     }
     $int2 = calc($int2 + inv_total(inv, firerune) + inv_total(inv, rand_firerune) + inv_total(inv, rand_firerune_b) + ~inv_total_available(inv, steamrune) + ~inv_total_available(inv, smokerune) + ~inv_total_available(inv, lavarune) + inv_total(inv, fire_rune_20939));
-    if (~clientscript_5481 = true) {
+    if (~use_hvh_runes = true) {
         $int2 = calc($int2 + inv_total(inv, hvh_elemental_rune));
     }
     return($int2);
@@ -293,7 +293,7 @@ if ($obj0 = pest_interface_staffs) {
     return(calc(~inv_total_available(worn, guthix_staff) + ~inv_total_available(worn, pest_void_knight_mace)));
 }
 if ($obj0 = slayer_staff) {
-    return(calc(~inv_total_available(worn, slayer_staff) + ~inv_total_available(worn, staff_of_light) + ~inv_total_available(worn, lent_staff_of_light) + ~inv_total_available(worn, staff_of_light_22207) + ~inv_total_available(worn, staff_of_light_22213) + ~inv_total_available(worn, staff_of_light_22211) + ~inv_total_available(worn, staff_of_light_22209) + ~clientscript_6185($obj0, $component1)));
+    return(calc(~inv_total_available(worn, slayer_staff) + ~inv_total_available(worn, staff_of_light) + ~inv_total_available(worn, lent_staff_of_light) + ~inv_total_available(worn, staff_of_light_22207) + ~inv_total_available(worn, staff_of_light_22213) + ~inv_total_available(worn, staff_of_light_22211) + ~inv_total_available(worn, staff_of_light_22209) + ~rcsiphonxp_rune_cost($obj0, $component1)));
 }
 if ($obj0 = ibanstaff | $obj0 = saradomin_staff | $obj0 = zamorak_staff) {
     return(~inv_total_available(worn, $obj0));
@@ -312,7 +312,7 @@ if ($obj0 = pvpw_staff) {
 if ($obj0 = arcane_capacitor__c) {
     return(~inv_total_available(worn, arcane_capacitor__c));
 }
-if (~clientscript_5481 = true) {
+if (~use_hvh_runes = true) {
     switch_obj ($obj0) {
         case bodyrune, mindrune, cosmicrune, chaosrune, naturerune, deathrune, lawrune, soulrune, bloodrune, astralrune, armadyl_rune :
             return(calc(~inv_total_available(inv, $obj0) + ~inv_total_available(inv, hvh_catalytic_rune)));

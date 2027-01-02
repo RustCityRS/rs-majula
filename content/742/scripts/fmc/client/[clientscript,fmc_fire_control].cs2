@@ -1,0 +1,7 @@
+// 4090
+[clientscript,fmc_fire_control](int $int0, int $int1)
+if ($int0 = 1) {
+    if_setontimer(interface_1202:com_0, "fmc_lit_fire($int1)");
+} else {
+    if_setontimer(interface_1202:com_0, "fmc_fire_out($int1)");
+}

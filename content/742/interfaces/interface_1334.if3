@@ -133,7 +133,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_11
 candrop=yes
-ondragcomplete=clientscript_6638(event_com, event_comsubid, event_com2, event_comsubid2)
+ondragcomplete=clav_buff_dropped(event_com, event_comsubid, event_com2, event_comsubid2)
 
 // 1334:14
 [com_14]
@@ -145,7 +145,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_11
 candrop=yes
-ondragcomplete=clientscript_6638(event_com, event_comsubid, event_com2, event_comsubid2)
+ondragcomplete=clav_buff_dropped(event_com, event_comsubid, event_com2, event_comsubid2)
 
 // 1334:15
 [com_15]
@@ -158,7 +158,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_11
 candrop=yes
-ondragcomplete=clientscript_6638(event_com, event_comsubid, event_com2, event_comsubid2)
+ondragcomplete=clav_buff_dropped(event_com, event_comsubid, event_com2, event_comsubid2)
 
 // 1334:16
 [com_16]
@@ -170,7 +170,7 @@ height=32
 layer=com_11
 hide=yes
 candrop=yes
-ondragcomplete=clientscript_6638(event_com, event_comsubid, event_com2, event_comsubid2)
+ondragcomplete=clav_buff_dropped(event_com, event_comsubid, event_com2, event_comsubid2)
 
 // 1334:17
 [com_17]
@@ -182,7 +182,7 @@ height=32
 layer=com_11
 hide=yes
 candrop=yes
-ondragcomplete=clientscript_6638(event_com, event_comsubid, event_com2, event_comsubid2)
+ondragcomplete=clav_buff_dropped(event_com, event_comsubid, event_com2, event_comsubid2)
 
 // 1334:18
 [com_18]
@@ -194,7 +194,7 @@ height=32
 layer=com_11
 hide=yes
 candrop=yes
-ondragcomplete=clientscript_6638(event_com, event_comsubid, event_com2, event_comsubid2)
+ondragcomplete=clav_buff_dropped(event_com, event_comsubid, event_com2, event_comsubid2)
 
 // 1334:19
 [com_19]
@@ -206,7 +206,7 @@ height=32
 layer=com_11
 hide=yes
 candrop=yes
-ondragcomplete=clientscript_6638(event_com, event_comsubid, event_com2, event_comsubid2)
+ondragcomplete=clav_buff_dropped(event_com, event_comsubid, event_com2, event_comsubid2)
 
 // 1334:20
 [com_20]
@@ -465,8 +465,8 @@ width=16
 height=90
 widthmode=minus
 layer=com_11
-onload=clientscript_6637(event_com)
-onvartransmit=clientscript_6637(event_com){varplayer_2732, varplayer_2733}
+onload=clav_buffs_build(event_com)
+onvartransmit=clav_buffs_build(event_com){varplayer_2732, varplayer_2733}
 
 // 1334:40
 [com_40]
@@ -804,7 +804,7 @@ layer=com_42
 transmitop=1
 op1=Save
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6644(interface_1334:com_45)
+onop=clav_show_confirm(interface_1334:com_45)
 
 // 1334:73
 [com_73]
@@ -871,7 +871,7 @@ layer=com_3
 transmitop=1
 op1=Cancel
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6645(interface_1334:com_45)
+onop=clav_hide_confirm(interface_1334:com_45)
 
 // 1334:80
 [com_80]

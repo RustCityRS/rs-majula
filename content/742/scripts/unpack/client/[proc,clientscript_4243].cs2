@@ -21,7 +21,7 @@ def_int $int16 = 0;
 def_struct $struct17 = null;
 while ($int1 < enum_getoutputcount($enum0)) {
     $int2 = enum(int, int, $enum0, $int1);
-    $struct4 = ~clientscript_6798($int2);
+    $struct4 = ~task_get_struct($int2);
     if (map_members = true & %varplayerbit_9030 = 1) {
         $struct17 = enum(struct, struct, enum_5483, $struct4);
     }
@@ -97,7 +97,7 @@ while ($int1 < enum_getoutputcount($enum0)) {
 $int1 = 0;
 while ($int1 < enum_getoutputcount($enum0)) {
     $int2 = enum(int, int, $enum0, $int1);
-    $struct4 = ~clientscript_6798($int2);
+    $struct4 = ~task_get_struct($int2);
     if (map_members = true & %varplayerbit_9030 = 1) {
         $struct17 = enum(struct, struct, enum_5483, $struct4);
     }

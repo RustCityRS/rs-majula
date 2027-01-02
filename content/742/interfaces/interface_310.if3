@@ -152,7 +152,7 @@ xmode=abs_right
 layer=com_22
 onload=aif_build_close_button_layer(event_com)
 onmouseleave=deltooltip(interface_310:com_26)
-onmouserepeat=clientscript_5332(event_com, interface_310:com_26, "Closing this interface will stop using the Prop Machine.", 20, 170)
+onmouserepeat=addtooltip_graphics(event_com, interface_310:com_26, "Closing this interface will stop using the Prop Machine.", 20, 170)
 
 // 310:16
 [com_16]
@@ -204,7 +204,7 @@ layer=com_22
 graphic="aif_checkbox_large,5"
 transmitop=1
 op1=Toggle-restrict
-onop=clientscript_5331
+onop=clan_keep_theatre_actors_restrict_tick_onop
 
 // 310:21
 [com_21]
@@ -219,14 +219,14 @@ text=Restrict Access to Stage
 textalignv=centre
 textshadow=yes
 onmouseleave=deltooltip(interface_310:com_26)
-onmouserepeat=clientscript_5332(event_com, interface_310:com_26, "Selecting this option will only allow those players listed in this inteface to access the stage.", 20, 170)
+onmouserepeat=addtooltip_graphics(event_com, interface_310:com_26, "Selecting this option will only allow those players listed in this inteface to access the stage.", 20, 170)
 
 // 310:22
 [com_22]
 type=layer
 width=190
 height=261
-onload=clientscript_5325(event_com)
+onload=clan_keep_theatre_actors_onload(event_com)
 
 // 310:23
 [com_23]

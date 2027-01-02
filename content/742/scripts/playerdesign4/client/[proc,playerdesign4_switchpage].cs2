@@ -10,8 +10,8 @@ if ($boolean0 = true & %playerdesign2_client_random ! 0) {
     if_setsize(playerdesign4:com_136, 274, if_getheight(playerdesign4:com_136), ^setsize_abs, ^setsize_abs);
     if_sethide(playerdesign4:customise_page, false);
 } else {
-    ~clientscript_387($boolean1);
-    ~clientscript_390($boolean1);
+    ~playerdesign4_rebuildroles($boolean1);
+    ~playerdesign4_rebuildoutfits($boolean1);
     if_sethide(playerdesign4:com_35, false);
     if (%playerdesign2_client_random = 0) {
         if_sethide(playerdesign4:com_139_, true);

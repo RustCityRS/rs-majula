@@ -1,6 +1,6 @@
 // 3222
 [proc,task_requirement](int $int0, int $int1, int $int2, component $component3)(int)
-def_struct $struct4 = ~clientscript_6798($int1);
+def_struct $struct4 = ~task_get_struct($int1);
 def_struct $struct5 = null;
 def_int $int6 = 0;
 def_int $int7 = 0;
@@ -63,7 +63,7 @@ if ($int6 = 0) {
         $string0 = append("<str>", $string0);
     }
 } else if ($int6 = 60) {
-    $struct5 = ~clientscript_5795($int7);
+    $struct5 = ~task_get_data($int7);
     if ($struct5 = null) {
         return($int0);
     }

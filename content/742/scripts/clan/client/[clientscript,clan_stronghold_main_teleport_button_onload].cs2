@@ -1,0 +1,31 @@
+// 4910
+[clientscript,clan_stronghold_main_teleport_button_onload](component $component0)
+def_int $int1 = 0;
+def_int $int2 = 24;
+def_int $int3 = 24;
+if (if_getwidth($component0) < $int2) {
+    if_setsize($component0, $int2, if_getheight($component0), ^setsize_abs, ^setsize_abs);
+}
+if (if_getheight($component0) < $int3) {
+    if_setsize($component0, if_getwidth($component0), $int3, ^setsize_abs, ^setsize_abs);
+}
+cc_deleteall($component0);
+cc_create($component0, ^iftype_graphic, if_getnextsubid($component0));
+cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre);
+cc_setsize($int2, $int3, ^setsize_abs, ^setsize_abs);
+cc_setgraphic(graphic_7599);
+$int1 = if_getnextsubid($component0);
+cc_create($component0, ^iftype_graphic, $int1);
+cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre);
+cc_setsize($int2, $int3, ^setsize_abs, ^setsize_abs);
+cc_setgraphic(graphic_7600);
+cc_setonmouseover("aif_component_fade_child_set($component0, $int1, 0)");
+cc_setonmouseleave("aif_component_fade_child_set($component0, $int1, 1)");
+cc_settrans(255);
+cc_create($component0, ^iftype_graphic, if_getnextsubid($component0));
+cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre);
+cc_setsize($int2, $int3, ^setsize_abs, ^setsize_abs);
+cc_setgraphic(graphic_7601);
+cc_setonclick("aif_component_fade_jump(event_com, 0)");
+cc_setonrelease("aif_component_fade_jump(event_com, 1)");
+cc_settrans(255);

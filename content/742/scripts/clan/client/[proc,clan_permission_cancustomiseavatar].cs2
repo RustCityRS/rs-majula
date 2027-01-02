@@ -1,0 +1,6 @@
+// 6632
+[proc,clan_permission_cancustomiseavatar](int $int0)(boolean)
+if (activeclansettings_find_affined = true) {
+    return(~clan_permission_cancustomiseavatar_nofind($int0));
+}
+return(false);

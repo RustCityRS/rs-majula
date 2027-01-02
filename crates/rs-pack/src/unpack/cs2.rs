@@ -32,7 +32,7 @@ fn script_path(dir: &Path, template: &Path, name: &str, scope: Scope) -> PathBuf
     {
         dir.join("unpack")
     } else {
-        let name = name.trim_start_matches('_');
+        let name = name.trim_start_matches(['_', '.']);
         let prefix = name.split_once('_').map_or(name, |(prefix, _)| prefix);
         let candidates = [
             prefix.to_owned(),
@@ -568,6 +568,7 @@ mod tests {
         }
         for (name, folder) in [
             ("bank_new", "interface_bank"),
+            (".bank_new", "interface_bank"),
             ("combat_new", "skill_combat"),
             ("task_new", "tasks"),
             ("fresh_new", "fresh"),

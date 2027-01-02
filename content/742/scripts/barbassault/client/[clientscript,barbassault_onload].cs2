@@ -212,7 +212,7 @@ if (%varplayerbit_3256 > 99 & %varplayerbit_3263 > 99 & %varplayerbit_3261 > 99 
 if (%varplayerbit_3256 > 149 & %varplayerbit_3263 > 149 & %varplayerbit_3261 > 149 & %varplayerbit_3262 > 149) {
     if_setcolour(barbassault_reward_shop_new:barbassault_penance_gloves_cost, ^green);
 }
-if (~clientscript_5567(coins, 95000) > 0) {
+if (~pouch_total(coins, 95000) > 0) {
     if_setcolour(barbassault_reward_shop_new:barbassault_granite_cost, ^green);
 }
 if (%varplayerbit_3245 = 1) {

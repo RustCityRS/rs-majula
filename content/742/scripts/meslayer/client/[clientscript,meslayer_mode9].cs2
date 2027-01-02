@@ -21,7 +21,7 @@ if (compare(null, %stringdialog_suggested_string) = 0) {
     %stringdialog_suggested_string = ^string_empty;
 }
 if_setonclick(chattop:mes_layer, null);
-~clientscript_2026;
+~meslayer_reset_continuebutton;
 if_setonkey(chattop:mes_text2, "meslayer_onkey(event_keycode, event_keychar)");
 if_setondialogabort(chattop:mes_text2, "meslayer_ondialogabort");
 if (compare(%stringdialog_suggested_string, ^string_empty) ! 0) {

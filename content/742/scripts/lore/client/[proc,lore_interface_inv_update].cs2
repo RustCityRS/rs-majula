@@ -170,8 +170,8 @@ while ($int5 <= calc($int4 - $int3)) {
         cc_setsize(48, 52, ^setsize_abs, ^setsize_abs);
         cc_setposition($int33, $int34, ^setpos_abs_left, ^setpos_abs_top);
         cc_setgraphic("km_shoptile,0");
-        cc_setonmouserepeat("clientscript_5336(event_com, $int35, $graphic37)");
-        cc_setonmouseleave("clientscript_5336(event_com, $int35, $graphic38)");
+        cc_setonmouserepeat("graphic_swapper_dynamic(event_com, $int35, $graphic37)");
+        cc_setonmouseleave("graphic_swapper_dynamic(event_com, $int35, $graphic38)");
         $int35 = calc($int35 + 1);
         cc_create($component0, ^iftype_graphic, $int35);
         $int35 = calc($int35 + 1);

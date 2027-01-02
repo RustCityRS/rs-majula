@@ -1,0 +1,8 @@
+// 5584
+[clientscript,chatv2_continue_onload](component $component0, component $component1, component $component2, component $component3)
+if_settrans($component1, 255);
+if_setonkey($component0, "chatv2_keypress(event_keycode, event_keychar, $component0, $component1)");
+if ($component2 ! null) {
+    if_setsize($component2, 250, 30, ^setsize_abs, ^setsize_abs);
+    if_setontimer($component2, "chatv2_titlewidth($component2, $component3)");
+}

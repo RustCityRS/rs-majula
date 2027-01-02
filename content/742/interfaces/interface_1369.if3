@@ -5,7 +5,7 @@ width=400
 height=270
 xmode=abs_centre
 ymode=abs_centre
-onload=clientscript_6903(interface_1369:com_19, interface_1369:com_22, interface_1369:com_8, interface_1369:com_15, interface_1369:com_30, interface_1369:com_25, interface_1369:com_26)
+onload=duel3_choosetype_init(interface_1369:com_19, interface_1369:com_22, interface_1369:com_8, interface_1369:com_15, interface_1369:com_30, interface_1369:com_25, interface_1369:com_26)
 
 // 1369:1
 [com_1]
@@ -336,8 +336,8 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_24
 noclickthrough=yes
-onload=clientscript_5342(event_com, struct_1777)
-onclick=clientscript_6909
+onload=aif_build_button_layer_unhide(event_com, struct_1777)
+onclick=duel3_choosetype_noneset
 
 // 1369:31
 [com_31]

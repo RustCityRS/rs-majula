@@ -87,7 +87,7 @@ type=layer
 width=9
 height=60
 layer=com_77
-onload=clientscript_5155(event_com, struct_2461)
+onload=aif_build_navigation_button_layer(event_com, struct_2461)
 
 // 1122:8
 [com_8]
@@ -95,7 +95,7 @@ type=layer
 width=9
 height=60
 layer=com_77
-onload=clientscript_5155(event_com, struct_2462)
+onload=aif_build_navigation_button_layer(event_com, struct_2462)
 
 // 1122:9
 [com_9]
@@ -103,7 +103,7 @@ type=layer
 width=324
 height=188
 layer=com_68
-onvartransmit=clientscript_5198{varplayer_2356, varplayer_2356, varplayer_2357}
+onvartransmit=hcape_set_picker_colours{varplayer_2356, varplayer_2356, varplayer_2357}
 
 // 1122:10
 [com_10]
@@ -424,8 +424,8 @@ layer=com_36
 transmitop=1
 op1=Show Customise
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5185
-onclick=clientscript_5203
+onop=hcape_show_customisation
+onclick=hcape_sfx_click
 
 // 1122:43
 [com_43]
@@ -492,7 +492,7 @@ type=layer
 width=60
 height=60
 layer=com_226
-onload=clientscript_4511(event_com, struct_2443)
+onload=aif_build_icon_button_layer(event_com, struct_2443)
 
 // 1122:49
 [com_49]
@@ -500,7 +500,7 @@ type=layer
 width=60
 height=60
 layer=com_226
-onload=clientscript_4511(event_com, struct_2444)
+onload=aif_build_icon_button_layer(event_com, struct_2444)
 
 // 1122:50
 [com_50]
@@ -508,7 +508,7 @@ type=layer
 width=60
 height=60
 layer=com_226
-onload=clientscript_4511(event_com, struct_2445)
+onload=aif_build_icon_button_layer(event_com, struct_2445)
 
 // 1122:51
 [com_51]
@@ -516,7 +516,7 @@ type=layer
 width=60
 height=60
 layer=com_226
-onload=clientscript_4511(event_com, struct_2446)
+onload=aif_build_icon_button_layer(event_com, struct_2446)
 
 // 1122:52
 [com_52]
@@ -542,9 +542,9 @@ layer=com_226
 transmitop=1
 op1=Select Design
 onload=aif_set_default_cursor(event_com)
-onvartransmit=clientscript_5197(interface_1122:com_51, 0, 1){varplayer_2357}
-onop=clientscript_5197(interface_1122:com_51, 0, 0)
-onclick=clientscript_5203
+onvartransmit=hcape_set_cape_selected(interface_1122:com_51, 0, 1){varplayer_2357}
+onop=hcape_set_cape_selected(interface_1122:com_51, 0, 0)
+onclick=hcape_sfx_click
 
 // 1122:55
 [com_55]
@@ -751,7 +751,7 @@ transmitop=1
 op1=Reset Colours
 onmouseover=graphic_swapper(event_com, "lobby_world_reset,1")
 onmouseleave=graphic_swapper(event_com, "lobby_world_reset,0")
-onclick=clientscript_5203
+onclick=hcape_sfx_click
 
 // 1122:74
 [com_74]
@@ -766,7 +766,7 @@ model=model_43796
 modelorigin=-1,92
 modelangle=0,1024,0
 modelzoom=480
-onvartransmit=clientscript_5201{varplayer_2356, varplayer_2357, varplayer_2356, varplayer_2357, varplayer_2357}
+onvartransmit=hcape_update_cape_model{varplayer_2356, varplayer_2357, varplayer_2356, varplayer_2357, varplayer_2357}
 
 // 1122:75
 [com_75]
@@ -810,7 +810,7 @@ type=layer
 width=9
 height=60
 layer=com_77
-onload=clientscript_5155(event_com, struct_2463)
+onload=aif_build_navigation_button_layer(event_com, struct_2463)
 
 // 1122:80
 [com_80]
@@ -820,7 +820,7 @@ height=60
 layer=com_77
 transmitop=1
 op1=Scroll
-onhold=clientscript_5181(-1)
+onhold=hcape_goals_scroll(-1)
 
 // 1122:81
 [com_81]
@@ -830,7 +830,7 @@ height=60
 layer=com_77
 hide=yes
 noclickthrough=yes
-onload=clientscript_5155(event_com, struct_2465)
+onload=aif_build_navigation_button_layer(event_com, struct_2465)
 
 // 1122:82
 [com_82]
@@ -893,7 +893,7 @@ width=34
 height=142
 widthmode=minus
 layer=com_11
-onvartransmit=clientscript_5205{varplayer_2357}
+onvartransmit=hcape_create_crest_icons{varplayer_2357}
 
 // 1122:88
 [com_88]
@@ -935,7 +935,7 @@ graphic="aif_bronze_close_button_1,0"
 transmitop=1
 op1=Close
 onop=closebutton_click
-onclick=clientscript_5203
+onclick=hcape_sfx_click
 
 // 1122:92
 [com_92]
@@ -1070,7 +1070,7 @@ transmitop=1
 op1=Select Background Colour
 onmouseover=clan_colour_mouseover(interface_1122:com_104, "aif_bronze_icon_button_1,1")
 onmouseleave=clan_colour_mouseover(interface_1122:com_104, "aif_bronze_icon_button_1,0")
-onclick=clientscript_5203
+onclick=hcape_sfx_click
 
 // 1122:104
 [com_104]
@@ -1188,7 +1188,7 @@ layer=com_109
 colour=0x000000
 onmouseover=text_colour_swapper(event_com, 0xf9dba9)
 onmouseleave=text_colour_swapper(event_com, ^black)
-onclick=clientscript_5203
+onclick=hcape_sfx_click
 
 // 1122:114
 [com_114]
@@ -1216,7 +1216,7 @@ layer=com_109
 colour=0x000000
 onmouseover=text_colour_swapper(event_com, 0xf9dba9)
 onmouseleave=text_colour_swapper(event_com, ^black)
-onclick=clientscript_5203
+onclick=hcape_sfx_click
 
 // 1122:116
 [com_116]
@@ -1225,9 +1225,9 @@ width=60
 height=10
 ymode=abs_bottom
 layer=com_108
-onmouseover=clientscript_5199(interface_1122:com_117, "aif_browngrad_topbot,1", interface_1122:com_118, "aif_browngrad_fill,1", interface_1122:com_119, "aif_browngrad_topbot,1")
-onmouseleave=clientscript_5199(interface_1122:com_117, "aif_browngrad_topbot,0", interface_1122:com_118, "aif_browngrad_fill,0", interface_1122:com_119, "aif_browngrad_topbot,0")
-onclick=clientscript_4543(event_com, interface_1122:com_120, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 33, 2, 1)
+onmouseover=hcape_colour_popout_mouseover(interface_1122:com_117, "aif_browngrad_topbot,1", interface_1122:com_118, "aif_browngrad_fill,1", interface_1122:com_119, "aif_browngrad_topbot,1")
+onmouseleave=hcape_colour_popout_mouseover(interface_1122:com_117, "aif_browngrad_topbot,0", interface_1122:com_118, "aif_browngrad_fill,0", interface_1122:com_119, "aif_browngrad_topbot,0")
+onclick=sliding_popout(event_com, interface_1122:com_120, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 33, 2, 1)
 
 // 1122:117
 [com_117]
@@ -2006,8 +2006,8 @@ layer=com_179
 transmitop=1
 op1=Show Unlock Requirements
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5187
-onclick=clientscript_5203
+onop=hcape_show_goals
+onclick=hcape_sfx_click
 
 // 1122:190
 [com_190]
@@ -2215,7 +2215,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_75
-onload=clientscript_4412(event_com, struct_2438)
+onload=aif_build_small_button_layer(event_com, struct_2438)
 
 // 1122:210
 [com_210]
@@ -2225,7 +2225,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_75
-onload=clientscript_4412(event_com, struct_2439)
+onload=aif_build_small_button_layer(event_com, struct_2439)
 
 // 1122:211
 [com_211]
@@ -2235,7 +2235,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_75
-onload=clientscript_4412(event_com, struct_2440)
+onload=aif_build_small_button_layer(event_com, struct_2440)
 
 // 1122:212
 [com_212]
@@ -2247,7 +2247,7 @@ heightmode=minus
 layer=com_75
 transmitop=1
 op1=Finish
-onclick=clientscript_5203
+onclick=hcape_sfx_click
 
 // 1122:213
 [com_213]
@@ -2314,7 +2314,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_83
-onload=clientscript_4412(event_com, struct_2438)
+onload=aif_build_small_button_layer(event_com, struct_2438)
 
 // 1122:219
 [com_219]
@@ -2324,7 +2324,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_83
-onload=clientscript_4412(event_com, struct_2439)
+onload=aif_build_small_button_layer(event_com, struct_2439)
 
 // 1122:220
 [com_220]
@@ -2334,7 +2334,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_83
-onload=clientscript_4412(event_com, struct_2440)
+onload=aif_build_small_button_layer(event_com, struct_2440)
 
 // 1122:221
 [com_221]
@@ -2346,8 +2346,8 @@ heightmode=minus
 layer=com_83
 transmitop=1
 op1=Show Colour Options
-onop=clientscript_5189(0, 1)
-onclick=clientscript_5203
+onop=hcape_show_tab(0, 1)
+onclick=hcape_sfx_click
 
 // 1122:222
 [com_222]
@@ -2359,7 +2359,7 @@ heightmode=minus
 layer=com_83
 hide=yes
 noclickthrough=yes
-onload=clientscript_4412(event_com, struct_2442)
+onload=aif_build_small_button_layer(event_com, struct_2442)
 onmouseleave=deltooltip(interface_1122:com_90)
 onmouserepeat=aif_tooltip(interface_1122:com_90, event_com, -1, "Unlocks at tier 3", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)
 
@@ -2417,7 +2417,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_225
-onload=clientscript_4412(event_com, struct_2438)
+onload=aif_build_small_button_layer(event_com, struct_2438)
 
 // 1122:228
 [com_228]
@@ -2427,7 +2427,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_225
-onload=clientscript_4412(event_com, struct_2439)
+onload=aif_build_small_button_layer(event_com, struct_2439)
 
 // 1122:229
 [com_229]
@@ -2437,7 +2437,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_225
-onload=clientscript_4412(event_com, struct_2440)
+onload=aif_build_small_button_layer(event_com, struct_2440)
 
 // 1122:230
 [com_230]
@@ -2449,8 +2449,8 @@ heightmode=minus
 layer=com_225
 transmitop=1
 op1=Show Crest Options
-onop=clientscript_5189(2, 1)
-onclick=clientscript_5203
+onop=hcape_show_tab(2, 1)
+onclick=hcape_sfx_click
 
 // 1122:231
 [com_231]
@@ -2462,7 +2462,7 @@ heightmode=minus
 layer=com_225
 hide=yes
 noclickthrough=yes
-onload=clientscript_4412(event_com, struct_2442)
+onload=aif_build_small_button_layer(event_com, struct_2442)
 
 // 1122:232
 [com_232]
@@ -2516,7 +2516,7 @@ type=layer
 width=60
 height=60
 layer=com_235
-onload=clientscript_4511(event_com, struct_2443)
+onload=aif_build_icon_button_layer(event_com, struct_2443)
 
 // 1122:237
 [com_237]
@@ -2524,7 +2524,7 @@ type=layer
 width=60
 height=60
 layer=com_235
-onload=clientscript_4511(event_com, struct_2444)
+onload=aif_build_icon_button_layer(event_com, struct_2444)
 
 // 1122:238
 [com_238]
@@ -2532,7 +2532,7 @@ type=layer
 width=60
 height=60
 layer=com_235
-onload=clientscript_4511(event_com, struct_2445)
+onload=aif_build_icon_button_layer(event_com, struct_2445)
 
 // 1122:239
 [com_239]
@@ -2540,7 +2540,7 @@ type=layer
 width=60
 height=60
 layer=com_235
-onload=clientscript_4511(event_com, struct_2446)
+onload=aif_build_icon_button_layer(event_com, struct_2446)
 
 // 1122:240
 [com_240]
@@ -2566,9 +2566,9 @@ layer=com_235
 transmitop=1
 op1=Select Design
 onload=aif_set_default_cursor(event_com)
-onvartransmit=clientscript_5197(interface_1122:com_239, 1, 1){varplayer_2357}
-onop=clientscript_5197(interface_1122:com_239, 1, 0)
-onclick=clientscript_5203
+onvartransmit=hcape_set_cape_selected(interface_1122:com_239, 1, 1){varplayer_2357}
+onop=hcape_set_cape_selected(interface_1122:com_239, 1, 0)
+onclick=hcape_sfx_click
 
 // 1122:243
 [com_243]
@@ -2621,7 +2621,7 @@ type=layer
 width=60
 height=60
 layer=com_247
-onload=clientscript_4511(event_com, struct_2443)
+onload=aif_build_icon_button_layer(event_com, struct_2443)
 
 // 1122:249
 [com_249]
@@ -2629,7 +2629,7 @@ type=layer
 width=60
 height=60
 layer=com_247
-onload=clientscript_4511(event_com, struct_2444)
+onload=aif_build_icon_button_layer(event_com, struct_2444)
 
 // 1122:250
 [com_250]
@@ -2637,7 +2637,7 @@ type=layer
 width=60
 height=60
 layer=com_247
-onload=clientscript_4511(event_com, struct_2445)
+onload=aif_build_icon_button_layer(event_com, struct_2445)
 
 // 1122:251
 [com_251]
@@ -2645,7 +2645,7 @@ type=layer
 width=60
 height=60
 layer=com_247
-onload=clientscript_4511(event_com, struct_2446)
+onload=aif_build_icon_button_layer(event_com, struct_2446)
 
 // 1122:252
 [com_252]
@@ -2671,9 +2671,9 @@ layer=com_247
 transmitop=1
 op1=Select Design
 onload=aif_set_default_cursor(event_com)
-onvartransmit=clientscript_5197(interface_1122:com_251, 2, 1){varplayer_2357}
-onop=clientscript_5197(interface_1122:com_251, 2, 0)
-onclick=clientscript_5203
+onvartransmit=hcape_set_cape_selected(interface_1122:com_251, 2, 1){varplayer_2357}
+onop=hcape_set_cape_selected(interface_1122:com_251, 2, 0)
+onclick=hcape_sfx_click
 
 // 1122:255
 [com_255]
@@ -2727,7 +2727,7 @@ type=layer
 width=60
 height=60
 layer=com_259
-onload=clientscript_4511(event_com, struct_2443)
+onload=aif_build_icon_button_layer(event_com, struct_2443)
 
 // 1122:261
 [com_261]
@@ -2735,7 +2735,7 @@ type=layer
 width=60
 height=60
 layer=com_259
-onload=clientscript_4511(event_com, struct_2444)
+onload=aif_build_icon_button_layer(event_com, struct_2444)
 
 // 1122:262
 [com_262]
@@ -2743,7 +2743,7 @@ type=layer
 width=60
 height=60
 layer=com_259
-onload=clientscript_4511(event_com, struct_2445)
+onload=aif_build_icon_button_layer(event_com, struct_2445)
 
 // 1122:263
 [com_263]
@@ -2751,7 +2751,7 @@ type=layer
 width=60
 height=60
 layer=com_259
-onload=clientscript_4511(event_com, struct_2446)
+onload=aif_build_icon_button_layer(event_com, struct_2446)
 
 // 1122:264
 [com_264]
@@ -2777,9 +2777,9 @@ layer=com_259
 transmitop=1
 op1=Select Design
 onload=aif_set_default_cursor(event_com)
-onvartransmit=clientscript_5197(interface_1122:com_263, 3, 1){varplayer_2357}
-onop=clientscript_5197(interface_1122:com_263, 3, 0)
-onclick=clientscript_5203
+onvartransmit=hcape_set_cape_selected(interface_1122:com_263, 3, 1){varplayer_2357}
+onop=hcape_set_cape_selected(interface_1122:com_263, 3, 0)
+onclick=hcape_sfx_click
 
 // 1122:267
 [com_267]
@@ -2833,7 +2833,7 @@ type=layer
 width=60
 height=60
 layer=com_271
-onload=clientscript_4511(event_com, struct_2443)
+onload=aif_build_icon_button_layer(event_com, struct_2443)
 
 // 1122:273
 [com_273]
@@ -2841,7 +2841,7 @@ type=layer
 width=60
 height=60
 layer=com_271
-onload=clientscript_4511(event_com, struct_2444)
+onload=aif_build_icon_button_layer(event_com, struct_2444)
 
 // 1122:274
 [com_274]
@@ -2849,7 +2849,7 @@ type=layer
 width=60
 height=60
 layer=com_271
-onload=clientscript_4511(event_com, struct_2445)
+onload=aif_build_icon_button_layer(event_com, struct_2445)
 
 // 1122:275
 [com_275]
@@ -2857,7 +2857,7 @@ type=layer
 width=60
 height=60
 layer=com_271
-onload=clientscript_4511(event_com, struct_2446)
+onload=aif_build_icon_button_layer(event_com, struct_2446)
 
 // 1122:276
 [com_276]
@@ -2883,9 +2883,9 @@ layer=com_271
 transmitop=1
 op1=Select Design
 onload=aif_set_default_cursor(event_com)
-onvartransmit=clientscript_5197(interface_1122:com_275, 4, 1){varplayer_2357}
-onop=clientscript_5197(interface_1122:com_275, 4, 0)
-onclick=clientscript_5203
+onvartransmit=hcape_set_cape_selected(interface_1122:com_275, 4, 1){varplayer_2357}
+onop=hcape_set_cape_selected(interface_1122:com_275, 4, 0)
+onclick=hcape_sfx_click
 
 // 1122:279
 [com_279]
@@ -2930,7 +2930,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_85
-onload=clientscript_4412(event_com, struct_2438)
+onload=aif_build_small_button_layer(event_com, struct_2438)
 
 // 1122:284
 [com_284]
@@ -2940,7 +2940,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_85
-onload=clientscript_4412(event_com, struct_2439)
+onload=aif_build_small_button_layer(event_com, struct_2439)
 
 // 1122:285
 [com_285]
@@ -2950,7 +2950,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_85
-onload=clientscript_4412(event_com, struct_2440)
+onload=aif_build_small_button_layer(event_com, struct_2440)
 
 // 1122:286
 [com_286]
@@ -2962,8 +2962,8 @@ heightmode=minus
 layer=com_85
 transmitop=1
 op1=Back
-onop=clientscript_5189(1, 1)
-onclick=clientscript_5203
+onop=hcape_show_tab(1, 1)
+onclick=hcape_sfx_click
 
 // 1122:287
 [com_287]
@@ -3109,7 +3109,7 @@ transmitop=1
 op1=Select Herald Colour
 onmouseover=clan_colour_mouseover(interface_1122:com_300, "aif_bronze_icon_button_1,1")
 onmouseleave=clan_colour_mouseover(interface_1122:com_300, "aif_bronze_icon_button_1,0")
-onclick=clientscript_5203
+onclick=hcape_sfx_click
 
 // 1122:300
 [com_300]
@@ -3227,7 +3227,7 @@ layer=com_305
 colour=0x000000
 onmouseover=text_colour_swapper(event_com, 0xf9dba9)
 onmouseleave=text_colour_swapper(event_com, ^black)
-onclick=clientscript_5203
+onclick=hcape_sfx_click
 
 // 1122:310
 [com_310]
@@ -3255,7 +3255,7 @@ layer=com_305
 colour=0x000000
 onmouseover=text_colour_swapper(event_com, 0xf9dba9)
 onmouseleave=text_colour_swapper(event_com, ^black)
-onclick=clientscript_5203
+onclick=hcape_sfx_click
 
 // 1122:312
 [com_312]
@@ -3264,9 +3264,9 @@ width=60
 height=10
 ymode=abs_bottom
 layer=com_304
-onmouseover=clientscript_5199(interface_1122:com_313, "aif_browngrad_topbot,1", interface_1122:com_314, "aif_browngrad_fill,1", interface_1122:com_315, "aif_browngrad_topbot,1")
-onmouseleave=clientscript_5199(interface_1122:com_313, "aif_browngrad_topbot,0", interface_1122:com_314, "aif_browngrad_fill,0", interface_1122:com_315, "aif_browngrad_topbot,0")
-onclick=clientscript_4543(event_com, interface_1122:com_316, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 33, 2, 1)
+onmouseover=hcape_colour_popout_mouseover(interface_1122:com_313, "aif_browngrad_topbot,1", interface_1122:com_314, "aif_browngrad_fill,1", interface_1122:com_315, "aif_browngrad_topbot,1")
+onmouseleave=hcape_colour_popout_mouseover(interface_1122:com_313, "aif_browngrad_topbot,0", interface_1122:com_314, "aif_browngrad_fill,0", interface_1122:com_315, "aif_browngrad_topbot,0")
+onclick=sliding_popout(event_com, interface_1122:com_316, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 33, 2, 1)
 
 // 1122:313
 [com_313]
@@ -3434,7 +3434,7 @@ transmitop=1
 op1=Select Trim Colour
 onmouseover=clan_colour_mouseover(interface_1122:com_328, "aif_bronze_icon_button_1,1")
 onmouseleave=clan_colour_mouseover(interface_1122:com_328, "aif_bronze_icon_button_1,0")
-onclick=clientscript_5203
+onclick=hcape_sfx_click
 
 // 1122:328
 [com_328]
@@ -3552,7 +3552,7 @@ layer=com_333
 colour=0x000000
 onmouseover=text_colour_swapper(event_com, 0xf9dba9)
 onmouseleave=text_colour_swapper(event_com, ^black)
-onclick=clientscript_5203
+onclick=hcape_sfx_click
 
 // 1122:338
 [com_338]
@@ -3580,7 +3580,7 @@ layer=com_333
 colour=0x000000
 onmouseover=text_colour_swapper(event_com, 0xf9dba9)
 onmouseleave=text_colour_swapper(event_com, ^black)
-onclick=clientscript_5203
+onclick=hcape_sfx_click
 
 // 1122:340
 [com_340]
@@ -3589,9 +3589,9 @@ width=60
 height=10
 ymode=abs_bottom
 layer=com_332
-onmouseover=clientscript_5199(interface_1122:com_341, "aif_browngrad_topbot,1", interface_1122:com_342, "aif_browngrad_fill,1", interface_1122:com_343, "aif_browngrad_topbot,1")
-onmouseleave=clientscript_5199(interface_1122:com_341, "aif_browngrad_topbot,0", interface_1122:com_342, "aif_browngrad_fill,0", interface_1122:com_343, "aif_browngrad_topbot,0")
-onclick=clientscript_4543(event_com, interface_1122:com_344, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 33, 2, 1)
+onmouseover=hcape_colour_popout_mouseover(interface_1122:com_341, "aif_browngrad_topbot,1", interface_1122:com_342, "aif_browngrad_fill,1", interface_1122:com_343, "aif_browngrad_topbot,1")
+onmouseleave=hcape_colour_popout_mouseover(interface_1122:com_341, "aif_browngrad_topbot,0", interface_1122:com_342, "aif_browngrad_fill,0", interface_1122:com_343, "aif_browngrad_topbot,0")
+onclick=sliding_popout(event_com, interface_1122:com_344, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 33, 2, 1)
 
 // 1122:341
 [com_341]
@@ -3709,7 +3709,7 @@ type=layer
 width=9
 height=60
 layer=com_78
-onload=clientscript_5155(event_com, struct_2456)
+onload=aif_build_navigation_button_layer(event_com, struct_2456)
 
 // 1122:352
 [com_352]
@@ -3717,7 +3717,7 @@ type=layer
 width=9
 height=60
 layer=com_78
-onload=clientscript_5155(event_com, struct_2457)
+onload=aif_build_navigation_button_layer(event_com, struct_2457)
 
 // 1122:353
 [com_353]
@@ -3725,7 +3725,7 @@ type=layer
 width=9
 height=60
 layer=com_78
-onload=clientscript_5155(event_com, struct_2458)
+onload=aif_build_navigation_button_layer(event_com, struct_2458)
 
 // 1122:354
 [com_354]
@@ -3735,7 +3735,7 @@ height=60
 layer=com_78
 transmitop=1
 op1=Scroll
-onhold=clientscript_5181(1)
+onhold=hcape_goals_scroll(1)
 
 // 1122:355
 [com_355]
@@ -3745,7 +3745,7 @@ height=60
 layer=com_78
 hide=yes
 noclickthrough=yes
-onload=clientscript_5155(event_com, struct_2460)
+onload=aif_build_navigation_button_layer(event_com, struct_2460)
 
 // 1122:356
 [com_356]
@@ -3790,7 +3790,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_86
-onload=clientscript_4412(event_com, struct_2438)
+onload=aif_build_small_button_layer(event_com, struct_2438)
 
 // 1122:360
 [com_360]
@@ -3800,7 +3800,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_86
-onload=clientscript_4412(event_com, struct_2439)
+onload=aif_build_small_button_layer(event_com, struct_2439)
 
 // 1122:361
 [com_361]
@@ -3810,7 +3810,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_86
-onload=clientscript_4412(event_com, struct_2440)
+onload=aif_build_small_button_layer(event_com, struct_2440)
 
 // 1122:362
 [com_362]
@@ -3822,8 +3822,8 @@ heightmode=minus
 layer=com_86
 transmitop=1
 op1=Back
-onop=clientscript_5189(1, 1)
-onclick=clientscript_5203
+onop=hcape_show_tab(1, 1)
+onclick=hcape_sfx_click
 
 // 1122:363
 [com_363]
@@ -4177,7 +4177,7 @@ layer=com_6
 graphic="aif_bronze_close_button_1,0"
 transmitop=1
 op1=Close
-onclick=clientscript_5203
+onclick=hcape_sfx_click
 
 // 1122:395
 [com_395]
@@ -4246,7 +4246,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_126
-onload=clientscript_4412(event_com, struct_2438)
+onload=aif_build_small_button_layer(event_com, struct_2438)
 
 // 1122:401
 [com_401]
@@ -4256,7 +4256,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_126
-onload=clientscript_4412(event_com, struct_2439)
+onload=aif_build_small_button_layer(event_com, struct_2439)
 
 // 1122:402
 [com_402]
@@ -4266,7 +4266,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_126
-onload=clientscript_4412(event_com, struct_2440)
+onload=aif_build_small_button_layer(event_com, struct_2440)
 
 // 1122:403
 [com_403]
@@ -4278,7 +4278,7 @@ heightmode=minus
 layer=com_126
 transmitop=1
 op1=Yes
-onclick=clientscript_5203
+onclick=hcape_sfx_click
 
 // 1122:404
 [com_404]
@@ -4349,7 +4349,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_125
-onload=clientscript_4412(event_com, struct_2438)
+onload=aif_build_small_button_layer(event_com, struct_2438)
 
 // 1122:410
 [com_410]
@@ -4359,7 +4359,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_125
-onload=clientscript_4412(event_com, struct_2439)
+onload=aif_build_small_button_layer(event_com, struct_2439)
 
 // 1122:411
 [com_411]
@@ -4369,7 +4369,7 @@ height=4
 widthmode=minus
 heightmode=minus
 layer=com_125
-onload=clientscript_4412(event_com, struct_2440)
+onload=aif_build_small_button_layer(event_com, struct_2440)
 
 // 1122:412
 [com_412]
@@ -4381,7 +4381,7 @@ heightmode=minus
 layer=com_125
 transmitop=1
 op1=No
-onclick=clientscript_5203
+onclick=hcape_sfx_click
 
 // 1122:413
 [com_413]

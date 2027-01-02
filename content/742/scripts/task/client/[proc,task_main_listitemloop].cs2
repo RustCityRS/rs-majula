@@ -20,7 +20,7 @@ def_int $int17 = 0;
 def_int $int18 = 15;
 def_int $int19 = 0;
 while ($int0 ! 1140 & $int0 ! 4094) {
-    $struct3 = ~clientscript_6798($int0);
+    $struct3 = ~task_get_struct($int0);
     if ($struct3 ! null) {
         $int4 = ~task_get_progress($int0);
         $int5 = struct_param($struct3, param_1293);

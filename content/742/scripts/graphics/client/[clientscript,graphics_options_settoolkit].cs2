@@ -5,7 +5,7 @@ if ($int0 = detailget_toolkit) {
 }
 detail_toolkit($int0);
 def_int $int2 = detailget_toolkit;
-~clientscript_2593($int2);
+~graphics_options_sanitisechoices($int2);
 if ($int0 ! $int2) {
     detail_toolkit_default($int2, true);
     ~graphics_options_message($int1, 1, "RuneScape was unable to enter that display mode.<br><br>Please visit our website for more information.", ^string_empty, ^string_empty);

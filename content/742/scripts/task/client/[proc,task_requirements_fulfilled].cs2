@@ -1,7 +1,7 @@
 // 3224
 [proc,task_requirements_fulfilled](int $int0)(boolean)
 def_int $int1 = 0;
-def_struct $struct2 = ~clientscript_6798($int0);
+def_struct $struct2 = ~task_get_struct($int0);
 if (struct_param($struct2, param_1270) ! 4094) {
     return(~ql4_requirements(1, struct_param($struct2, param_1270)));
 }
@@ -53,7 +53,7 @@ while ($int6 <= 12) {
             return(false);
         }
     } else if ($int4 = 60) {
-        $struct3 = ~clientscript_5795($int5);
+        $struct3 = ~task_get_data($int5);
         if ($struct3 = null) {
             return(false);
         }
@@ -188,7 +188,7 @@ switch_int ($int0) {
         if (date_minutes < %varplayer_451) {
             return(false);
         }
-        if (%qp < %tog_qp_before_return & ~clientscript_4218 > 0) {
+        if (%qp < %tog_qp_before_return & ~tog_xp_needed_before_return > 0) {
             return(false);
         }
     case 3001 :
@@ -385,7 +385,7 @@ switch_int ($int0) {
             return(false);
         }
     case 991 :
-        if (~clientscript_6034 < 500) {
+        if (~tt2_get_sum_level < 500) {
             return(false);
         }
     case 980 :
@@ -397,7 +397,7 @@ switch_int ($int0) {
             return(false);
         }
     case 3042 :
-        if (~clientscript_6787 = 0) {
+        if (~dom_entry_requirements_check = 0) {
             return(false);
         }
 }

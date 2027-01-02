@@ -1,0 +1,11 @@
+// 5017
+[clientscript,clan_general_motif_apply_without_clan](component $component0, component $component1, graphic $graphic2, graphic $graphic3, hsl $hsl4, hsl $hsl5, int $int6)
+if_setgraphic($component0, $graphic2);
+if_setgraphic($component1, $graphic3);
+if ($int6 >= 5) {
+    if_setcolour($component0, op879($hsl4));
+    if_setcolour($component1, op879($hsl5));
+} else {
+    if_setcolour($component0, op879(0x1a3c));
+    if_setcolour($component1, op879(0x1a3c));
+}

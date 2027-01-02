@@ -15,7 +15,7 @@ layer=com_5
 type=layer
 widthmode=minus
 heightmode=minus
-onload=clientscript_5265
+onload=cmtool_ifset
 
 // 1137:2
 [com_2]
@@ -72,7 +72,7 @@ widthmode=minus
 layer=com_1
 hide=yes
 onmouseover=comp_sethide(true, event_com)
-ontimer=clientscript_5274
+ontimer=cmtool_mesboxtimer
 
 // 1137:8
 [com_8]
@@ -333,7 +333,7 @@ xmode=abs_right
 layer=com_3
 transmitop=1
 op1=Change scenario
-onop=clientscript_5266
+onop=cmtool_changescenario
 
 // 1137:35
 [com_35]
@@ -660,7 +660,7 @@ transmitop=1
 op1=Back
 onmouseover=graphic_swapper(event_com, "aif_arrow_button_set_1,4")
 onmouseleave=graphic_swapper(event_com, "aif_arrow_button_set_1,0")
-onop=clientscript_5267
+onop=cmtool_pickscenario
 onclick=graphic_swapper(event_com, "aif_arrow_button_set_1,8")
 
 // 1137:63

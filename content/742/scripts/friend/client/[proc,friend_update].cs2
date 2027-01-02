@@ -123,7 +123,7 @@ while ($int14 < $int13) {
         } else {
             $string2 = $string0;
         }
-        cc_setonmouserepeat("clientscript_1594(friends2:tooltip_layer, event_com, event_comsubid, $string2, event_mousex, event_mousey)");
+        cc_setonmouserepeat("chatchannel_tooltip(friends2:tooltip_layer, event_com, event_comsubid, $string2, event_mousex, event_mousey)");
         cc_setonmouseleave("deltooltip(friends2:tooltip_layer)");
     } else {
         cc_settext($string1);
@@ -133,7 +133,7 @@ while ($int14 < $int13) {
             } else {
                 $string2 = "Last known as: <$string3>";
             }
-            cc_setonmouserepeat("clientscript_1594(friends2:tooltip_layer, event_com, event_comsubid, $string2, event_mousex, event_mousey)");
+            cc_setonmouserepeat("chatchannel_tooltip(friends2:tooltip_layer, event_com, event_comsubid, $string2, event_mousex, event_mousey)");
             cc_setonmouseleave("deltooltip(friends2:tooltip_layer)");
         }
     }
@@ -178,7 +178,7 @@ while ($int14 < $int13) {
     }
     if ($int17 >= $int26) {
     } else {
-        cc_setonmouserepeat("clientscript_1594(friends2:tooltip_layer, event_com, event_comsubid, $string5, event_mousex, event_mousey)");
+        cc_setonmouserepeat("chatchannel_tooltip(friends2:tooltip_layer, event_com, event_comsubid, $string5, event_mousex, event_mousey)");
         cc_setonmouseleave("deltooltip(friends2:tooltip_layer)");
         $string4 = "...";
     }
@@ -196,7 +196,7 @@ while ($int14 < $int13) {
     } else {
         cc_setcolour(0xffff64);
     }
-    cc_setonmouserepeat("clientscript_1594(friends2:tooltip_layer, event_com, event_comsubid, $string5, event_mousex, event_mousey)");
+    cc_setonmouserepeat("chatchannel_tooltip(friends2:tooltip_layer, event_com, event_comsubid, $string5, event_mousex, event_mousey)");
     cc_setonmouseleave("deltooltip(friends2:tooltip_layer)");
     $int14 = calc($int14 + 1);
 }

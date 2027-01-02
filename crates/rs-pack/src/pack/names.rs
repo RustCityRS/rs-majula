@@ -428,10 +428,9 @@ pub fn archive_name(id: u8) -> &'static str {
     }
 }
 
-/// The 647 client's script triggers. A trigger script's cache name hash is
-/// `trigger | subject << 10` (`GLXTexture3D.method3079`), not a string hash.
+/// A trigger script's cache name hash is `trigger | subject << 10`.
 #[cfg(since_530)]
-const CLIENT_TRIGGERS: [(&str, i32); 10] = [
+const CLIENT_TRIGGERS: &[(&str, i32)] = &[
     ("opworldmapelement1", 10),
     ("opworldmapelement2", 11),
     ("opworldmapelement3", 12),
@@ -442,6 +441,14 @@ const CLIENT_TRIGGERS: [(&str, i32); 10] = [
     ("worldmapelementmouserepeat", 17),
     ("video_end", 18),
     ("jcoins_updated", 19),
+    #[cfg(since_742)]
+    ("if_process_active_npc", 24),
+    #[cfg(since_742)]
+    ("if_process_active_player", 25),
+    #[cfg(since_742)]
+    ("if_process_active_loc", 26),
+    #[cfg(since_742)]
+    ("if_process_active_obj", 27),
 ];
 
 /// Fails the pack when a registry name for an asset whose name hash comes from
@@ -635,6 +642,8 @@ pub(crate) fn trigger_hash(names: &AssetNames, name: &str) -> Option<i32> {
         0xFFFF
     } else if let Some(category) = subject.strip_prefix('_') {
         names.id("category", category).ok()? as i32 + 65536
+    } else if trigger.starts_with("if_process_active_") {
+        names.id("interface", subject).ok()? as i32
     } else {
         names.id("mel", subject).ok()? as i32
     };
@@ -751,6 +760,11 @@ mod tests {
         .unwrap();
         let names = AssetNames::load(&pack).unwrap();
         assert_eq!(names.id("interface", "cove_lid").unwrap(), 0);
+        #[cfg(since_742)]
+        assert_eq!(
+            trigger_hash(&names, "[if_process_active_npc,cove_lid]"),
+            Some(24)
+        );
         assert_eq!(names.component_id(0, "a_history").unwrap(), 0);
 
         let (checked, problems) = name_problems(&dir, &pack).unwrap();

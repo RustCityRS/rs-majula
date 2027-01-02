@@ -19,7 +19,7 @@ layer=com_6
 graphic="topstat_fill_full,4"
 tiling=yes
 colour=0xffffffff
-onload=clientscript_815
+onload=topstat_set_rectangle_lore
 
 // 747:2
 [com_2]
@@ -37,7 +37,7 @@ colour=0xffffffff
 type=layer
 width=57
 height=34
-onstattransmit=clientscript_815{animallore}
+onstattransmit=topstat_set_rectangle_lore{animallore}
 
 // 747:4
 [build_layer]
@@ -208,9 +208,9 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=main_ops
-onload=clientscript_211
-onvartransmit=clientscript_211{follower_obj}
-onvarcstrtransmit=clientscript_211{varclient_2227}
+onload=lore_spellicon_onload
+onvartransmit=lore_spellicon_onload{follower_obj}
+onvarcstrtransmit=lore_spellicon_onload{varclient_2227}
 
 // 747:19
 [details_op1]

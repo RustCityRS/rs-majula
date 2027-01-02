@@ -25,8 +25,8 @@ if (cc_find($component10, $int0) = true & parawidth($string1, 190, p12_full) < c
     if ($stat8 = prayer & %varplayer_2792 > 0 & cc_find($component10, $int3) = true) {
         cc_settext(~tostring_spacer(calc(%varplayer_2792 / 10), ","));
     }
-    if (~clientscript_4036(enum(stat, int, enum_1482, $stat8)) = ^true) {
-        $intbool13, $int11, $int12 = ~clientscript_4037(enum(stat, int, enum_1482, $stat8));
+    if (~stats_targ_get_objective(enum(stat, int, enum_1482, $stat8)) = ^true) {
+        $intbool13, $int11, $int12 = ~stats_targ_get_objective_details(enum(stat, int, enum_1482, $stat8));
         $int18 = $int11;
         if ($intbool13 = ^true) {
             $int18 = enum(int, int, enum_716, $int11);

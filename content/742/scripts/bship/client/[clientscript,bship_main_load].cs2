@@ -1,0 +1,9 @@
+// 6619
+[clientscript,bship_main_load]
+~bship_game_board_load(interface_1323:com_46);
+~bship_game_board_load(interface_1323:com_7);
+if_setoninvtransmit(interface_1323:com_46, "bship_game_update_board(interface_1323:com_46, boardgames_boardinv){boardgames_boardinv}");
+if_setoninvtransmit(interface_1323:com_7, "bship_game_update_board(interface_1323:com_7, inv_674){inv_674}");
+if_setontimer(interface_1323:com_1, "bship_eggtimer(null, 0, 0, 0, -1)");
+if_setoninvtransmit(interface_1323:com_18, "bship_board_fish_placement(interface_1323:com_18){inv_674}");
+if_setoninvtransmit(interface_1323:com_17, "bship_board_fish_placement_sunk(interface_1323:com_17){boardgames_boardinv}");

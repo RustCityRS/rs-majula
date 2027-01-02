@@ -39,7 +39,7 @@ if_setonclick(loginscreen_graphics_options:cancel, "loginscreen_setactivemenu(11
 if_setonkey(loginscreen:background_layer, "loginscreen_keypress(event_keycode, event_keychar)");
 ~loginscreen_initialisecamera($component0, $component1, $component2, $component3, $component4, $component5);
 ~cursors_login;
-~clientscript_1427;
+~optext_login;
 if (frombilling = true) {
     %loginscreen_lastmenu = 11;
     %loginscreen_lastmenu_options = 11;
@@ -85,4 +85,4 @@ if (op432 = 0) {
     if_opensubclient(loginscreen:com_116_, interface_405);
     if_setnoclickthrough(loginscreen:com_116_, true);
 }
-~clientscript_6720;
+~wof_login_client;

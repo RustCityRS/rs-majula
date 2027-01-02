@@ -1,0 +1,6 @@
+// 4617
+[proc,clan_events_date_time_convert_to_minutes](int $int0, int $int1)(int)
+def_int $int2 = $int0;
+def_int $int3 = $int1;
+$int2, $int3 = ~clan_events_date_time_convert($int0, $int1);
+return(calc(date_minutes_fromruneday($int2) + $int3));

@@ -130,7 +130,7 @@ graphic="filter_chat_icon,0"
 transmitop=1
 op1=Toggle Profanity Filter
 onvartransmit=options_chat_filter{varplayer_1438}
-onmouserepeat=clientscript_5332(event_com, options:options_tooltip, "Toggle Profanity Filter", 25, 180)
+onmouserepeat=addtooltip_graphics(event_com, options:options_tooltip, "Toggle Profanity Filter", 25, 180)
 
 // 261:12
 [optchat]
@@ -161,7 +161,7 @@ transmitop=1
 op1=Open Chat Setup
 onmouseover=graphic_swapper(event_com, 9195)
 onmouseleave=deltooltip_graphic_swapper(options:options_tooltip, event_com, "options_boxes,0")
-onmouserepeat=clientscript_5332(event_com, options:options_tooltip, "Options for changing how Clan Chat and private chat are displayed", 25, 180)
+onmouserepeat=addtooltip_graphics(event_com, options:options_tooltip, "Options for changing how Clan Chat and private chat are displayed", 25, 180)
 
 // 261:14
 [optmouse]
@@ -276,7 +276,7 @@ op1=Graphics Settings
 op10= 
 onmouseover=graphic_swapper(event_com, 9195)
 onmouseleave=deltooltip_graphic_swapper(options:options_tooltip, event_com, "options_boxes,0")
-onmouserepeat=clientscript_5332(event_com, options:options_tooltip, "Options for changing your graphics settings", 25, 180)
+onmouserepeat=addtooltip_graphics(event_com, options:options_tooltip, "Options for changing your graphics settings", 25, 180)
 
 // 261:23
 [com_15]
@@ -306,7 +306,7 @@ op1=Audio Settings
 op10=  
 onmouseover=graphic_swapper(event_com, 9195)
 onmouseleave=deltooltip_graphic_swapper(options:options_tooltip, event_com, "options_boxes,0")
-onmouserepeat=clientscript_5332(event_com, options:options_tooltip, "Options for changing your audio settings", 25, 180)
+onmouserepeat=addtooltip_graphics(event_com, options:options_tooltip, "Options for changing your audio settings", 25, 180)
 
 // 261:25
 [com_17]
@@ -335,7 +335,7 @@ transmitop=1
 op1=Adventurer's Log Settings
 onmouseover=graphic_swapper(event_com, 9195)
 onmouseleave=deltooltip_graphic_swapper(options:options_tooltip, event_com, "options_boxes,0")
-onmouserepeat=clientscript_5332(event_com, options:options_tooltip, "Adventurer's Log Settings", 25, 180)
+onmouserepeat=addtooltip_graphics(event_com, options:options_tooltip, "Adventurer's Log Settings", 25, 180)
 
 // 261:27
 [com_27]

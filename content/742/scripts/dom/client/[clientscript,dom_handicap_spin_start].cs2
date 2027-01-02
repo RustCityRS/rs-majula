@@ -1,0 +1,14 @@
+// 5427
+[clientscript,dom_handicap_spin_start]
+%varclient_1664 = 1;
+%varclient_1665 = 1;
+%varclient_1663 = 0;
+%varclient_1667 = 0;
+%varclient_1668 = 1;
+%tooltip_built = 0;
+~dom_create_icon(0, 0);
+~dom_create_icon(1, 90);
+~dom_create_icon(2, 180);
+if_setontimer(interface_1167:com_1, "dom_move_all");
+if_settext(interface_1167:com_42, tostring(%varplayerbit_10013));
+~dom_handicap_icons_set;

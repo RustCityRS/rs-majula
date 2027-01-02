@@ -1,0 +1,6 @@
+// 6019
+[proc,clan_permission_canstartmeeting](int $int0)(int)
+if (activeclansettings_find_affined = true) {
+    return(~clan_permission_canstartmeeting_nofind($int0));
+}
+return(0);

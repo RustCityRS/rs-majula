@@ -1,0 +1,8 @@
+// 4965
+[proc,clan_stronghold_main_plot_type_to_tier](int $int0)(int)
+def_int $int1 = -1;
+if (op718 = 1) {
+    $int1 = ~clan_stronghold_main_hotspot_type_to_hotspot_id($int0);
+    return(~clan_stronghold_main_hotspot_id_to_hotspot_tier($int0));
+}
+return(0);

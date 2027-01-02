@@ -1,0 +1,5 @@
+// 6439
+[clientscript,mtxmgt_toggle_chathead_mode]
+sound_vorbis_volume(vorbis_5262, 1, 0, 50);
+%varclient_1968 = calc((max(0, %varclient_1968) + 1) % 2);
+~mtxmgt_player_preview(0, 0, 1);

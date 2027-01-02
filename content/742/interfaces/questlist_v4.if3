@@ -106,8 +106,8 @@ width=449
 height=395
 xmode=abs_right
 layer=com_16
-onload=clientscript_6785
-onvartransmit=clientscript_6785{varplayer_1385}
+onload=ql4_accept_button_ontransmit
+onvartransmit=ql4_accept_button_ontransmit{varplayer_1385}
 
 // 190:10
 [com_10]
@@ -327,7 +327,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=com_28
-onload=clientscript_5715(event_com)
+onload=aif_small_checkbox_selected_layer_onload(event_com)
 
 // 190:30
 [com_30]
@@ -337,7 +337,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=com_28
-onload=clientscript_5716(event_com)
+onload=aif_small_checkbox_deselected_layer_onload(event_com)
 
 // 190:31
 [button_filter]
@@ -369,7 +369,7 @@ layer=com_27
 transmitop=1
 op1=Hide Done
 onmouseleave=deltooltip(questlist_v4:com_48)
-onop=clientscript_1882(event_op)
+onop=ql4_button_done_op(event_op)
 onmouserepeat=deltooltip(questlist_v4:com_48)
 
 // 190:33
@@ -380,7 +380,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=com_32
-onload=clientscript_5715(event_com)
+onload=aif_small_checkbox_selected_layer_onload(event_com)
 
 // 190:34
 [com_34]
@@ -390,7 +390,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=com_32
-onload=clientscript_5716(event_com)
+onload=aif_small_checkbox_deselected_layer_onload(event_com)
 
 // 190:35
 [com_35]
@@ -409,7 +409,7 @@ colour=0xeb981f
 transmitop=1
 op1=Hide completed
 onmouseleave=deltooltip(questlist_v4:com_48)
-onop=clientscript_1882(event_op)
+onop=ql4_button_done_op(event_op)
 onmouserepeat=ql4_tooltip(event_com)
 
 // 190:36
@@ -597,7 +597,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_52
-onload=clientscript_4494(event_com, struct_1784)
+onload=aif_build_dropdown_layer(event_com, struct_1784)
 
 // 190:54
 [com_54]
@@ -608,7 +608,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_52
-onload=clientscript_4494(event_com, struct_1785)
+onload=aif_build_dropdown_layer(event_com, struct_1785)
 
 // 190:55
 [com_55]
@@ -619,7 +619,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_52
-onload=clientscript_4494(event_com, struct_1786)
+onload=aif_build_dropdown_layer(event_com, struct_1786)
 
 // 190:56
 [com_56]
@@ -630,7 +630,7 @@ widthmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_52
-onload=clientscript_4494(event_com, struct_1787)
+onload=aif_build_dropdown_layer(event_com, struct_1787)
 
 // 190:57
 [com_57]
@@ -724,7 +724,7 @@ width=16
 widthmode=minus
 heightmode=minus
 layer=com_60
-onload=clientscript_4495(event_com, struct_1788)
+onload=aif_build_dropdown_list_border(event_com, struct_1788)
 
 // 190:66
 [com_66]
@@ -732,7 +732,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_17
-onclick=clientscript_4473(event_com, questlist_v4:com_63)
+onclick=aif_dropdown_closer1(event_com, questlist_v4:com_63)
 
 // 190:67
 [com_67]
@@ -4639,9 +4639,9 @@ y=35
 height=272
 widthmode=minus
 layer=com_4
-onload=clientscript_4011
-onvarctransmit=clientscript_4011{ql4_quest}
-onvarcstrtransmit=clientscript_4011{varclient_2381}
+onload=qii_quest_start_interface_setup
+onvarctransmit=qii_quest_start_interface_setup{ql4_quest}
+onvarcstrtransmit=qii_quest_start_interface_setup{varclient_2381}
 
 // 190:394
 [com_394]
@@ -4874,7 +4874,7 @@ height=20
 widthmode=proportion
 ymode=abs_centre
 layer=com_413
-onload=clientscript_4412(event_com, struct_2433)
+onload=aif_build_small_button_layer(event_com, struct_2433)
 
 // 190:415
 [com_415]
@@ -4884,7 +4884,7 @@ height=20
 widthmode=proportion
 ymode=abs_centre
 layer=com_413
-onload=clientscript_4412(event_com, struct_2434)
+onload=aif_build_small_button_layer(event_com, struct_2434)
 
 // 190:416
 [com_416]
@@ -4894,7 +4894,7 @@ height=20
 widthmode=proportion
 ymode=abs_centre
 layer=com_413
-onload=clientscript_4412(event_com, struct_2435)
+onload=aif_build_small_button_layer(event_com, struct_2435)
 
 // 190:417
 [com_417]
@@ -5006,7 +5006,7 @@ height=20
 widthmode=proportion
 ymode=abs_centre
 layer=com_425
-onload=clientscript_4412(event_com, struct_2433)
+onload=aif_build_small_button_layer(event_com, struct_2433)
 
 // 190:427
 [com_427]
@@ -5016,7 +5016,7 @@ height=20
 widthmode=proportion
 ymode=abs_centre
 layer=com_425
-onload=clientscript_4412(event_com, struct_2434)
+onload=aif_build_small_button_layer(event_com, struct_2434)
 
 // 190:428
 [com_428]
@@ -5026,7 +5026,7 @@ height=20
 widthmode=proportion
 ymode=abs_centre
 layer=com_425
-onload=clientscript_4412(event_com, struct_2435)
+onload=aif_build_small_button_layer(event_com, struct_2435)
 
 // 190:429
 [com_429]
@@ -5139,7 +5139,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=com_437
-onload=clientscript_5387(event_com, struct_2750)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2750)
 
 // 190:439
 [com_439]
@@ -5149,7 +5149,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=com_437
-onload=clientscript_5387(event_com, struct_2751)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2751)
 
 // 190:440
 [com_440]
@@ -5159,7 +5159,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=com_437
-onload=clientscript_5387(event_com, struct_2752)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2752)
 
 // 190:441
 [com_441]
@@ -5198,7 +5198,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=com_442
-onload=clientscript_5387(event_com, struct_7319)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_7319)
 
 // 190:444
 [com_444]
@@ -5208,7 +5208,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=com_442
-onload=clientscript_5387(event_com, struct_7320)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_7320)
 
 // 190:445
 [com_445]
@@ -5218,7 +5218,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=com_442
-onload=clientscript_5387(event_com, struct_7321)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_7321)
 
 // 190:446
 [com_446]
@@ -5244,8 +5244,8 @@ ymode=abs_centre
 layer=com_432
 transmitop=1
 op1=Mark on map
-onload=clientscript_4016
-onvartransmit=clientscript_4016{varplayer_1502}
+onload=quest_start_interface_map_checkbox
+onvartransmit=quest_start_interface_map_checkbox{varplayer_1502}
 
 // 190:448
 [com_448]
@@ -5270,7 +5270,7 @@ width=168
 height=35
 xmode=abs_centre
 layer=com_435
-onvarctransmit=clientscript_5465{varclient_1673}
+onvarctransmit=dom_battle_overlay_health_resize_pl{varclient_1673}
 
 // 190:450
 [com_450]
@@ -5353,7 +5353,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_433
-onload=clientscript_5387(event_com, struct_2750)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2750)
 
 // 190:458
 [com_458]
@@ -5363,7 +5363,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_433
-onload=clientscript_5387(event_com, struct_2751)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2751)
 
 // 190:459
 [com_459]
@@ -5373,7 +5373,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_433
-onload=clientscript_5387(event_com, struct_2753)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2753)
 
 // 190:460
 [com_460]
@@ -5383,7 +5383,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_433
-onload=clientscript_5387(event_com, struct_2752)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2752)
 
 // 190:461
 [com_461]
@@ -5406,7 +5406,7 @@ widthmode=proportion
 ymode=abs_centre
 layer=com_433
 noclickthrough=yes
-onload=clientscript_5387(event_com, struct_2754)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2754)
 
 // 190:463
 [com_463]
@@ -5441,7 +5441,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_434
-onload=clientscript_5387(event_com, struct_2750)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2750)
 
 // 190:466
 [com_466]
@@ -5451,7 +5451,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_434
-onload=clientscript_5387(event_com, struct_2751)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2751)
 
 // 190:467
 [com_467]
@@ -5461,7 +5461,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_434
-onload=clientscript_5387(event_com, struct_2753)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2753)
 
 // 190:468
 [com_468]
@@ -5471,7 +5471,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_434
-onload=clientscript_5387(event_com, struct_2752)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2752)
 
 // 190:469
 [com_469]
@@ -5494,7 +5494,7 @@ widthmode=proportion
 ymode=abs_centre
 layer=com_434
 noclickthrough=yes
-onload=clientscript_5387(event_com, struct_2754)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2754)
 
 // 190:471
 [com_471]
@@ -5529,7 +5529,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_69
-onload=clientscript_5387(event_com, struct_2750)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2750)
 
 // 190:474
 [com_474]
@@ -5539,7 +5539,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_69
-onload=clientscript_5387(event_com, struct_2751)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2751)
 
 // 190:475
 [com_475]
@@ -5549,7 +5549,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_69
-onload=clientscript_5387(event_com, struct_2753)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2753)
 
 // 190:476
 [com_476]
@@ -5559,7 +5559,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_69
-onload=clientscript_5387(event_com, struct_2752)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2752)
 
 // 190:477
 [com_477]
@@ -5582,7 +5582,7 @@ widthmode=proportion
 ymode=abs_centre
 layer=com_69
 noclickthrough=yes
-onload=clientscript_5387(event_com, struct_2754)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2754)
 
 // 190:479
 [com_479]

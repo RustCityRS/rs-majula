@@ -13,12 +13,12 @@ if ($boolean1 = true) {
     $component5 = graphics_options_advanced_client:manual_setup_high;
     $component6 = graphics_options_advanced_client:manual_setup_custom;
 }
-~clientscript_3932($int0, $boolean1, $component2, 1, "MIN", calc(stringwidth("MIN", verdana_11pt_regular) + 30), ^string_empty);
-~clientscript_3932($int0, $boolean1, $component3, 2, "LOW", calc(stringwidth("LOW", verdana_11pt_regular) + 30), ^string_empty);
-~clientscript_3932($int0, $boolean1, $component4, 3, "MID", calc(stringwidth("MID", verdana_11pt_regular) + 30), ^string_empty);
-~clientscript_3932($int0, $boolean1, $component5, 4, "HIGH", calc(stringwidth("HIGH", verdana_11pt_regular) + 30), ^string_empty);
-~clientscript_3932($int0, $boolean1, $component6, 0, "CUSTOM", calc(stringwidth("CUSTOM", verdana_11pt_regular) + 30), ^string_empty);
+~graphics_options_manual_button($int0, $boolean1, $component2, 1, "MIN", calc(stringwidth("MIN", verdana_11pt_regular) + 30), ^string_empty);
+~graphics_options_manual_button($int0, $boolean1, $component3, 2, "LOW", calc(stringwidth("LOW", verdana_11pt_regular) + 30), ^string_empty);
+~graphics_options_manual_button($int0, $boolean1, $component4, 3, "MID", calc(stringwidth("MID", verdana_11pt_regular) + 30), ^string_empty);
+~graphics_options_manual_button($int0, $boolean1, $component5, 4, "HIGH", calc(stringwidth("HIGH", verdana_11pt_regular) + 30), ^string_empty);
+~graphics_options_manual_button($int0, $boolean1, $component6, 0, "CUSTOM", calc(stringwidth("CUSTOM", verdana_11pt_regular) + 30), ^string_empty);
 if ($boolean1 = false) {
-    ~clientscript_3932($int0, $boolean1, $component7, -1, "RE-RUN AUTO SETUP", calc(stringwidth("RE-RUN AUTO SETUP", verdana_11pt_regular) + 30), ^string_empty);
+    ~graphics_options_manual_button($int0, $boolean1, $component7, -1, "RE-RUN AUTO SETUP", calc(stringwidth("RE-RUN AUTO SETUP", verdana_11pt_regular) + 30), ^string_empty);
 }
 return;

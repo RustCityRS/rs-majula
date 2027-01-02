@@ -1,0 +1,8 @@
+// 6403
+[proc,ss_reward_interface_tab_lock]
+if (%smki < 250) {
+    if_sethide(interface_1308:com_83, false);
+    if_sethide(interface_1308:com_85, false);
+    if_sethide(interface_1308:com_87, false);
+    ~ss_tab_click(interface_1308:com_88);
+}

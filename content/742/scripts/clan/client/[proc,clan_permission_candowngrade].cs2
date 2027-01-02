@@ -1,0 +1,6 @@
+// 5146
+[proc,clan_permission_candowngrade](int $int0)(int)
+if (activeclansettings_find_affined = true) {
+    return(~clan_permission_candowngrade_nofind($int0));
+}
+return(0);

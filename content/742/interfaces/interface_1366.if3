@@ -5,7 +5,7 @@ widthmode=minus
 heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
-onload=clientscript_6910(event_com, interface_1366:com_1, interface_1366:com_4, interface_1366:com_33)
+onload=duel3_cs2_init(event_com, interface_1366:com_1, interface_1366:com_4, interface_1366:com_33)
 
 // 1366:1
 [com_1]
@@ -37,9 +37,9 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_bottom
 layer=com_1
-onload=clientscript_6892
-oninvtransmit=clientscript_6892{dueloffer}
-onvarctransmit=clientscript_6892{varclient_546, varclient_1333}
+onload=duel3_confirm_stake
+oninvtransmit=duel3_confirm_stake{dueloffer}
+onvarctransmit=duel3_confirm_stake{varclient_546, varclient_1333}
 
 // 1366:4
 [com_4]
@@ -56,7 +56,7 @@ height=144
 widthmode=minus
 xmode=abs_centre
 layer=com_4
-onload=clientscript_5924(event_com)
+onload=aif_overlay_frame_darkorangeset(event_com)
 
 // 1366:6
 [com_6]
@@ -104,7 +104,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_bottom
 layer=com_4
-onload=clientscript_5924(event_com)
+onload=aif_overlay_frame_darkorangeset(event_com)
 
 // 1366:10
 [com_10]
@@ -151,9 +151,9 @@ heightmode=minus
 xmode=abs_right
 ymode=abs_centre
 layer=com_3
-onload=clientscript_6889(interface_1366:com_16, interface_1366:com_17, interface_1366:com_20, interface_1366:com_21)
-onvartransmit=clientscript_6889(interface_1366:com_16, interface_1366:com_17, interface_1366:com_20, interface_1366:com_21){dueloptions, alternate_spells}
-oninvtransmit=clientscript_6889(interface_1366:com_16, interface_1366:com_17, interface_1366:com_20, interface_1366:com_21){inv, worn}
+onload=duel3_confirm_options(interface_1366:com_16, interface_1366:com_17, interface_1366:com_20, interface_1366:com_21)
+onvartransmit=duel3_confirm_options(interface_1366:com_16, interface_1366:com_17, interface_1366:com_20, interface_1366:com_21){dueloptions, alternate_spells}
+oninvtransmit=duel3_confirm_options(interface_1366:com_16, interface_1366:com_17, interface_1366:com_20, interface_1366:com_21){inv, worn}
 
 // 1366:14
 [com_14]
@@ -162,7 +162,7 @@ height=90
 widthmode=minus
 xmode=abs_centre
 layer=com_13
-onload=clientscript_5924(event_com)
+onload=aif_overlay_frame_darkorangeset(event_com)
 
 // 1366:15
 [com_15]
@@ -211,7 +211,7 @@ widthmode=minus
 heightmode=minus
 xmode=abs_centre
 layer=com_13
-onload=clientscript_5924(event_com)
+onload=aif_overlay_frame_darkorangeset(event_com)
 
 // 1366:19
 [com_19]
@@ -259,7 +259,7 @@ widthmode=minus
 xmode=abs_centre
 ymode=abs_bottom
 layer=com_13
-onload=clientscript_6895(event_com)
+onload=duel3_confirm_bottomarea_init(event_com)
 
 // 1366:23
 [com_23]

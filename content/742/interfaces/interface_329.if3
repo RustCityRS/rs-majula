@@ -9,10 +9,10 @@ ymode=abs_centre
 layer=com_13
 transmitop=1
 op1=Inventory
-onmouseover=clientscript_1310(21561344)
-onmouseleave=clientscript_1623(21561344)
-onclick=clientscript_1622(21561344)
-onrelease=clientscript_1623(21561344)
+onmouseover=raf_mouseover(21561344)
+onmouseleave=raf_leave(21561344)
+onclick=raf_click(21561344)
+onrelease=raf_leave(21561344)
 
 // 329:1
 [com_1]
@@ -24,10 +24,10 @@ ymode=abs_centre
 layer=com_13
 transmitop=1
 op1=Friends List
-onmouseover=clientscript_1310(21561345)
-onmouseleave=clientscript_1623(21561345)
-onclick=clientscript_1622(21561345)
-onrelease=clientscript_1623(21561345)
+onmouseover=raf_mouseover(21561345)
+onmouseleave=raf_leave(21561345)
+onclick=raf_click(21561345)
+onrelease=raf_leave(21561345)
 
 // 329:2
 [com_2]
@@ -130,7 +130,7 @@ width=240
 height=70
 layer=com_7
 graphic=graphic_532
-onload=clientscript_3438
+onload=raf_login_popup_onload
 
 // 329:12
 [com_12]

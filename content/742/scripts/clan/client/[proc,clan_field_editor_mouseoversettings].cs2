@@ -1,0 +1,27 @@
+// 5063
+[proc,clan_field_editor_mouseoversettings](component $component0, obj $obj1, boolean $boolean2)
+def_int $int3 = calc($obj1 * 12);
+if ($boolean2 = true) {
+    if (cc_find($component0, calc($int3 + 5)) = true) {
+        cc_setgraphic(graphic_7552);
+    }
+    if (cc_find($component0, calc($int3 + 6)) = true) {
+        cc_setgraphic(graphic_7551);
+    }
+    if (cc_find($component0, calc($int3 + 7)) = true) {
+        cc_setgraphic(graphic_7553);
+    }
+} else {
+    if (cc_find($component0, calc($int3 + 5)) = true) {
+        cc_setgraphic(graphic_7549);
+    }
+    if (cc_find($component0, calc($int3 + 6)) = true) {
+        cc_setgraphic(graphic_7548);
+    }
+    if (cc_find($component0, calc($int3 + 7)) = true) {
+        cc_setgraphic(graphic_7550);
+    }
+}
+if (cc_find($component0, calc($int3 + 10)) = true) {
+    cc_setgraphic(graphic_7409);
+}

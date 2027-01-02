@@ -1,0 +1,3 @@
+// 5627
+[clientscript,fmc_start_tendril_resize](component $component0)
+if_setontimer($component0, "fmc_tendril_resize(if_getwidth($component0), if_getheight($component0))");

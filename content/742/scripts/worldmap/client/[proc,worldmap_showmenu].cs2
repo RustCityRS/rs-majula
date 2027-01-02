@@ -39,7 +39,7 @@ cc_setonmouseleave("cc_text_colour_swapper(event_com, event_comsubid, ^white)");
 $maparea8 = enum(int, maparea, enum_708, $intarray0(0));
 cc_settext(worldmap_getmapname($maparea8));
 cc_setonclick("worldmap_choosemap($maparea8, $component1, $component2, $component3, $component4, $component5)");
-~clientscript_309($maparea8, $component2, 0);
+~worldmap_showmenu_findarrows($maparea8, $component2, 0);
 def_int $int9 = cc_getheight;
 def_int $int10 = 0;
 $int6 = 1;
@@ -58,7 +58,7 @@ while ($int6 < $int7) {
     if ($maparea8 = worldmap_getcurrentmap) {
         $int10 = $int9;
     }
-    ~clientscript_309($maparea8, $component2, $int9);
+    ~worldmap_showmenu_findarrows($maparea8, $component2, $int9);
     $int9 = calc($int9 + cc_getheight);
     $int6 = calc($int6 + 1);
 }

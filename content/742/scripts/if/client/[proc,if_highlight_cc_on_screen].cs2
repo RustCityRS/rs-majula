@@ -1,0 +1,13 @@
+// 6375
+[proc,if_highlight_cc_on_screen]()(boolean)
+if (~active_cc_is_showing = false) {
+    return(false);
+}
+if (~if_highlight_cc_check_blocked = true) {
+    return(false);
+}
+if (~cc_is_scrolled_away = true) {
+    return(false);
+} else {
+    return(true);
+}

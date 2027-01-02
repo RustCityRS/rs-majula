@@ -236,7 +236,7 @@ op1=Deposit carried items
 op10=  
 onmouseover=settrans(event_com, 100)
 onmouseleave=bank_v2_tooltipoff(event_com, bank_deposit_box:build_layer)
-onop=clientscript_1722(event_com, event_comsubid, "bank_buttons_new2,2", "bank_buttons_new2,0", 10)
+onop=swap_graphic_temporarily(event_com, event_comsubid, "bank_buttons_new2,2", "bank_buttons_new2,0", 10)
 onmouserepeat=addtooltip(event_com, bank_deposit_box:build_layer, "Empty your backpack into your bank", 25, 150)
 onscrollwheel=bank_cert_button
 
@@ -266,7 +266,7 @@ transmitop=1
 op1=Deposit carried items
 onmouseover=settrans(event_com, 100)
 onmouseleave=bank_v2_tooltipoff(event_com, bank_deposit_box:build_layer)
-onop=clientscript_1722(event_com, event_comsubid, "bank_buttons_new2,2", "bank_buttons_new2,0", 10)
+onop=swap_graphic_temporarily(event_com, event_comsubid, "bank_buttons_new2,2", "bank_buttons_new2,0", 10)
 onmouserepeat=addtooltip(event_com, bank_deposit_box:build_layer, "Empty your money pouch into your bank", 25, 150)
 onscrollwheel=bank_cert_button
 
@@ -295,7 +295,7 @@ op1=Deposit worn items
 op10=  
 onmouseover=settrans(event_com, 100)
 onmouseleave=bank_v2_tooltipoff(event_com, bank_deposit_box:build_layer)
-onop=clientscript_1722(event_com, event_comsubid, "bank_buttons_new2,2", "bank_buttons_new2,0", 10)
+onop=swap_graphic_temporarily(event_com, event_comsubid, "bank_buttons_new2,2", "bank_buttons_new2,0", 10)
 onmouserepeat=addtooltip(event_com, bank_deposit_box:build_layer, "Empty all the items you are wearing into your bank", 25, 150)
 
 // 11:23
@@ -326,7 +326,7 @@ op1=Deposit beast of burden inventory
 op10= 
 onmouseover=settrans(event_com, 100)
 onmouseleave=bank_v2_tooltipoff(event_com, bank_deposit_box:build_layer)
-onop=clientscript_1722(event_com, event_comsubid, "bank_buttons_new2,2", "bank_buttons_new2,0", 10)
+onop=swap_graphic_temporarily(event_com, event_comsubid, "bank_buttons_new2,2", "bank_buttons_new2,0", 10)
 onmouserepeat=addtooltip(event_com, bank_deposit_box:build_layer, "Empty your beast of burden's inventory into your bank", 25, 150)
 
 // 11:25

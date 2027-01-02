@@ -43,8 +43,8 @@ type=layer
 width=1
 height=1
 layer=com_11
-onvarctransmit=clientscript_5572(0){varclient_1735}
-onvarcstrtransmit=clientscript_5572(0){varclient_2219}
+onvarctransmit=rden2_event_received(0){varclient_1735}
+onvarcstrtransmit=rden2_event_received(0){varclient_2219}
 
 // 1180:6
 [com_6]
@@ -87,9 +87,9 @@ type=layer
 y=26
 width=176
 height=185
-onload=clientscript_1659
-onvartransmit=clientscript_5346{varplayer_2449, varplayer_2451, varplayer_2450}
-onvarctransmit=clientscript_5346{varclient_1731, varclient_1730, varclient_1732}
+onload=rden2_overlay_setup
+onvartransmit=rden2_overlay_update{varplayer_2449, varplayer_2451, varplayer_2450}
+onvarctransmit=rden2_overlay_update{varclient_1731, varclient_1730, varclient_1732}
 
 // 1180:11
 [com_11]
@@ -183,8 +183,8 @@ type=layer
 width=1
 height=1
 layer=com_5
-onvarctransmit=clientscript_5572(1){varclient_1736}
-onvarcstrtransmit=clientscript_5572(1){varclient_2220}
+onvarctransmit=rden2_event_received(1){varclient_1736}
+onvarcstrtransmit=rden2_event_received(1){varclient_2220}
 
 // 1180:21
 [com_21]
@@ -192,8 +192,8 @@ type=layer
 width=1
 height=1
 layer=com_20
-onvarctransmit=clientscript_5572(2){varclient_1737}
-onvarcstrtransmit=clientscript_5572(2){varclient_2221}
+onvarctransmit=rden2_event_received(2){varclient_1737}
+onvarcstrtransmit=rden2_event_received(2){varclient_2221}
 
 // 1180:22
 [com_22]
@@ -201,8 +201,8 @@ type=layer
 width=1
 height=1
 layer=com_21
-onvarctransmit=clientscript_5572(3){varclient_1738}
-onvarcstrtransmit=clientscript_5572(3){varclient_2222}
+onvarctransmit=rden2_event_received(3){varclient_1738}
+onvarcstrtransmit=rden2_event_received(3){varclient_2222}
 
 // 1180:23
 [com_23]
@@ -210,8 +210,8 @@ type=layer
 width=1
 height=1
 layer=com_22
-onvarctransmit=clientscript_5572(4){varclient_1739}
-onvarcstrtransmit=clientscript_5572(4){varclient_2329}
+onvarctransmit=rden2_event_received(4){varclient_1739}
+onvarcstrtransmit=rden2_event_received(4){varclient_2329}
 
 // 1180:24
 [com_24]
@@ -219,8 +219,8 @@ type=layer
 width=1
 height=1
 layer=com_23
-onvarctransmit=clientscript_5572(5){varclient_1740}
-onvarcstrtransmit=clientscript_5572(5){varclient_2330}
+onvarctransmit=rden2_event_received(5){varclient_1740}
+onvarcstrtransmit=rden2_event_received(5){varclient_2330}
 
 // 1180:25
 [com_25]
@@ -228,8 +228,8 @@ type=layer
 width=1
 height=1
 layer=com_24
-onvarctransmit=clientscript_5572(6){varclient_1741}
-onvarcstrtransmit=clientscript_5572(6){varclient_2331}
+onvarctransmit=rden2_event_received(6){varclient_1741}
+onvarcstrtransmit=rden2_event_received(6){varclient_2331}
 
 // 1180:26
 [com_26]
@@ -237,8 +237,8 @@ type=layer
 width=1
 height=1
 layer=com_25
-onvarctransmit=clientscript_5572(7){varclient_1742}
-onvarcstrtransmit=clientscript_5572(7){varclient_2377}
+onvarctransmit=rden2_event_received(7){varclient_1742}
+onvarcstrtransmit=rden2_event_received(7){varclient_2377}
 
 // 1180:27
 [com_27]
@@ -246,8 +246,8 @@ type=layer
 width=1
 height=1
 layer=com_26
-onvarctransmit=clientscript_5572(8){varclient_1743}
-onvarcstrtransmit=clientscript_5572(8){varclient_2378}
+onvarctransmit=rden2_event_received(8){varclient_1743}
+onvarcstrtransmit=rden2_event_received(8){varclient_2378}
 
 // 1180:28
 [com_28]
@@ -255,8 +255,8 @@ type=layer
 width=1
 height=1
 layer=com_27
-onvarctransmit=clientscript_5572(9){varclient_1744}
-onvarcstrtransmit=clientscript_5572(9){varclient_2379}
+onvarctransmit=rden2_event_received(9){varclient_1744}
+onvarcstrtransmit=rden2_event_received(9){varclient_2379}
 
 // 1180:29
 [com_29]
@@ -287,7 +287,7 @@ layer=com_42
 graphic="conq_tick_box,0"
 transmitop=1
 op1=Toggle
-onop=clientscript_1330
+onop=rden2_toggle_events
 
 // 1180:31
 [com_31]
@@ -425,7 +425,7 @@ layer=com_42
 graphic=graphic_6289
 transmitop=1
 op1=Hide
-onop=clientscript_1658
+onop=rden2_toggle_overlay
 
 // 1180:44
 [com_44]
@@ -2198,9 +2198,9 @@ ymode=abs_centre
 layer=com_195
 colour=0xffffff
 trans=192
-onload=clientscript_5574
-onvartransmit=clientscript_5574{varplayer_2450, varplayer_2451}
-ontimer=clientscript_5575
+onload=rden2_minimap_position_highlights
+onvartransmit=rden2_minimap_position_highlights{varplayer_2450, varplayer_2451}
+ontimer=rden2_minimap_flash_highlights
 
 // 1180:197
 [com_197]

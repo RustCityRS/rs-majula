@@ -1,0 +1,6 @@
+// 6045
+[clientscript,xp_reward_title](component $component0, boolean $boolean1)
+if ($boolean1 = true) {
+    if_setonvarcstrtransmit($component0, "xp_reward_title($component0, false){varclient_2380}");
+}
+~xp_reward_textbox(%varclient_2380, $component0, 60);

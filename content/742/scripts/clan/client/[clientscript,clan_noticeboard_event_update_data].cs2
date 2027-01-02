@@ -3,13 +3,13 @@
 def_int $int0 = 0;
 def_int $int1 = 0;
 def_int $int2 = 0;
-~clientscript_4501(clan_noticeboard_event_edit:com_217, "Day");
-~clientscript_4501(clan_noticeboard_event_edit:com_205, "Month");
-~clientscript_4501(clan_noticeboard_event_edit:com_195, "Year");
-~clientscript_4501(clan_noticeboard_event_edit:com_247, "World");
-~clientscript_4501(clan_noticeboard_event_edit:com_142, "Select Event Type");
-~clientscript_4501(clan_noticeboard_event_edit:com_157, "Select Event Place");
-~clientscript_4501(clan_noticeboard_event_edit:com_172, "Select Event Attendees");
+~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_217, "Day");
+~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_205, "Month");
+~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_195, "Year");
+~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_247, "World");
+~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_142, "Select Event Type");
+~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_157, "Select Event Place");
+~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_172, "Select Event Attendees");
 if_setscrollpos(clan_noticeboard_event_edit:com_183, 0, 0);
 ~scrollbar_ondrag_doscroll(clan_noticeboard_event_edit:com_182, clan_noticeboard_event_edit:com_183, 0, 1);
 if_setscrollpos(clan_noticeboard_event_edit:com_168, 0, 0);
@@ -29,26 +29,26 @@ switch_int (%clan_event_current_varp) {
             $int2 = max(11, calc($int2 - 2000));
         }
         if ($int0 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_217, enum(int, string, enum_3697, $int0));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_217, enum(int, string, enum_3697, $int0));
         }
         if ($int1 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_205, enum(int, string, enum_3698, $int1));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_205, enum(int, string, enum_3698, $int1));
         }
         if ($int2 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_195, enum(int, string, enum_3699, $int2));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_195, enum(int, string, enum_3699, $int2));
         }
-        ~clientscript_4501(clan_noticeboard_event_edit:com_231, enum(int, string, enum_3695, %varplayerbit_9123));
+        ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_231, enum(int, string, enum_3695, %varplayerbit_9123));
         if (%varplayerbit_9107 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_247, enum(int, string, enum_3700, %varplayerbit_9107));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_247, enum(int, string, enum_3700, %varplayerbit_9107));
         }
         if (%varplayerbit_9091 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_142, enum(int, string, enum_3687, %varplayerbit_9091));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_142, enum(int, string, enum_3687, %varplayerbit_9091));
         }
         if (%varplayerbit_9099 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_157, enum(int, string, enum_3696, %varplayerbit_9099));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_157, enum(int, string, enum_3696, %varplayerbit_9099));
         }
         if (%varplayer_2120 >= 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_172, enum(int, string, enum_3725, %varplayer_2120));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_172, enum(int, string, enum_3725, %varplayer_2120));
         }
         ~clan_noticeboard_event_edit_selection(clan_noticeboard_event_edit:event_1);
     case 2 :
@@ -58,26 +58,26 @@ switch_int (%clan_event_current_varp) {
             $int2 = max(11, calc($int2 - 2000));
         }
         if ($int0 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_217, enum(int, string, enum_3697, $int0));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_217, enum(int, string, enum_3697, $int0));
         }
         if ($int1 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_205, enum(int, string, enum_3698, $int1));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_205, enum(int, string, enum_3698, $int1));
         }
         if ($int2 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_195, enum(int, string, enum_3699, $int2));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_195, enum(int, string, enum_3699, $int2));
         }
-        ~clientscript_4501(clan_noticeboard_event_edit:com_231, enum(int, string, enum_3695, %varplayerbit_9124));
+        ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_231, enum(int, string, enum_3695, %varplayerbit_9124));
         if (%varplayerbit_9108 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_247, enum(int, string, enum_3700, %varplayerbit_9108));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_247, enum(int, string, enum_3700, %varplayerbit_9108));
         }
         if (%varplayerbit_9092 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_142, enum(int, string, enum_3687, %varplayerbit_9092));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_142, enum(int, string, enum_3687, %varplayerbit_9092));
         }
         if (%varplayerbit_9100 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_157, enum(int, string, enum_3696, %varplayerbit_9100));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_157, enum(int, string, enum_3696, %varplayerbit_9100));
         }
         if (%varplayer_2121 >= 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_172, enum(int, string, enum_3725, %varplayer_2121));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_172, enum(int, string, enum_3725, %varplayer_2121));
         }
         ~clan_noticeboard_event_edit_selection(clan_noticeboard_event_edit:event_2);
     case 3 :
@@ -87,26 +87,26 @@ switch_int (%clan_event_current_varp) {
             $int2 = max(11, calc($int2 - 2000));
         }
         if ($int0 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_217, enum(int, string, enum_3697, $int0));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_217, enum(int, string, enum_3697, $int0));
         }
         if ($int1 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_205, enum(int, string, enum_3698, $int1));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_205, enum(int, string, enum_3698, $int1));
         }
         if ($int2 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_195, enum(int, string, enum_3699, $int2));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_195, enum(int, string, enum_3699, $int2));
         }
-        ~clientscript_4501(clan_noticeboard_event_edit:com_231, enum(int, string, enum_3695, %varplayerbit_9125));
+        ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_231, enum(int, string, enum_3695, %varplayerbit_9125));
         if (%varplayerbit_9109 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_247, enum(int, string, enum_3700, %varplayerbit_9109));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_247, enum(int, string, enum_3700, %varplayerbit_9109));
         }
         if (%varplayerbit_9093 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_142, enum(int, string, enum_3687, %varplayerbit_9093));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_142, enum(int, string, enum_3687, %varplayerbit_9093));
         }
         if (%varplayerbit_9101 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_157, enum(int, string, enum_3696, %varplayerbit_9101));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_157, enum(int, string, enum_3696, %varplayerbit_9101));
         }
         if (%varplayer_2122 >= 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_172, enum(int, string, enum_3725, %varplayer_2122));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_172, enum(int, string, enum_3725, %varplayer_2122));
         }
         ~clan_noticeboard_event_edit_selection(clan_noticeboard_event_edit:event_3);
     case 4 :
@@ -116,26 +116,26 @@ switch_int (%clan_event_current_varp) {
             $int2 = max(11, calc($int2 - 2000));
         }
         if ($int0 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_217, enum(int, string, enum_3697, $int0));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_217, enum(int, string, enum_3697, $int0));
         }
         if ($int1 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_205, enum(int, string, enum_3698, $int1));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_205, enum(int, string, enum_3698, $int1));
         }
         if ($int2 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_195, enum(int, string, enum_3699, $int2));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_195, enum(int, string, enum_3699, $int2));
         }
-        ~clientscript_4501(clan_noticeboard_event_edit:com_231, enum(int, string, enum_3695, %varplayerbit_9126));
+        ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_231, enum(int, string, enum_3695, %varplayerbit_9126));
         if (%varplayerbit_9110 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_247, enum(int, string, enum_3700, %varplayerbit_9110));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_247, enum(int, string, enum_3700, %varplayerbit_9110));
         }
         if (%varplayerbit_9094 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_142, enum(int, string, enum_3687, %varplayerbit_9094));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_142, enum(int, string, enum_3687, %varplayerbit_9094));
         }
         if (%varplayerbit_9102 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_157, enum(int, string, enum_3696, %varplayerbit_9102));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_157, enum(int, string, enum_3696, %varplayerbit_9102));
         }
         if (%varplayer_2123 >= 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_172, enum(int, string, enum_3725, %varplayer_2123));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_172, enum(int, string, enum_3725, %varplayer_2123));
         }
         ~clan_noticeboard_event_edit_selection(clan_noticeboard_event_edit:event_4);
     case 5 :
@@ -145,26 +145,26 @@ switch_int (%clan_event_current_varp) {
             $int2 = max(11, calc($int2 - 2000));
         }
         if ($int0 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_217, enum(int, string, enum_3697, $int0));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_217, enum(int, string, enum_3697, $int0));
         }
         if ($int1 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_205, enum(int, string, enum_3698, $int1));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_205, enum(int, string, enum_3698, $int1));
         }
         if ($int2 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_195, enum(int, string, enum_3699, $int2));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_195, enum(int, string, enum_3699, $int2));
         }
-        ~clientscript_4501(clan_noticeboard_event_edit:com_231, enum(int, string, enum_3695, %varplayerbit_9127));
+        ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_231, enum(int, string, enum_3695, %varplayerbit_9127));
         if (%varplayerbit_9111 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_247, enum(int, string, enum_3700, %varplayerbit_9111));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_247, enum(int, string, enum_3700, %varplayerbit_9111));
         }
         if (%varplayerbit_9095 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_142, enum(int, string, enum_3687, %varplayerbit_9095));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_142, enum(int, string, enum_3687, %varplayerbit_9095));
         }
         if (%varplayerbit_9103 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_157, enum(int, string, enum_3696, %varplayerbit_9103));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_157, enum(int, string, enum_3696, %varplayerbit_9103));
         }
         if (%varplayer_2124 >= 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_172, enum(int, string, enum_3725, %varplayer_2124));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_172, enum(int, string, enum_3725, %varplayer_2124));
         }
         ~clan_noticeboard_event_edit_selection(clan_noticeboard_event_edit:event_5);
     case 6 :
@@ -174,26 +174,26 @@ switch_int (%clan_event_current_varp) {
             $int2 = max(11, calc($int2 - 2000));
         }
         if ($int0 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_217, enum(int, string, enum_3697, $int0));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_217, enum(int, string, enum_3697, $int0));
         }
         if ($int1 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_205, enum(int, string, enum_3698, $int1));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_205, enum(int, string, enum_3698, $int1));
         }
         if ($int2 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_195, enum(int, string, enum_3699, $int2));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_195, enum(int, string, enum_3699, $int2));
         }
-        ~clientscript_4501(clan_noticeboard_event_edit:com_231, enum(int, string, enum_3695, %varplayerbit_9128));
+        ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_231, enum(int, string, enum_3695, %varplayerbit_9128));
         if (%varplayerbit_9112 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_247, enum(int, string, enum_3700, %varplayerbit_9112));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_247, enum(int, string, enum_3700, %varplayerbit_9112));
         }
         if (%varplayerbit_9096 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_142, enum(int, string, enum_3687, %varplayerbit_9096));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_142, enum(int, string, enum_3687, %varplayerbit_9096));
         }
         if (%varplayerbit_9104 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_157, enum(int, string, enum_3696, %varplayerbit_9104));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_157, enum(int, string, enum_3696, %varplayerbit_9104));
         }
         if (%varplayer_2125 >= 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_172, enum(int, string, enum_3725, %varplayer_2125));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_172, enum(int, string, enum_3725, %varplayer_2125));
         }
         ~clan_noticeboard_event_edit_selection(clan_noticeboard_event_edit:event_6);
     case 7 :
@@ -203,26 +203,26 @@ switch_int (%clan_event_current_varp) {
             $int2 = max(11, calc($int2 - 2000));
         }
         if ($int0 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_217, enum(int, string, enum_3697, $int0));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_217, enum(int, string, enum_3697, $int0));
         }
         if ($int1 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_205, enum(int, string, enum_3698, $int1));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_205, enum(int, string, enum_3698, $int1));
         }
         if ($int2 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_195, enum(int, string, enum_3699, $int2));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_195, enum(int, string, enum_3699, $int2));
         }
-        ~clientscript_4501(clan_noticeboard_event_edit:com_231, enum(int, string, enum_3695, %varplayerbit_9129));
+        ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_231, enum(int, string, enum_3695, %varplayerbit_9129));
         if (%varplayerbit_9113 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_247, enum(int, string, enum_3700, %varplayerbit_9113));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_247, enum(int, string, enum_3700, %varplayerbit_9113));
         }
         if (%varplayerbit_9097 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_142, enum(int, string, enum_3687, %varplayerbit_9097));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_142, enum(int, string, enum_3687, %varplayerbit_9097));
         }
         if (%varplayerbit_9105 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_157, enum(int, string, enum_3696, %varplayerbit_9105));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_157, enum(int, string, enum_3696, %varplayerbit_9105));
         }
         if (%varplayer_2126 >= 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_172, enum(int, string, enum_3725, %varplayer_2126));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_172, enum(int, string, enum_3725, %varplayer_2126));
         }
         ~clan_noticeboard_event_edit_selection(clan_noticeboard_event_edit:event_7);
     case 8 :
@@ -232,29 +232,29 @@ switch_int (%clan_event_current_varp) {
             $int2 = max(11, calc($int2 - 2000));
         }
         if ($int0 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_217, enum(int, string, enum_3697, $int0));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_217, enum(int, string, enum_3697, $int0));
         }
         if ($int1 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_205, enum(int, string, enum_3698, $int1));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_205, enum(int, string, enum_3698, $int1));
         }
         if ($int2 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_195, enum(int, string, enum_3699, $int2));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_195, enum(int, string, enum_3699, $int2));
         }
-        ~clientscript_4501(clan_noticeboard_event_edit:com_231, enum(int, string, enum_3695, %varplayerbit_9130));
+        ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_231, enum(int, string, enum_3695, %varplayerbit_9130));
         if (%varplayerbit_9114 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_247, enum(int, string, enum_3700, %varplayerbit_9114));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_247, enum(int, string, enum_3700, %varplayerbit_9114));
         }
         if (%varplayerbit_9098 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_142, enum(int, string, enum_3687, %varplayerbit_9098));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_142, enum(int, string, enum_3687, %varplayerbit_9098));
         }
         if (%varplayerbit_9106 > 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_157, enum(int, string, enum_3696, %varplayerbit_9106));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_157, enum(int, string, enum_3696, %varplayerbit_9106));
         }
         if (%varplayer_2127 >= 0) {
-            ~clientscript_4501(clan_noticeboard_event_edit:com_172, enum(int, string, enum_3725, %varplayer_2127));
+            ~aif_dropdown_set_selected(clan_noticeboard_event_edit:com_172, enum(int, string, enum_3725, %varplayer_2127));
         }
         ~clan_noticeboard_event_edit_selection(clan_noticeboard_event_edit:event_8);
 }
 ~clan_noticeboard_event_edit_vexillum_tick_update(clan_noticeboard_event_edit:vexillum_tick);
-~clientscript_4356(clan_noticeboard_event_edit:com_48);
+~clan_noticeboard_event_edit_mandatory_tick_update(clan_noticeboard_event_edit:com_48);
 ~clientscript_4350;

@@ -226,10 +226,10 @@ ymode=proportion_top
 layer=com_15
 transmitop=1
 op1=Invite
-onmouseover=clientscript_6425(event_com, 1)
-onmouseleave=clientscript_6425(event_com, 2)
-onmouserepeat=clientscript_6436(event_com)
-onclick=clientscript_6425(event_com, 3)
+onmouseover=ss_main_mouseeffect(event_com, 1)
+onmouseleave=ss_main_mouseeffect(event_com, 2)
+onmouserepeat=ss_invite_cancel_tooltip(event_com)
+onclick=ss_main_mouseeffect(event_com, 3)
 
 // 1309:21
 [com_21]
@@ -242,7 +242,7 @@ layer=com_15
 hide=yes
 noclickthrough=yes
 onmouseleave=deltooltip(interface_1309:com_0)
-onmouserepeat=clientscript_6435(event_com)
+onmouserepeat=ss_invite_disabled_tooltip(event_com)
 
 // 1309:22
 [com_22]
@@ -255,10 +255,10 @@ ymode=proportion_top
 layer=com_15
 transmitop=1
 op1=View-invitation
-onmouseover=clientscript_6425(event_com, 1)
-onmouseleave=clientscript_6425(event_com, 2)
-onmouserepeat=clientscript_5332(event_com, interface_1309:com_1, "View your current invitation.", 60, 200)
-onclick=clientscript_6425(event_com, 3)
+onmouseover=ss_main_mouseeffect(event_com, 1)
+onmouseleave=ss_main_mouseeffect(event_com, 2)
+onmouserepeat=addtooltip_graphics(event_com, interface_1309:com_1, "View your current invitation.", 60, 200)
+onclick=ss_main_mouseeffect(event_com, 3)
 
 // 1309:23
 [com_23]
@@ -271,7 +271,7 @@ layer=com_15
 hide=yes
 noclickthrough=yes
 onmouseleave=deltooltip(interface_1309:com_1)
-onmouserepeat=clientscript_5332(event_com, interface_1309:com_1, "You have no group invitations.", 60, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1309:com_1, "You have no group invitations.", 60, 200)
 
 // 1309:24
 [com_24]
@@ -284,10 +284,10 @@ ymode=proportion_top
 layer=com_15
 transmitop=1
 op1=Leave-group
-onmouseover=clientscript_6425(event_com, 1)
-onmouseleave=clientscript_6425(event_com, 2)
-onmouserepeat=clientscript_5332(event_com, interface_1309:com_2, "Leave your current co-op Slayer group.", 60, 200)
-onclick=clientscript_6425(event_com, 3)
+onmouseover=ss_main_mouseeffect(event_com, 1)
+onmouseleave=ss_main_mouseeffect(event_com, 2)
+onmouserepeat=addtooltip_graphics(event_com, interface_1309:com_2, "Leave your current co-op Slayer group.", 60, 200)
+onclick=ss_main_mouseeffect(event_com, 3)
 
 // 1309:25
 [com_25]
@@ -330,7 +330,7 @@ layer=com_15
 hide=yes
 noclickthrough=yes
 onmouseleave=deltooltip(interface_1309:com_2)
-onmouserepeat=clientscript_5332(event_com, interface_1309:com_2, "You are not currently in a group.", 60, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1309:com_2, "You are not currently in a group.", 60, 200)
 
 // 1309:29
 [com_29]

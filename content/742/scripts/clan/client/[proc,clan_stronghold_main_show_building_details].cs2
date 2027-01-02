@@ -1,0 +1,11 @@
+// 4988
+[proc,clan_stronghold_main_show_building_details](int $int0)
+def_int $int1 = -1;
+def_int $int2 = -1;
+def_struct $struct3 = null;
+def_struct $struct4 = null;
+if (op718 = 1) {
+    $int1, $struct3, $struct4, $int2 = ~clan_stronghold_main_get_building_details_by_hotspot_type($int0);
+    ~clan_stronghold_main_populate_build_panel($int0, $int1, $struct3, $struct4, $int2);
+    ~clan_stronghold_main_show_build_panel;
+}

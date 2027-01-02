@@ -1,0 +1,33 @@
+// 5909
+[proc,wof_reward_string](int $int0, int $int1, obj $obj2, int $int3)(string)
+def_string $string0 = ^string_empty;
+switch_int (~wof_reward_size($int0, $int1)) {
+    case 0 :
+        if ($int3 > 1) {
+            $string0 = "You won: <tostring($int3)> x <~wof_oc_name($obj2)>";
+        } else {
+            $string0 = "You won: <~wof_oc_name($obj2)><br>";
+        }
+        if (oc_members($obj2) = 1 & map_members = false) {
+            $string0 = "<$string0> This is a members item. Subscribe now to claim it!";
+        }
+    case 1 :
+        if ($int3 > 1) {
+            $string0 = "Not bad! You won: <tostring($int3)> x <~wof_oc_name($obj2)><br>";
+        } else {
+            $string0 = "Not bad! You won: <~wof_oc_name($obj2)><br>";
+        }
+        if ((oc_members($obj2) = 1 | $int0 = 1 | $int0 = 2 | $int0 = 4) & map_members = false) {
+            $string0 = "<$string0> This is a members item. Subscribe now to claim it!";
+        }
+    case 2 :
+        if ($int3 > 1) {
+            $string0 = "Congratulations! You won: <tostring($int3)> x <~wof_oc_name($obj2)><br><enum(obj, string, enum_5704, $obj2)>";
+        } else {
+            $string0 = "Congratulations! You won: <~wof_oc_name($obj2)><br><enum(obj, string, enum_5704, $obj2)>";
+        }
+        if (map_members = false) {
+            $string0 = "<$string0> This is a members item. Subscribe now to claim it!";
+        }
+}
+return($string0);

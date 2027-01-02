@@ -39,7 +39,7 @@ while ($int2 < inv_size(worn)) {
         $obj4 = inv_getobj(worn, $int2);
         if ($obj4 ! null) {
             cc_setsize(36, 32, ^setsize_abs, ^setsize_abs);
-            cc_setposition(~clientscript_788($component3, 2, 2), ^setpos_abs_left, ^setpos_abs_top);
+            cc_setposition(~position_relative_to_com($component3, 2, 2), ^setpos_abs_left, ^setpos_abs_top);
             cc_setobject($obj4, inv_getnum(worn, $int2));
             cc_setopbase(append("<col=ff9040>", oc_name($obj4)));
             cc_setop(1, "Remove");
@@ -52,14 +52,14 @@ while ($int2 < inv_size(worn)) {
             } else {
                 cc_setoutline(1);
             }
-            cc_setonop("clientscript_1620(event_com, event_comsubid, 100, 0, 8)");
+            cc_setonop("swap_transparency_temporarily(event_com, event_comsubid, 100, 0, 8)");
             cc_setontargetenter("clientscript_2372($component0, $int2)");
             cc_setontargetleave("clientscript_2372($component0, -1)");
-            cc_setonmouserepeat("clientscript_5495($obj4)");
-            cc_setonmouseleave("clientscript_5495(null)");
+            cc_setonmouserepeat("tli_info_text_object($obj4)");
+            cc_setonmouseleave("tli_info_text_object(null)");
         } else {
             cc_setsize(32, 32, ^setsize_abs, ^setsize_abs);
-            cc_setposition(~clientscript_788($component3, 2, 2), ^setpos_abs_left, ^setpos_abs_top);
+            cc_setposition(~position_relative_to_com($component3, 2, 2), ^setpos_abs_left, ^setpos_abs_top);
             cc_setgraphic(enum(int, graphic, enum_796, $int2));
         }
     } else {

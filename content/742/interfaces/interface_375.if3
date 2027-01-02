@@ -51,8 +51,8 @@ textshadow=yes
 colour=0xe7c89d
 transmitop=1
 op1=Ok
-onmouseover=clientscript_5569(0)
-onmouseleave=clientscript_5569(1)
+onmouseover=unmorph_button_switcher(0)
+onmouseleave=unmorph_button_switcher(1)
 
 // 375:4
 [com_4]
@@ -133,5 +133,5 @@ height=129
 xmode=abs_centre
 layer=com_10
 graphic=graphic_8962
-onload=clientscript_5568(event_com)
-onvarctransmit=clientscript_5568(event_com){varclient_1727}
+onload=unmorph_set_icon(event_com)
+onvarctransmit=unmorph_set_icon(event_com){varclient_1727}

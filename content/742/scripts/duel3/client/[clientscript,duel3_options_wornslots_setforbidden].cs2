@@ -1,0 +1,5 @@
+// 6926
+[clientscript,duel3_options_wornslots_setforbidden](component $component0, int $int1, int $int2)
+if (.cc_find($component0, $int1) = true) {
+    ~duel3_options_wornslots_setforbidden($int2);
+}

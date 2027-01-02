@@ -313,7 +313,7 @@ colour=0xffffff
 fill=yes
 trans=255
 opkey11=1,0
-onmouserepeat=clientscript_4731(event_mousex, event_mousey)
+onmouserepeat=mouse_cam(event_mousex, event_mousey)
 
 // 548:26
 [com_26]
@@ -624,7 +624,7 @@ widthmode=minus
 heightmode=minus
 layer=com_5
 opkey11=1,0
-ontimer=clientscript_3970
+ontimer=task_popup_main_ontimer
 
 // 548:50
 [com_50]
@@ -2334,8 +2334,8 @@ op2=Withdraw money pouch
 op3=Examine money pouch
 op4=Price checker
 opkey11=1,0
-onmouseleave=clientscript_5555
-onmouserepeat=clientscript_5554
+onmouseleave=money_pouch_mouseleave
+onmouserepeat=money_pouch_mouseover
 
 // 548:170
 [chattop]
@@ -2376,8 +2376,8 @@ widthmode=minus
 heightmode=minus
 layer=com_16
 opkey11=1,0
-onvarctransmit=clientscript_28(event_com){last_clanchannelowner_init, last_clanchannelowner_attempttorejoin}
-onvarcstrtransmit=clientscript_28(event_com){last_clanchannelowner}
+onvarctransmit=friendschatjoin_onnametransmit(event_com){last_clanchannelowner_init, last_clanchannelowner_attempttorejoin}
+onvarcstrtransmit=friendschatjoin_onnametransmit(event_com){last_clanchannelowner}
 
 // 548:174
 [sidemodal]
@@ -2685,8 +2685,8 @@ height=32
 layer=com_200
 graphic=graphic_8959
 opkey11=1,0
-onmouseleave=clientscript_5555
-onmouserepeat=clientscript_5554
+onmouseleave=money_pouch_mouseleave
+onmouserepeat=money_pouch_mouseover
 
 // 548:202
 [com_202]
@@ -3300,8 +3300,8 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_17
 opkey11=1,0
-onvartransmit=clientscript_6368(0){varplayer_2647}
-onvarctransmit=clientscript_6368(0){varclient_1947, varclient_1948}
+onvartransmit=if_highlight_change_channel(0){varplayer_2647}
+onvarctransmit=if_highlight_change_channel(0){varclient_1947, varclient_1948}
 
 // 548:251
 [com_251]
@@ -3567,8 +3567,8 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_17
 opkey11=1,0
-onvartransmit=clientscript_6368(1){varplayer_2647}
-onvarctransmit=clientscript_6368(1){varclient_1949, varclient_1950}
+onvartransmit=if_highlight_change_channel(1){varplayer_2647}
+onvarctransmit=if_highlight_change_channel(1){varclient_1949, varclient_1950}
 
 // 548:273
 [com_273]
@@ -3834,8 +3834,8 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_17
 opkey11=1,0
-onvartransmit=clientscript_6368(2){varplayer_2648}
-onvarctransmit=clientscript_6368(2){varclient_1951, varclient_1952}
+onvartransmit=if_highlight_change_channel(2){varplayer_2648}
+onvarctransmit=if_highlight_change_channel(2){varclient_1951, varclient_1952}
 
 // 548:295
 [com_295]
@@ -4101,8 +4101,8 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_17
 opkey11=1,0
-onvartransmit=clientscript_6368(3){varplayer_2648}
-onvarctransmit=clientscript_6368(3){varclient_1953, varclient_1954}
+onvartransmit=if_highlight_change_channel(3){varplayer_2648}
+onvarctransmit=if_highlight_change_channel(3){varclient_1953, varclient_1954}
 
 // 548:317
 [com_317]
@@ -4368,8 +4368,8 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_17
 opkey11=1,0
-onvartransmit=clientscript_6368(4){varplayer_2649}
-onvarctransmit=clientscript_6368(4){varclient_1955, varclient_1956}
+onvartransmit=if_highlight_change_channel(4){varplayer_2649}
+onvarctransmit=if_highlight_change_channel(4){varclient_1955, varclient_1956}
 
 // 548:339
 [com_339]
@@ -4635,8 +4635,8 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_17
 opkey11=1,0
-onvartransmit=clientscript_6368(5){varplayer_2649}
-onvarctransmit=clientscript_6368(5){varclient_1957, varclient_1958}
+onvartransmit=if_highlight_change_channel(5){varplayer_2649}
+onvarctransmit=if_highlight_change_channel(5){varclient_1957, varclient_1958}
 
 // 548:361
 [com_361]
@@ -4902,8 +4902,8 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_17
 opkey11=1,0
-onvartransmit=clientscript_6368(6){varplayer_2650}
-onvarctransmit=clientscript_6368(6){varclient_1959, varclient_1960}
+onvartransmit=if_highlight_change_channel(6){varplayer_2650}
+onvarctransmit=if_highlight_change_channel(6){varclient_1959, varclient_1960}
 
 // 548:383
 [com_383]
@@ -5169,8 +5169,8 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_17
 opkey11=1,0
-onvartransmit=clientscript_6368(7){varplayer_2650}
-onvarctransmit=clientscript_6368(7){varclient_1961, varclient_1962}
+onvartransmit=if_highlight_change_channel(7){varplayer_2650}
+onvarctransmit=if_highlight_change_channel(7){varclient_1961, varclient_1962}
 
 // 548:405
 [com_405]

@@ -1,0 +1,11 @@
+// 6350
+[proc,if_highlight_getside](int $int0)(component)
+if (~getsidehidden($int0) = false) {
+    if (getwindowmode >= ^windowmode_resizable) {
+        return(toplevel_fullscreen:com_72);
+    } else {
+        return(toplevel:com_16);
+    }
+} else {
+    return(~getsideicon($int0));
+}

@@ -1,0 +1,7 @@
+// 6370
+[proc,if_highlight_component](component $component0, int $int1, int $int2, component $component3)
+if ($component0 ! null & ($int1 = -1 & if_find($component0) = true | cc_find($component0, $int1) = true) & ~active_cc_is_open = true) {
+    ~if_highlight_cc($component3);
+    return;
+}
+~if_highlight_clear($int2, $component3);

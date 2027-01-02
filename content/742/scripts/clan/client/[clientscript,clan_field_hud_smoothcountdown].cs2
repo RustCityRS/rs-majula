@@ -1,0 +1,6 @@
+// 5093
+[clientscript,clan_field_hud_smoothcountdown](component $component0, int $int1)
+%varclient_995 = max(calc(%varclient_995 - 1), 0);
+if (cc_find($component0, $int1) = true) {
+    cc_settext(~clan_field_hud_displaycountdown);
+}

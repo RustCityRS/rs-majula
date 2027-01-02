@@ -610,8 +610,8 @@ layer=dob_layer
 transmitop=1,10
 op1=Submit
 op10=    
-onmouseover=clientscript_2310
-onmouseleave=clientscript_2311
+onmouseover=dob_mousoverbutton
+onmouseleave=dob_mousoutbutton
 
 // 137:66
 [controls]
@@ -706,7 +706,7 @@ op1=Enter Year
 op10= 
 onmouseover=graphic_swapper(chatdefault:yeararrow, "drop_down_arrow_scroll,0")
 onmouseleave=graphic_swapper(chatdefault:yeararrow, "drop_down_arrow_scroll,2")
-onclick=clientscript_2315
+onclick=dob_yeararrow_click
 
 // 137:73
 [dayddlistborder]

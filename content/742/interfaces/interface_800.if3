@@ -73,7 +73,7 @@ text= X:XX
 textalignh=centre
 textalignv=centre
 onmouseleave=deltooltip(interface_800:com_1)
-onvarctransmit=clientscript_5151{varclient_1563}
+onvarctransmit=clan_access_kickout_start{varclient_1563}
 
 // 800:7
 [com_7]
@@ -99,9 +99,9 @@ width=15
 height=15
 layer=com_0
 graphic=graphic_7543
-onload=clientscript_5150(event_com)
-onmouseover=clientscript_5153(1)
-onmouseleave=clientscript_5153(0)
+onload=clan_access_setup_tooltip(event_com)
+onmouseover=clan_access_mouseover(1)
+onmouseleave=clan_access_mouseover(0)
 
 // 800:9
 [com_9]

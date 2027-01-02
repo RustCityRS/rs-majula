@@ -4,7 +4,7 @@ def_int $int1 = 0;
 def_int $int2 = 0;
 def_int $int3 = detailget_toolkit;
 $int1, $int2 = autosetup_dosetup;
-~clientscript_2593($int1);
+~graphics_options_sanitisechoices($int1);
 if ($int1 = 1 | $int1 = 3) {
     if (getwindowmode = ^windowmode_small) {
         setwindowmode(^windowmode_resizable);

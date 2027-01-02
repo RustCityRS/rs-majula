@@ -46,8 +46,8 @@ while ($int8 < $int7) {
         cc_setcolour(0x292016);
     }
     $string1 = "Rank: <enum(int, string, enum_3715, $int16)>";
-    cc_setonmouseover("clientscript_3167($component3, $int8, $string1)");
-    cc_setonmouseleave("clientscript_3169($component3, $int8)");
+    cc_setonmouseover("lobby_clan_clanmo($component3, $int8, $string1)");
+    cc_setonmouseleave("lobby_clan_clanml($component3, $int8)");
     if (activeclanchannel_getuserslot(removetags(chat_playername)) ! $int8) {
         cc_setonop("lobbyscreen_pane_clanchat_op($string2, event_op)");
         if (friend_test(removetags($string2)) = true) {

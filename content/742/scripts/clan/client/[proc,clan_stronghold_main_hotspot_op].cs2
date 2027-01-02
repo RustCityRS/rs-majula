@@ -1,0 +1,26 @@
+// 4987
+[proc,clan_stronghold_main_hotspot_op](component $component0)
+def_int $int1 = 0;
+def_int $int2 = 0;
+def_struct $struct3 = null;
+def_struct $struct4 = null;
+def_int $int5 = 0;
+def_int $int6 = ~clan_stronghold_main_hotspot_component_to_hotspot_id($component0);
+if (op718 = 1) {
+    $int1 = ~clan_stronghold_main_hotspot_id_to_hotspot_type($int6);
+    %varplayerbit_9550 = $int1;
+}
+if (%varplayerbit_9552 = 1 | %varplayerbit_9552 = 2) {
+    $int1, $int2, $struct3, $struct4, $int5 = ~clan_stronghold_main_get_hotspot_details_by_hotspot_id($int6);
+    ~clan_stronghold_main_show_building_details(%varplayerbit_9550);
+    ~clan_stronghold_main_show_build_panel;
+} else if (%varplayerbit_9552 = 4 | %varplayerbit_9552 = 3) {
+    %varplayerbit_9550 = ~clan_stronghold_main_hotspot_id_to_hotspot_type($int6);
+    ~clan_stronghold_main_show_building_details(%varplayerbit_9550);
+    ~clan_stronghold_main_show_build_panel;
+    ~clan_stronghold_main_update_hotspot_positions;
+    ~clan_stronghold_main_update_hotspot_appearances;
+    %varplayerbit_9552 = 1;
+    ~clan_stronghold_main_set_map_mode(1);
+}
+return;

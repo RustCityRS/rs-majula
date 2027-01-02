@@ -1,0 +1,12 @@
+// 5293
+[clientscript,clan_theatre_options_opbutton](int $int0, int $int1, boolean $boolean2)
+if ($int0 ! 1) {
+    return;
+}
+sound_vorbis_volume(vorbis_6185, 1, 0, 200);
+if ($boolean2 = true) {
+    %varplayerbit_9896 = $int1;
+} else {
+    %varplayerbit_9887 = $int1;
+}
+~clan_theatre_options_forsettings;

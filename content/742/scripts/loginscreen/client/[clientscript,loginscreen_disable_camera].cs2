@@ -12,7 +12,7 @@ if (%loginscreen_camera_disabled = true) {
     if_setontimer($component1, null);
     if_setontimer($component2, null);
     %varclient_176 = calc(%varclient_176 - %varclient_176 % 10);
-    $coord6, $colour7 = ~clientscript_1239(0);
+    $coord6, $colour7 = ~loginscreen_camera_setupspline(0);
     cam_moveto($coord6, 1000, 100, 100);
     cam_lookat($coord6, 0, 100, 100);
     if_sethide($component0, false);

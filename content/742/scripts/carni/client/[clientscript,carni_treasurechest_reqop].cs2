@@ -1,0 +1,6 @@
+// 6329
+[clientscript,carni_treasurechest_reqop](int $int0, component $component1)
+if ($int0 ! 1) {
+    return;
+}
+if_settrans($component1, 0);

@@ -11,10 +11,10 @@ if (activeclanchannel_find_affined = true) {
     if_setmouseovercursor(clan_chat:drag_layer, friends_arrow_cursor);
     if_sethide(clan_chat:kick_button_layer, false);
     if_sethide(clan_chat:perm_ban_button_layer, false);
-    ~clientscript_4470;
-    ~clientscript_5395;
-    ~clientscript_4436($component0, %clan_line_pos);
-    ~clientscript_4447;
+    ~clan_chat_show_kick_button_attempt;
+    ~clan_chat_show_check_resources_button;
+    ~clan_chat_showchatlist($component0, %clan_line_pos);
+    ~clan_chat_onnametransmit;
 }
 cc_deleteall(clan_chat:clan_rectangles);
 cc_deleteall(clan_chat:guest_rectangles);

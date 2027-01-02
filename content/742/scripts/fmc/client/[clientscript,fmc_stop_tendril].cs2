@@ -1,0 +1,8 @@
+// 5624
+[clientscript,fmc_stop_tendril](component $component0, component $component1, int $int2)
+if ($int2 = 1) {
+    if_setmodelanim($component1, seq_15702);
+} else {
+    if_setmodelanim($component1, seq_15700);
+}
+if_setontimer($component0, "fmc_tendril_retreat($component0, $component1)");

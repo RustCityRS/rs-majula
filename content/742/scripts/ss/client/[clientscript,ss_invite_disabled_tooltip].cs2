@@ -1,0 +1,9 @@
+// 6435
+[clientscript,ss_invite_disabled_tooltip](component $component0)
+if (%varplayer_2664 ! -1) {
+    ~addtooltip_action_dynamic_graphics($component0, -1, interface_1309:com_0, "You are already in a group.", 60, 200, 1);
+} else if (%varplayer_2662 ! -1) {
+    ~addtooltip_action_dynamic_graphics($component0, -1, interface_1309:com_0, "You are already being invited to a group.", 60, 200, 1);
+} else {
+    ~addtooltip_action_dynamic_graphics($component0, -1, interface_1309:com_0, "You are already inviting someone to a group.", 60, 200, 1);
+}

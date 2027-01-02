@@ -1,7 +1,7 @@
 // 1665
 [proc,bank_v2_help_slotsused](component $component0, component $component1, component $component2, component $component3)
-def_int $int4 = ~clientscript_1329;
-def_int $int5 = calc(~clientscript_1248 - $int4);
+def_int $int4 = ~bank_v2_get_free_size;
+def_int $int5 = calc(~bank_v2_get_members_size - $int4);
 def_int $int6 = %varclient_1038;
 def_int $int7 = calc(%varclient_192 - $int6);
 def_int $int8 = calc(($int4 - $int6) * -1);

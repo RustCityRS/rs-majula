@@ -1,0 +1,8 @@
+// 5988
+[clientscript,clan_main_if_tab_switch](int $int0, int $int1)
+def_component $component2 = ~clan_stronghold_main_tab_id_to_loading_layer($int0);
+if ($component2 = null) {
+    mes("Nothing happens, as if somthing has gone wrong.");
+    return;
+}
+if_sethide($component2, false);

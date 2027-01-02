@@ -1,0 +1,48 @@
+// 6848
+[clientscript,ozan2_sundial_onclick](component $component0)
+def_int $int1 = ~ozan2_sundial_angle_to_position(op2613(interface_1354:com_35));
+def_int $int2 = ~ozan2_sundial_component_to_position($component0);
+def_boolean $boolean3 = null;
+if ($int1 = -1) {
+    return;
+}
+if ($int2 = -1) {
+    return;
+}
+if ($int2 = $int1) {
+    return;
+}
+if (%varplayerbit_12032 = 35 & $int1 = 4 | %varplayerbit_12032 = 57 & $int1 = 7 | %varplayerbit_12032 = 67 & $int1 = 10 | %varplayerbit_12032 = 92 & $int1 = 13) {
+    mes("The sundial's gnomon feels like it's locked in place.");
+    return;
+    return;
+}
+~ozan2_sundial_onload;
+if ($int1 = 0) {
+    if ($int2 >= 1 & $int2 <= 8) {
+        if_setposition(interface_1354:com_35, -13, 61, ^setpos_abs_centre, ^setpos_abs_centre);
+        if_set2dangle(interface_1354:com_35, 63169);
+        $int1 = 8;
+    } else {
+        if_setposition(interface_1354:com_35, 12, 62, ^setpos_abs_centre, ^setpos_abs_centre);
+        if_set2dangle(interface_1354:com_35, 2002);
+        $int1 = 9;
+    }
+}
+if ($int2 > $int1) {
+    if (calc($int2 - $int1) <= 7) {
+        $boolean3 = false;
+    } else {
+        $boolean3 = true;
+    }
+} else if ($int2 < $int1) {
+    if (calc($int1 - $int2) <= 7) {
+        $boolean3 = true;
+    } else {
+        $boolean3 = false;
+    }
+} else if ($int2 = $int1) {
+    ~ozan2_sundial_light_button($int2);
+    return;
+}
+if_setontimer(interface_1354:com_35, "ozan1_sundial_gnomon_spin(clientclock, $int1, $int2, $boolean3)");

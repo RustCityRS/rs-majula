@@ -1,0 +1,10 @@
+// 4962
+[proc,clan_stronghold_main_hotspot_id_to_custom_filled](int $int0)(int)
+def_int $int1 = -1;
+if (op718 = 1) {
+    $int1 = ~clan_stronghold_main_hotspot_id_to_custom_id($int0);
+    if (%varclan_2148 = $int1 | %varclan_2165 = $int1 | %varclan_2182 = $int1) {
+        return(1);
+    }
+}
+return(0);

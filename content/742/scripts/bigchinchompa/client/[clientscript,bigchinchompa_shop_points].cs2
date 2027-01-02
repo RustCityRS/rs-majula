@@ -1,0 +1,6 @@
+// 6688
+[clientscript,bigchinchompa_shop_points](component $component0, int $int1)
+if ($int1 = 1 | %varclient_2014 < %varplayerbit_11930) {
+    %varclient_2014 = %varplayerbit_11930;
+}
+~bigchinchompa_shop_points_update($component0, -1);

@@ -1,0 +1,8 @@
+// 6104
+[clientscript,shop_refresh_item_info]
+if (%varplayer_2561 ! null & %varplayer_2563 ! -1) {
+    ~shop_item_info(%varplayer_2561, %varplayer_2563);
+    ~shop_stat_display;
+} else {
+    ~shop_clear_item_info;
+}

@@ -5,11 +5,11 @@ if (string_length(%snapshot_name) > 0) {
     chat_sendabusereport(%snapshot_name, $int0, %snapshot_mute, ^string_empty);
 }
 if (compare(%snapshot_name, chat_playername_unfiltered) = 0) {
-    ~clientscript_675;
+    ~closemodals;
     return;
 }
 if (ignore_test(%snapshot_name) = false & compare(%snapshot_name, chat_playername_unfiltered) ! 0) {
     ~snapshot_enter_ignore_mode;
 } else {
-    ~clientscript_675;
+    ~closemodals;
 }

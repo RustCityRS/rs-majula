@@ -1,6 +1,6 @@
 // 2577
 [clientscript,clientscript_2577](component $component0, int $int1, int $int2)
-if (~clientscript_5567(coins, $int1) = 0) {
+if (~pouch_total(coins, $int1) = 0) {
     if_setcolour($component0, 0xcc0000);
 } else if (stat_base(construction) < $int2) {
     if_setcolour($component0, 0xcccc00);

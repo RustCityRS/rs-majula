@@ -31,7 +31,7 @@ if ($int1 = 1 & compare(%varclient_2146, %varclient_2147) ! 0 & (string_length(%
 } else if ($int4 > 20) {
     ~create_error("Passwords must be no more than <tostring(20)> characters long.", $component3);
     return(false);
-} else if (~clientscript_2202($string0) = true) {
+} else if (~create_check_nonalpha_chars($string0) = true) {
     ~create_error("Passwords may only contain letters and numbers.", $component3);
     return(false);
 } else if (string_indexof_string(%varclient_2144, $string0, 0) ! -1) {

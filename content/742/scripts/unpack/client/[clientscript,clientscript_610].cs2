@@ -1,7 +1,0 @@
-// 610
-[clientscript,clientscript_610]
-if (%stock_offerprice_timer <= 0) {
-    if_setontimer(stockmarket:offerprice, null);
-    ~stockmarket_onstocktransmit_to_layer_move;
-}
-%stock_offerprice_timer = calc(%stock_offerprice_timer - 1);

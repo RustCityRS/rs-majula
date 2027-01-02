@@ -1,0 +1,6 @@
+// 6015
+[proc,clan_permission_canleadrcw](int $int0)(int)
+if (activeclansettings_find_affined = true) {
+    return(~clan_permission_canleadrcw_nofind($int0));
+}
+return(0);

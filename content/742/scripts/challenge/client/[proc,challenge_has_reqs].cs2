@@ -1,0 +1,46 @@
+// 6784
+[proc,challenge_has_reqs](int $int0, int $int1)(int)
+switch_int ($int0) {
+    case 1 :
+        return(~challenge_reqs_combat($int1));
+    case 8 :
+        return(~challenge_reqs_agility($int1));
+    case 9 :
+        return(~challenge_reqs_herblore($int1));
+    case 10 :
+        return(~challenge_reqs_thieving($int1));
+    case 19 :
+        return(~challenge_reqs_fletching($int1));
+    case 21 :
+        return(~challenge_reqs_farming($int1));
+    case 22 :
+        return(~challenge_reqs_construction($int1));
+    case 23 :
+        return(~challenge_reqs_hunter($int1));
+    case 24 :
+        return(~challenge_reqs_summoning($int1));
+    case 20 :
+        return(~challenge_reqs_slayer($int1));
+    case 13 :
+        return(~challenge_reqs_mining($int1));
+    case 12 :
+        return(~challenge_reqs_runecrafting($int1));
+    case 14 :
+        return(~challenge_reqs_smithing($int1));
+    case 11 :
+        return(~challenge_reqs_crafting($int1));
+    case 15 :
+        return(~challenge_reqs_fishing($int1));
+    case 16 :
+        return(~challenge_reqs_cooking($int1));
+    case 17 :
+        return(~challenge_reqs_firemaking($int1));
+    case 18 :
+        return(~challenge_reqs_woodcutting($int1));
+    case 7 :
+        return(~challenge_reqs_prayer($int1));
+    case 25 :
+        return(~challenge_reqs_dungeoneering($int1));
+    case default :
+        return(0);
+}

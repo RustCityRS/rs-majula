@@ -1,0 +1,25 @@
+// 5056
+[proc,clan_field_editor_configureheader](component $component0, int $int1)
+if ($int1 = 1) {
+    if (cc_find($component0, 0) = true) {
+        cc_setgraphic(graphic_7571);
+    }
+    if (cc_find($component0, 1) = true) {
+        cc_setgraphic(graphic_7570);
+    }
+    if (cc_find($component0, 2) = true) {
+        cc_setgraphic(graphic_7572);
+    }
+    if (cc_find($component0, 3) = true) {
+        cc_setgraphic(graphic_7577);
+    }
+    if_setonmouserepeat($component0, null);
+    if_setonmouseleave($component0, null);
+} else {
+    ~clan_field_editor_mouseoverheader($component0, false);
+    if (cc_find($component0, 3) = true) {
+        cc_setgraphic(graphic_7576);
+    }
+    if_setonmouserepeat($component0, "clan_field_editor_mouseoverheader(event_com, true)");
+    if_setonmouseleave($component0, "clan_field_editor_mouseoverheader(event_com, false)");
+}

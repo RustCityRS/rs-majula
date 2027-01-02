@@ -14,6 +14,6 @@ if_settext(chattop:mes_text, "Enter the name of the song you wish to search for:
 %meslayermode = 14;
 ~meslayer_setupinput(^string_empty);
 if_setonclick(chattop:mes_layer, null);
-~clientscript_2026;
+~meslayer_reset_continuebutton;
 if_setonkey(chattop:mes_text2, "meslayer_onkey(event_keycode, event_keychar)");
 ~clientscript_1188;

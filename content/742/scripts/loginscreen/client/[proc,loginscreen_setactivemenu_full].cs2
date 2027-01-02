@@ -147,11 +147,11 @@ if ($int0 = 12) {
     %varclient_2146 = ^string_empty;
     %varclient_2147 = ^string_empty;
     if_settext(login:username, %varclient_2054);
-    if_settext(login:password, ~clientscript_2949(%loginscreen_password));
+    if_settext(login:password, ~login_obscurepassword(%loginscreen_password));
     %loginscreen_focus = 4;
     %loginscreen_focustime = clientclock;
-    %login_caret = string_length(~clientscript_2949(%loginscreen_password));
-    ~clientscript_3237(login:username_layer, login:username, login:username_caret, %varclient_2054, 3);
-    ~clientscript_3237(login:password_layer, login:password, login:password_caret, ~clientscript_2949(%loginscreen_password), 4);
+    %login_caret = string_length(~login_obscurepassword(%loginscreen_password));
+    ~login_movecaret(login:username_layer, login:username, login:username_caret, %varclient_2054, 3);
+    ~login_movecaret(login:password_layer, login:password, login:password_caret, ~login_obscurepassword(%loginscreen_password), 4);
     ~login_dologin;
 }

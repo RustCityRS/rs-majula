@@ -10,8 +10,8 @@ if (stat_base(enum(int, stat, enum_681, struct_param($struct2, param_2215))) < s
     .cc_setsize(25, 25, ^setsize_abs, ^setsize_abs);
     .cc_setgraphic(graphic_8277);
     .cc_setposition(13, calc($int1 + 9), ^setpos_abs_left, ^setpos_abs_top);
-    .cc_setonmouseover("clientscript_5693(event_comsubid, true)");
-    .cc_setonmouseleave("clientscript_5694");
+    .cc_setonmouseover("skillguide_locked_members_mouseover(event_comsubid, true)");
+    .cc_setonmouseleave("skillguide_locked_members_mouseleave");
 } else if (struct_param($struct2, param_2213) = null) {
     .cc_setgraphic(struct_param($struct2, param_2214));
 } else {
@@ -33,8 +33,8 @@ if (struct_param($struct2, param_2217) = true) {
     .cc_create(interface_1218:com_72, ^iftype_text, if_getnextsubid(interface_1218:com_72));
     .cc_setposition(80, calc($int1 + 5), ^setpos_abs_left, ^setpos_abs_top);
     .cc_setsize(32, 32, ^setsize_abs, ^setsize_abs);
-    .cc_setonmouseover("clientscript_5693(event_comsubid, false)");
-    .cc_setonmouseleave("clientscript_5694");
+    .cc_setonmouseover("skillguide_locked_members_mouseover(event_comsubid, false)");
+    .cc_setonmouseleave("skillguide_locked_members_mouseleave");
 }
 .cc_create(interface_1218:com_72, ^iftype_text, if_getnextsubid(interface_1218:com_72));
 .cc_setposition(100, calc($int1 + 8), ^setpos_abs_left, ^setpos_abs_top);

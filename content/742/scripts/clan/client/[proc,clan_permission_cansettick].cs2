@@ -1,0 +1,6 @@
+// 6029
+[proc,clan_permission_cansettick](int $int0)(int)
+if (activeclansettings_find_affined = true) {
+    return(~clan_permission_cansettick_nofind($int0));
+}
+return(0);

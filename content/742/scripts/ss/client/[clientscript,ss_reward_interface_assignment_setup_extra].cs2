@@ -1,0 +1,11 @@
+// 6411
+[clientscript,ss_reward_interface_assignment_setup_extra](int $int0, int $int1, int $int2, string $string0)
+if ($int0 = 1) {
+    ~ss_disable_button(interface_1308:com_21, 0);
+}
+if ($int1 = 1) {
+    ~ss_disable_button(interface_1308:com_19, 0);
+}
+if ($int2 = 1) {
+    if_settext(interface_1308:com_421, $string0);
+}

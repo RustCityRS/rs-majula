@@ -1,0 +1,11 @@
+// 3984
+[proc,aif_text_layer_build_from_struct](component $component0, struct $struct1)
+def_colour $colour2 = ^black;
+def_colour $colour3 = ^black;
+def_graphic $graphic4 = null;
+if ($component0 ! null & $struct1 ! null) {
+    $colour2 = struct_param($struct1, param_2238);
+    $colour3 = struct_param($struct1, param_2239);
+    $graphic4 = struct_param($struct1, param_2237);
+    ~aif_text_layer_build($component0, $graphic4, $colour2, $colour3);
+}

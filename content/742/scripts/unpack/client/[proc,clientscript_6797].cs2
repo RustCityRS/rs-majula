@@ -1,7 +1,7 @@
 // 6797
 [proc,clientscript_6797]
 def_int $int0 = 0;
-def_int $int1 = struct_param(~clientscript_6798(%varplayerbit_8576), param_2235);
+def_int $int1 = struct_param(~task_get_struct(%varplayerbit_8576), param_2235);
 if ($int1 = 0) {
     return;
 }

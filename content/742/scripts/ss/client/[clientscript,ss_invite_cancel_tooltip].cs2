@@ -1,0 +1,7 @@
+// 6436
+[clientscript,ss_invite_cancel_tooltip](component $component0)
+if (%varplayer_2663 ! -1) {
+    ~addtooltip_action_dynamic_graphics($component0, -1, interface_1309:com_0, "Cancel your pending invitation.", 60, 200, 1);
+} else {
+    ~addtooltip_action_dynamic_graphics($component0, -1, interface_1309:com_0, "Invite a player to join your group.", 60, 200, 1);
+}

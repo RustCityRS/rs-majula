@@ -11,7 +11,7 @@ noclickthrough=yes
 dragdepth=1
 dragdeadzone=5
 dragdeadtime=20
-ondrag=clientscript_5943(event_mousex, event_mousey)
+ondrag=wof_button_drag(event_mousex, event_mousey)
 
 // 1252:1
 [com_1]
@@ -29,7 +29,7 @@ onmouseleave=graphic_swapper(interface_1252:com_1, 9809)
 type=layer
 widthmode=minus
 heightmode=minus
-onload=clientscript_5942
+onload=wof_button_onload
 
 // 1252:3
 [com_3]
@@ -51,7 +51,7 @@ width=267
 height=203
 layer=com_3
 graphic=graphic_13110
-onload=clientscript_6719(event_com)
+onload=wof_popup_onload(event_com)
 
 // 1252:5
 [com_5]
@@ -62,8 +62,8 @@ height=55
 layer=com_0
 transmitop=1
 op1=Play
-onmouseover=clientscript_5946(event_com)
-onmouseleave=clientscript_5947(event_com)
+onmouseover=wof_button_anim_start(event_com)
+onmouseleave=wof_button_anim_stop(event_com)
 
 // 1252:6
 [com_6]
@@ -73,7 +73,7 @@ height=55
 layer=com_5
 graphic=graphic_9806
 onmouseleave=deltooltip(interface_1252:com_9)
-onmouserepeat=clientscript_5911(interface_1252:com_2, interface_1252:com_0, interface_1252:com_9, event_com, -1, "Click here to spin the Squeal of Fortune!", 200, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)
+onmouserepeat=wof_tooltip(interface_1252:com_2, interface_1252:com_0, interface_1252:com_9, event_com, -1, "Click here to spin the Squeal of Fortune!", 200, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)
 
 // 1252:7
 [com_7]
@@ -96,7 +96,7 @@ layer=com_7
 graphic=graphic_9745
 onmouseover=graphic_swapper(event_com, 9746)
 onmouseleave=deltooltip_graphic_swapper(interface_1252:com_9, event_com, 9745)
-onmouserepeat=clientscript_5911(interface_1252:com_2, interface_1252:com_0, interface_1252:com_9, event_com, -1, "Click here to hide Yelps until your next login session. Drag this button anywhere on the screen.", 200, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)
+onmouserepeat=wof_tooltip(interface_1252:com_2, interface_1252:com_0, interface_1252:com_9, event_com, -1, "Click here to hide Yelps until your next login session. Drag this button anywhere on the screen.", 200, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)
 
 // 1252:9
 [com_9]

@@ -191,7 +191,7 @@ y=3
 width=225
 height=225
 layer=com_19
-onclick=clientscript_6665(event_com, interface_1321:com_18, event_mousex)
+onclick=clav_togglerotate(event_com, interface_1321:com_18, event_mousex)
 
 // 1321:18
 [com_18]
@@ -211,8 +211,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_33
-onload=clientscript_6647
-onvartransmit=clientscript_6648{varplayer_2734, varplayer_2735}
+onload=clav_build_avatar_interface
+onvartransmit=clav_customise_transmit{varplayer_2734, varplayer_2735}
 
 // 1321:20
 [com_20]
@@ -443,7 +443,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_198
-onload=clientscript_5724(event_com, struct_2834)
+onload=aif_build_tli_standard_button_layer(event_com, struct_2834)
 
 // 1321:42
 [com_42]
@@ -453,7 +453,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_198
-onload=clientscript_5724(event_com, struct_2835)
+onload=aif_build_tli_standard_button_layer(event_com, struct_2835)
 
 // 1321:43
 [com_43]
@@ -463,7 +463,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_198
-onload=clientscript_5724(event_com, struct_2836)
+onload=aif_build_tli_standard_button_layer(event_com, struct_2836)
 
 // 1321:44
 [com_44]
@@ -509,7 +509,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_197
-onload=clientscript_5724(event_com, struct_2834)
+onload=aif_build_tli_standard_button_layer(event_com, struct_2834)
 
 // 1321:48
 [com_48]
@@ -519,7 +519,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_197
-onload=clientscript_5724(event_com, struct_2835)
+onload=aif_build_tli_standard_button_layer(event_com, struct_2835)
 
 // 1321:49
 [com_49]
@@ -529,7 +529,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_197
-onload=clientscript_5724(event_com, struct_2836)
+onload=aif_build_tli_standard_button_layer(event_com, struct_2836)
 
 // 1321:50
 [com_50]
@@ -541,7 +541,7 @@ layer=com_197
 transmitop=1
 op1=Cancel
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6658
+onop=clav_customise_cancel
 
 // 1321:51
 [com_51]
@@ -610,7 +610,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6661(event_com)
+onop=clav_select_all_theme(event_com)
 
 // 1321:58
 [com_58]
@@ -671,7 +671,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6661(event_com)
+onop=clav_select_all_theme(event_com)
 
 // 1321:65
 [com_65]
@@ -732,7 +732,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6661(event_com)
+onop=clav_select_all_theme(event_com)
 
 // 1321:72
 [com_72]
@@ -793,7 +793,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6661(event_com)
+onop=clav_select_all_theme(event_com)
 
 // 1321:79
 [com_79]
@@ -896,7 +896,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6651(event_com)
+onop=clav_part_select(event_com)
 
 // 1321:90
 [com_90]
@@ -957,7 +957,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6651(event_com)
+onop=clav_part_select(event_com)
 
 // 1321:97
 [com_97]
@@ -1018,7 +1018,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6651(event_com)
+onop=clav_part_select(event_com)
 
 // 1321:104
 [com_104]
@@ -1079,7 +1079,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6651(event_com)
+onop=clav_part_select(event_com)
 
 // 1321:111
 [com_111]
@@ -1140,7 +1140,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6651(event_com)
+onop=clav_part_select(event_com)
 
 // 1321:118
 [com_118]
@@ -1201,7 +1201,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6651(event_com)
+onop=clav_part_select(event_com)
 
 // 1321:125
 [com_125]
@@ -1262,7 +1262,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6651(event_com)
+onop=clav_part_select(event_com)
 
 // 1321:132
 [com_132]
@@ -1323,7 +1323,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6651(event_com)
+onop=clav_part_select(event_com)
 
 // 1321:139
 [com_139]
@@ -1384,7 +1384,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6651(event_com)
+onop=clav_part_select(event_com)
 
 // 1321:146
 [com_146]
@@ -1467,7 +1467,7 @@ heightmode=minus
 xmode=abs_right
 ymode=abs_centre
 layer=com_2
-onclick=clientscript_6655
+onclick=clav_close_theme_selector
 
 // 1321:155
 [com_155]
@@ -1533,7 +1533,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6659(event_com)
+onop=clav_theme_select(event_com)
 
 // 1321:162
 [com_162]
@@ -1594,7 +1594,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6659(event_com)
+onop=clav_theme_select(event_com)
 
 // 1321:169
 [com_169]
@@ -1655,7 +1655,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6659(event_com)
+onop=clav_theme_select(event_com)
 
 // 1321:176
 [com_176]
@@ -1716,7 +1716,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6659(event_com)
+onop=clav_theme_select(event_com)
 
 // 1321:183
 [com_183]
@@ -1777,7 +1777,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6659(event_com)
+onop=clav_theme_select(event_com)
 
 // 1321:190
 [com_190]
@@ -1875,7 +1875,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_27
-onload=clientscript_5724(event_com, struct_2834)
+onload=aif_build_tli_standard_button_layer(event_com, struct_2834)
 
 // 1321:200
 [com_200]
@@ -1885,7 +1885,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_27
-onload=clientscript_5724(event_com, struct_2835)
+onload=aif_build_tli_standard_button_layer(event_com, struct_2835)
 
 // 1321:201
 [com_201]
@@ -1895,7 +1895,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_27
-onload=clientscript_5724(event_com, struct_2836)
+onload=aif_build_tli_standard_button_layer(event_com, struct_2836)
 
 // 1321:202
 [com_202]
@@ -1942,7 +1942,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_28
-onload=clientscript_5724(event_com, struct_2834)
+onload=aif_build_tli_standard_button_layer(event_com, struct_2834)
 
 // 1321:206
 [com_206]
@@ -1952,7 +1952,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_28
-onload=clientscript_5724(event_com, struct_2835)
+onload=aif_build_tli_standard_button_layer(event_com, struct_2835)
 
 // 1321:207
 [com_207]
@@ -1962,7 +1962,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_28
-onload=clientscript_5724(event_com, struct_2836)
+onload=aif_build_tli_standard_button_layer(event_com, struct_2836)
 
 // 1321:208
 [com_208]
@@ -1974,7 +1974,7 @@ layer=com_28
 transmitop=1
 op1=Accept
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6657
+onop=clav_customise_show_confirm
 
 // 1321:209
 [com_209]

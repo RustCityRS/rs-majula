@@ -1,0 +1,68 @@
+// 6264
+[proc,fishcomp_calculate_fish_reward]()(obj, int, obj, int, int, int, obj, obj)
+def_obj $obj0 = null;
+def_int $int1 = 0;
+def_obj $obj2 = null;
+def_int $int3 = 0;
+def_int $int4 = %varplayerbit_7295;
+def_obj $obj5 = null;
+def_obj $obj6 = null;
+if (stat_base(fishing) >= 76) {
+    $obj0 = cert_raw_shark;
+    $obj5 = raw_shark;
+    $obj2 = cert_raw_swordfish;
+    $obj6 = raw_swordfish;
+} else if (stat_base(fishing) >= 50) {
+    $obj0 = cert_raw_swordfish;
+    $obj5 = raw_swordfish;
+    $obj2 = cert_raw_lobster;
+    $obj6 = raw_lobster;
+} else if (stat_base(fishing) >= 40) {
+    $obj0 = cert_raw_lobster;
+    $obj5 = raw_lobster;
+    $obj2 = cert_raw_tuna;
+    $obj6 = raw_tuna;
+} else if (stat_base(fishing) >= 35) {
+    $obj0 = cert_raw_tuna;
+    $obj5 = raw_tuna;
+    $obj2 = cert_raw_salmon;
+    $obj6 = raw_salmon;
+} else if (stat_base(fishing) >= 30) {
+    $obj0 = cert_raw_salmon;
+    $obj5 = raw_salmon;
+    $obj2 = cert_raw_pike;
+    $obj6 = raw_pike;
+} else if (stat_base(fishing) >= 25) {
+    $obj0 = cert_raw_pike;
+    $obj5 = raw_pike;
+    $obj2 = cert_raw_trout;
+    $obj6 = raw_trout;
+} else if (stat_base(fishing) >= 20) {
+    $obj0 = cert_raw_trout;
+    $obj5 = raw_trout;
+    $obj2 = cert_raw_herring;
+    $obj6 = raw_herring;
+} else if (stat_base(fishing) >= 10) {
+    $obj0 = cert_raw_herring;
+    $obj5 = raw_herring;
+    $obj2 = cert_raw_sardine;
+    $obj6 = raw_herring;
+} else if (stat_base(fishing) >= 5) {
+    $obj0 = cert_raw_sardine;
+    $obj5 = raw_sardine;
+    $obj2 = cert_raw_shrimp;
+    $obj6 = raw_shrimp;
+} else {
+    $obj0 = cert_raw_shrimp;
+    $obj5 = raw_shrimp;
+    $obj2 = null;
+    $obj6 = null;
+}
+if ($obj2 = null) {
+    $int1 = calc(%varplayerbit_7295 / 2);
+} else {
+    $int1 = calc(%varplayerbit_7295 * 2 / 3 / 2);
+    $int3 = calc(%varplayerbit_7295 / 3 / 2);
+    $int4 = calc($int4 - ($int1 + $int3) * 2);
+}
+return($obj0, $int1, $obj2, $int3, calc(2 * ($int1 + $int3)), $int4, $obj5, $obj6);

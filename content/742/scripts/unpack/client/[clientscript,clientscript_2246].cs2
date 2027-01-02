@@ -9,7 +9,7 @@ if_sethide($component0, false);
 if_sethide($component1, true);
 if_setobject($component0, $obj4, inv_getnum(worn, $int3));
 if_clearops($component0);
-if_setonop($component0, "clientscript_1620(event_com, -1, 100, 0, 8)");
+if_setonop($component0, "swap_transparency_temporarily(event_com, -1, 100, 0, 8)");
 if (oc_param($obj4, param_1047) > 0) {
     if (oc_param($obj4, param_1050) > 0 | oc_param($obj4, param_1051) > 0) {
         if_setop($component0, 3, "Destroy");

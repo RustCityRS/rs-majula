@@ -1,0 +1,146 @@
+// 6809
+[clientscript,ozan_cutscenes](component $component0)
+switch_int (%tutorial3_cutscene_tracker) {
+    case 201 :
+        spline_new(0, 2);
+        spline_new(1, 2);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(2, 45), 400, ~ozan1_cutscene_spline_coords(2, 45), 400, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(-6, 45), 400, ~ozan1_cutscene_spline_coords(-6, 45), 400, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(0, 46), 400, ~ozan1_cutscene_spline_coords(0, 46), 400, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(-6, 44), 400, ~ozan1_cutscene_spline_coords(-6, 44), 400, 0);
+        cam_movealong(0, 0, 400, 400, 1, 0);
+    case 202 :
+        spline_new(0, 2);
+        spline_new(1, 2);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(63, 46), 400, ~ozan1_cutscene_spline_coords(63, 46), 400, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(58, 44), 400, ~ozan1_cutscene_spline_coords(58, 44), 400, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(59, 44), 400, ~ozan1_cutscene_spline_coords(59, 44), 400, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(64, 45), 400, ~ozan1_cutscene_spline_coords(64, 45), 400, 0);
+        cam_movealong(0, 0, 750, 750, 1, 0);
+    case 203 :
+        spline_new(0, 2);
+        spline_new(1, 2);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(59, 44), 400, ~ozan1_cutscene_spline_coords(59, 44), 400, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(64, 45), 400, ~ozan1_cutscene_spline_coords(64, 45), 400, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(60, 45), 400, ~ozan1_cutscene_spline_coords(60, 45), 400, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(64, 45), 400, ~ozan1_cutscene_spline_coords(64, 45), 400, 0);
+        cam_movealong(0, 0, 500, 1500, 1, 0);
+    case 204 :
+        spline_new(0, 2);
+        spline_new(1, 2);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(5, 31), 2200, ~ozan1_cutscene_spline_coords(5, 31), 2200, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(10, 28), 1400, ~ozan1_cutscene_spline_coords(10, 28), 1400, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(8, 27), 1500, ~ozan1_cutscene_spline_coords(8, 27), 1500, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(10, 27), 1475, ~ozan1_cutscene_spline_coords(10, 27), 1475, 0);
+        cam_movealong(0, 0, 500, 1500, 1, 0);
+    case 205 :
+        spline_new(0, 2);
+        spline_new(1, 2);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(8, 27), 1500, ~ozan1_cutscene_spline_coords(8, 27), 1500, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(10, 27), 1475, ~ozan1_cutscene_spline_coords(10, 27), 1475, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(13, 26), 1500, ~ozan1_cutscene_spline_coords(13, 26), 1500, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(16, 25), 1400, ~ozan1_cutscene_spline_coords(16, 25), 1400, 0);
+        cam_movealong(0, 0, 200, 200, 1, 0);
+    case 206 :
+        spline_new(0, 2);
+        spline_new(1, 2);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(13, 26), 1500, ~ozan1_cutscene_spline_coords(13, 26), 1500, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(16, 25), 1400, ~ozan1_cutscene_spline_coords(16, 25), 1400, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(17, 26), 1500, ~ozan1_cutscene_spline_coords(17, 26), 1500, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(21, 24), 1400, ~ozan1_cutscene_spline_coords(21, 24), 1400, 0);
+        cam_movealong(0, 0, 200, 200, 1, 0);
+    case 207 :
+        spline_new(0, 3);
+        spline_new(1, 3);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(17, 26), 1500, ~ozan1_cutscene_spline_coords(17, 26), 1500, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(21, 24), 1400, ~ozan1_cutscene_spline_coords(21, 24), 1400, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(8, 27), 1500, ~ozan1_cutscene_spline_coords(8, 27), 1500, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(10, 27), 1475, ~ozan1_cutscene_spline_coords(10, 27), 1475, 0);
+        spline_addpoint(0, 2, ~ozan1_cutscene_spline_coords(5, 31), 2200, ~ozan1_cutscene_spline_coords(5, 31), 2200, 0);
+        spline_addpoint(1, 2, ~ozan1_cutscene_spline_coords(10, 28), 1400, ~ozan1_cutscene_spline_coords(10, 28), 1400, 0);
+        if_setoncamfinished($component0, "ozan_cutscene_camera_nextmove(1, 50, 50, $component0, spline_length(0))");
+        cam_movealong(0, 0, 500, 500, 1, 0);
+    case 208 :
+        spline_new(0, 2);
+        spline_new(1, 2);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(21, 24), 1500, ~ozan1_cutscene_spline_coords(21, 24), 1500, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(23, 24), 400, ~ozan1_cutscene_spline_coords(23, 24), 400, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(20, 24), 2000, ~ozan1_cutscene_spline_coords(20, 24), 2100, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(23, 24), 400, ~ozan1_cutscene_spline_coords(23, 24), 400, 0);
+        cam_movealong(0, 0, 200, 200, 1, 0);
+    case 209 :
+        spline_new(0, 3);
+        spline_new(1, 3);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(20, 27), 1450, ~ozan1_cutscene_spline_coords(20, 27), 1450, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(20, 13), 1400, ~ozan1_cutscene_spline_coords(20, 13), 1400, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(21, 22), 1450, ~ozan1_cutscene_spline_coords(21, 22), 1450, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(20, 13), 1400, ~ozan1_cutscene_spline_coords(20, 13), 1400, 0);
+        spline_addpoint(0, 2, ~ozan1_cutscene_spline_coords(24, 18), 1450, ~ozan1_cutscene_spline_coords(24, 18), 1450, 0);
+        spline_addpoint(1, 2, ~ozan1_cutscene_spline_coords(20, 13), 1400, ~ozan1_cutscene_spline_coords(20, 13), 1400, 0);
+        if_setoncamfinished($component0, "ozan_cutscene_camera_nextmove(1, 100, 100, $component0, spline_length(0))");
+        cam_movealong(0, 0, 300, 300, 1, 0);
+    case 210 :
+        spline_new(0, 2);
+        spline_new(1, 2);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(41, 63), 450, ~ozan1_cutscene_spline_coords(41, 63), 450, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(40, 43), 400, ~ozan1_cutscene_spline_coords(40, 43), 400, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(41, 49), 450, ~ozan1_cutscene_spline_coords(41, 49), 450, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(41, 43), 400, ~ozan1_cutscene_spline_coords(41, 43), 400, 0);
+        cam_movealong(0, 0, 100, 100, 1, 0);
+    case 211 :
+        spline_new(0, 2);
+        spline_new(1, 2);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(41, 49), 450, ~ozan1_cutscene_spline_coords(41, 49), 450, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(41, 43), 400, ~ozan1_cutscene_spline_coords(41, 43), 400, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(41, 25), 650, ~ozan1_cutscene_spline_coords(41, 25), 650, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(41, 20), 600, ~ozan1_cutscene_spline_coords(41, 20), 600, 0);
+        cam_movealong(0, 0, 300, 500, 1, 0);
+    case 212 :
+        spline_new(0, 2);
+        spline_new(1, 2);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(29, 26), 1000, ~ozan1_cutscene_spline_coords(29, 26), 1000, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(31, 28), 100, ~ozan1_cutscene_spline_coords(31, 28), 100, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(29, 26), 900, ~ozan1_cutscene_spline_coords(29, 26), 900, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(31, 28), 100, ~ozan1_cutscene_spline_coords(31, 28), 100, 0);
+        cam_movealong(0, 0, 500, 500, 1, 0);
+    case 213 :
+        spline_new(0, 2);
+        spline_new(1, 2);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(29, 26), 900, ~ozan1_cutscene_spline_coords(29, 26), 900, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(31, 28), 100, ~ozan1_cutscene_spline_coords(31, 28), 100, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(29, 26), 800, ~ozan1_cutscene_spline_coords(29, 26), 800, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(31, 28), 100, ~ozan1_cutscene_spline_coords(31, 28), 100, 0);
+        cam_movealong(0, 0, 500, 500, 1, 0);
+    case 214 :
+        spline_new(0, 2);
+        spline_new(1, 2);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(29, 26), 800, ~ozan1_cutscene_spline_coords(29, 26), 800, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(31, 28), 100, ~ozan1_cutscene_spline_coords(31, 28), 100, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(29, 26), 700, ~ozan1_cutscene_spline_coords(29, 26), 700, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(31, 28), 100, ~ozan1_cutscene_spline_coords(31, 28), 100, 0);
+        cam_movealong(0, 0, 500, 500, 1, 0);
+    case 215 :
+        spline_new(0, 2);
+        spline_new(1, 2);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(29, 26), 700, ~ozan1_cutscene_spline_coords(29, 26), 700, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(31, 28), 100, ~ozan1_cutscene_spline_coords(31, 28), 100, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(29, 26), 600, ~ozan1_cutscene_spline_coords(29, 26), 600, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(31, 28), 100, ~ozan1_cutscene_spline_coords(31, 28), 100, 0);
+        cam_movealong(0, 0, 500, 500, 1, 0);
+    case 216 :
+        spline_new(0, 2);
+        spline_new(1, 2);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(29, 26), 600, ~ozan1_cutscene_spline_coords(29, 26), 600, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(31, 28), 100, ~ozan1_cutscene_spline_coords(31, 28), 100, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(29, 26), 500, ~ozan1_cutscene_spline_coords(29, 26), 500, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(31, 28), 100, ~ozan1_cutscene_spline_coords(31, 28), 100, 0);
+        cam_movealong(0, 0, 500, 500, 1, 0);
+    case 217 :
+        spline_new(0, 2);
+        spline_new(1, 2);
+        spline_addpoint(0, 0, ~ozan1_cutscene_spline_coords(29, 26), 500, ~ozan1_cutscene_spline_coords(29, 26), 500, 0);
+        spline_addpoint(1, 0, ~ozan1_cutscene_spline_coords(31, 28), 100, ~ozan1_cutscene_spline_coords(31, 28), 100, 0);
+        spline_addpoint(0, 1, ~ozan1_cutscene_spline_coords(29, 26), 400, ~ozan1_cutscene_spline_coords(29, 26), 400, 0);
+        spline_addpoint(1, 1, ~ozan1_cutscene_spline_coords(31, 28), 100, ~ozan1_cutscene_spline_coords(31, 28), 100, 0);
+        cam_movealong(0, 0, 500, 500, 1, 0);
+}

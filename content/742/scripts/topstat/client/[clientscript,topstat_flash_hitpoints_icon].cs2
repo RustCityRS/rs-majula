@@ -1,7 +1,7 @@
 // 808
 [clientscript,topstat_flash_hitpoints_icon]
 if_sethide(topstat_hitpoints:icon, false);
-def_int $int0 = scale(%life_points, ~clientscript_2916, 100);
+def_int $int0 = scale(%life_points, ~basemaxlifepoints, 100);
 def_int $int1 = calc(clientclock % 32);
 if ($int0 > 25) {
     %hitpoints_boomboom_time = 0;

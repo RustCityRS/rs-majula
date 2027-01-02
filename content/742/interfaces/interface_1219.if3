@@ -11,7 +11,7 @@ dragdepth=1
 dragdeadzone=5
 dragdeadtime=20
 dragrenderbehaviour=1
-ondrag=clientscript_3972(event_mousex, event_mousey, interface_1219:com_1, event_com)
+ondrag=task_window_drag(event_mousex, event_mousey, interface_1219:com_1, event_com)
 
 // 1219:1
 [com_1]
@@ -397,8 +397,8 @@ width=131
 height=24
 xmode=abs_centre
 layer=com_9
-onmouseover=clientscript_5409(interface_1219:com_38, interface_1219:com_40, interface_1219:com_39)
-onmouseleave=clientscript_5410(interface_1219:com_38, interface_1219:com_40, interface_1219:com_39)
+onmouseover=dom_button_swapper_blue_on(interface_1219:com_38, interface_1219:com_40, interface_1219:com_39)
+onmouseleave=dom_button_swapper_blue_off(interface_1219:com_38, interface_1219:com_40, interface_1219:com_39)
 
 // 1219:38
 [com_38]

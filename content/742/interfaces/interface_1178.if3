@@ -92,8 +92,8 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_1
 graphic=graphic_8754
-onmouseover=clientscript_5553(event_com, 8754, 8755, 8756, 8757)
-onmouseleave=clientscript_5553(event_com, 8755, 8754, 8757, 8756)
+onmouseover=graphic_swapper_conditional(event_com, 8754, 8755, 8756, 8757)
+onmouseleave=graphic_swapper_conditional(event_com, 8755, 8754, 8757, 8756)
 
 // 1178:9
 [com_9]
@@ -125,9 +125,9 @@ graphic=graphic_8754
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5553(event_com, 8754, 8755, 8756, 8757)
-onmouseleave=clientscript_5553(event_com, 8755, 8754, 8757, 8756)
-onop=clientscript_5548(2)
+onmouseover=graphic_swapper_conditional(event_com, 8754, 8755, 8756, 8757)
+onmouseleave=graphic_swapper_conditional(event_com, 8755, 8754, 8757, 8756)
+onop=toolbelt_move_prev(2)
 
 // 1178:12
 [com_12]
@@ -159,9 +159,9 @@ graphic=graphic_8754
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5553(event_com, 8754, 8755, 8756, 8757)
-onmouseleave=clientscript_5553(event_com, 8755, 8754, 8757, 8756)
-onop=clientscript_5548(1)
+onmouseover=graphic_swapper_conditional(event_com, 8754, 8755, 8756, 8757)
+onmouseleave=graphic_swapper_conditional(event_com, 8755, 8754, 8757, 8756)
+onop=toolbelt_move_prev(1)
 
 // 1178:15
 [com_15]
@@ -190,8 +190,8 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_4
 graphic=graphic_8754
-onmouseover=clientscript_5553(event_com, 8754, 8755, 8756, 8757)
-onmouseleave=clientscript_5553(event_com, 8755, 8754, 8757, 8756)
+onmouseover=graphic_swapper_conditional(event_com, 8754, 8755, 8756, 8757)
+onmouseleave=graphic_swapper_conditional(event_com, 8755, 8754, 8757, 8756)
 
 // 1178:18
 [com_18]
@@ -223,9 +223,9 @@ graphic=graphic_8754
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5553(event_com, 8754, 8755, 8756, 8757)
-onmouseleave=clientscript_5553(event_com, 8755, 8754, 8757, 8756)
-onop=clientscript_5546(1)
+onmouseover=graphic_swapper_conditional(event_com, 8754, 8755, 8756, 8757)
+onmouseleave=graphic_swapper_conditional(event_com, 8755, 8754, 8757, 8756)
+onop=toolbelt_move_next(1)
 
 // 1178:21
 [com_21]
@@ -257,9 +257,9 @@ graphic=graphic_8754
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5553(event_com, 8754, 8755, 8756, 8757)
-onmouseleave=clientscript_5553(event_com, 8755, 8754, 8757, 8756)
-onop=clientscript_5546(2)
+onmouseover=graphic_swapper_conditional(event_com, 8754, 8755, 8756, 8757)
+onmouseleave=graphic_swapper_conditional(event_com, 8755, 8754, 8757, 8756)
+onop=toolbelt_move_next(2)
 
 // 1178:24
 [com_24]
@@ -288,8 +288,8 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_7
 graphic=graphic_8754
-onmouseover=clientscript_5553(event_com, 8754, 8755, 8756, 8757)
-onmouseleave=clientscript_5553(event_com, 8755, 8754, 8757, 8756)
+onmouseover=graphic_swapper_conditional(event_com, 8754, 8755, 8756, 8757)
+onmouseleave=graphic_swapper_conditional(event_com, 8755, 8754, 8757, 8756)
 
 // 1178:27
 [com_27]
@@ -343,7 +343,7 @@ graphic=graphic_8742
 type=layer
 width=512
 height=334
-onload=clientscript_5534
+onload=toolbelt_open_interface
 onvarctransmit=clientscript_5535(-1){varclient_1725}
 
 // 1178:33
@@ -501,7 +501,7 @@ transmitop=1
 op1=Next
 onmouseover=graphic_swapper(event_com, 8943)
 onmouseleave=graphic_swapper(event_com, 8942)
-onhold=clientscript_5546(1)
+onhold=toolbelt_move_next(1)
 
 // 1178:48
 [com_48]
@@ -516,7 +516,7 @@ transmitop=1
 op1=Previous
 onmouseover=graphic_swapper(event_com, 8940)
 onmouseleave=graphic_swapper(event_com, 8941)
-onhold=clientscript_5548(1)
+onhold=toolbelt_move_prev(1)
 
 // 1178:49
 [com_49]
@@ -530,8 +530,8 @@ graphic=graphic_8758
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5553(event_com, 8758, 8764, 10422, 10422)
-onmouseleave=clientscript_5553(event_com, 8764, 8758, 10422, 10422)
+onmouseover=graphic_swapper_conditional(event_com, 8758, 8764, 10422, 10422)
+onmouseleave=graphic_swapper_conditional(event_com, 8764, 8758, 10422, 10422)
 onop=clientscript_5535(1)
 
 // 1178:50
@@ -546,8 +546,8 @@ graphic=graphic_8759
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5553(event_com, 8759, 8765, 10423, 10423)
-onmouseleave=clientscript_5553(event_com, 8765, 8759, 10423, 10423)
+onmouseover=graphic_swapper_conditional(event_com, 8759, 8765, 10423, 10423)
+onmouseleave=graphic_swapper_conditional(event_com, 8765, 8759, 10423, 10423)
 onop=clientscript_5535(2)
 
 // 1178:51
@@ -562,8 +562,8 @@ graphic=graphic_8760
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5553(event_com, 8760, 8766, 10424, 10424)
-onmouseleave=clientscript_5553(event_com, 8766, 8760, 10424, 10424)
+onmouseover=graphic_swapper_conditional(event_com, 8760, 8766, 10424, 10424)
+onmouseleave=graphic_swapper_conditional(event_com, 8766, 8760, 10424, 10424)
 onop=clientscript_5535(3)
 
 // 1178:52
@@ -578,8 +578,8 @@ graphic=graphic_8761
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5553(event_com, 8761, 8767, 10425, 10425)
-onmouseleave=clientscript_5553(event_com, 8767, 8761, 10425, 10425)
+onmouseover=graphic_swapper_conditional(event_com, 8761, 8767, 10425, 10425)
+onmouseleave=graphic_swapper_conditional(event_com, 8767, 8761, 10425, 10425)
 onop=clientscript_5535(4)
 
 // 1178:53
@@ -595,8 +595,8 @@ graphic=graphic_8762
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5553(event_com, 8762, 8768, 10426, 10426)
-onmouseleave=clientscript_5553(event_com, 8768, 8762, 10426, 10426)
+onmouseover=graphic_swapper_conditional(event_com, 8762, 8768, 10426, 10426)
+onmouseleave=graphic_swapper_conditional(event_com, 8768, 8762, 10426, 10426)
 onop=clientscript_5535(11)
 
 // 1178:54
@@ -612,8 +612,8 @@ graphic=graphic_8763
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5553(event_com, 8763, 8769, 10427, 10427)
-onmouseleave=clientscript_5553(event_com, 8769, 8763, 10427, 10427)
+onmouseover=graphic_swapper_conditional(event_com, 8763, 8769, 10427, 10427)
+onmouseleave=graphic_swapper_conditional(event_com, 8769, 8763, 10427, 10427)
 onop=clientscript_5535(12)
 
 // 1178:55
@@ -824,7 +824,7 @@ layer=com_33
 graphic=graphic_8278
 onmouseover=graphic_swapper(event_com, 8279)
 onmouseleave=graphic_swapper(event_com, 8278)
-onclick=clientscript_5526
+onclick=closebutton_click_toolbelt
 
 // 1178:74
 [com_74]
@@ -860,7 +860,7 @@ width=205
 height=45
 xmode=abs_centre
 layer=com_33
-onvarctransmit=clientscript_5465{varclient_1673}
+onvarctransmit=dom_battle_overlay_health_resize_pl{varclient_1673}
 
 // 1178:77
 [com_77]

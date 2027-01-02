@@ -1,0 +1,25 @@
+// 5937
+[clientscript,evalid_show_popup]
+if (compare(substring(chat_playername, 0, 1), "#") = 0) {
+    return;
+}
+if (%varplayerbit_11162 ! 0) {
+    if_setonvartransmit(lobbyscreen:com_235, null);
+    return;
+}
+switch_int (%email_validation) {
+    case 0 :
+        ~evalid_give_email;
+    case 1 :
+        ~evalid_ignore;
+    case 2, 5 :
+        if_setonvartransmit(lobbyscreen:com_235, "evalid_check_email_input{varplayer_2411}");
+        ~evalid_check_email;
+    case 3 :
+        if_setonvarctransmit(lobbyscreen:com_235, null);
+        ~evalid_rewards;
+    case 4 :
+        ~evalid_give_email;
+    case default :
+        ~evalid_ignore;
+}

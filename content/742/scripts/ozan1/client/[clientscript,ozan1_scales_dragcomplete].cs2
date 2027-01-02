@@ -1,0 +1,30 @@
+// 6815
+[clientscript,ozan1_scales_dragcomplete](component $component0, component $component1)
+if ($component1 = null) {
+    return;
+}
+def_graphic $graphic2 = null;
+def_graphic $graphic3 = null;
+def_graphic $graphic4 = null;
+def_graphic $graphic5 = null;
+$graphic2, $graphic3 = ~ozan1_scales_layer_graphics($component0);
+$graphic4, $graphic5 = ~ozan1_scales_layer_graphics($component1);
+def_component $component6 = null;
+def_component $component7 = null;
+def_component $component8 = null;
+def_component $component9 = null;
+$component6, $component7 = ~ozan1_scales_layer_components($component0);
+$component8, $component9 = ~ozan1_scales_layer_components($component1);
+if ($component0 = null) {
+    return;
+}
+if ($component8 = interface_1351:com_0) {
+    return;
+}
+if ($graphic2 = graphic_13522 & $graphic4 = null & ~ozan1_scales_valid_target($component1) = 1) {
+    if_setgraphic($component6, null);
+    if_setgraphic($component7, null);
+    if_setgraphic($component8, $graphic2);
+    if_setgraphic($component9, $graphic3);
+    sound_vorbis_rate(vorbis_19113, 1, 0, calc(120 + random(60)), random_sound_pitch(10, 10));
+}

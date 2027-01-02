@@ -37,7 +37,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_28
-onclick=clientscript_5305
+onclick=clan_theatre_spot_dropdown_clickout
 
 // 824:4
 [com_4]
@@ -171,8 +171,8 @@ y=14
 width=53
 height=25
 layer=com_7
-onvartransmit=clientscript_5300{varplayer_2387, varplayer_2387, varplayer_2387, varplayer_2387}
-onop=clientscript_5296
+onvartransmit=clan_theatre_spot_switch_ontransmit{varplayer_2387, varplayer_2387, varplayer_2387, varplayer_2387}
+onop=clan_theatre_spot_switch_onop_1
 
 // 824:18
 [com_18]
@@ -204,7 +204,7 @@ layer=com_19
 noclickthrough=yes
 onmouseleave=clan_colour_popout_mouseover(interface_824:com_71, "aif_browngrad_topbot,1", interface_824:com_72, "aif_browngrad_fill,1", interface_824:com_73, "aif_browngrad_topbot,1")
 onmouserepeat=clan_colour_popout_mouseover(interface_824:com_71, "aif_browngrad_topbot,0", interface_824:com_72, "aif_browngrad_fill,0", interface_824:com_73, "aif_browngrad_topbot,0")
-onclick=clientscript_5302(interface_824:com_8, interface_824:com_74)
+onclick=clan_theatre_show_colours(interface_824:com_8, interface_824:com_74)
 
 // 824:21
 [com_21]
@@ -231,7 +231,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_8, interface_824:com_74)
+onop=clan_theatre_show_colours(interface_824:com_8, interface_824:com_74)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "White", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:23
@@ -248,7 +248,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_8, interface_824:com_74)
+onop=clan_theatre_show_colours(interface_824:com_8, interface_824:com_74)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Yellow", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:24
@@ -265,7 +265,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_8, interface_824:com_74)
+onop=clan_theatre_show_colours(interface_824:com_8, interface_824:com_74)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Green", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:25
@@ -282,7 +282,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_8, interface_824:com_74)
+onop=clan_theatre_show_colours(interface_824:com_8, interface_824:com_74)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Blue", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:26
@@ -299,7 +299,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_8, interface_824:com_74)
+onop=clan_theatre_show_colours(interface_824:com_8, interface_824:com_74)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Red", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:27
@@ -350,7 +350,7 @@ xmode=abs_right
 layer=com_28
 onload=aif_build_close_button_layer(event_com)
 onmouseleave=deltooltip(interface_824:com_33)
-onmouserepeat=clientscript_5332(event_com, interface_824:com_33, "Closing this interface will stop using the Spotlight Machine.", 20, 170)
+onmouserepeat=addtooltip_graphics(event_com, interface_824:com_33, "Closing this interface will stop using the Spotlight Machine.", 20, 170)
 
 // 824:32
 [com_32]
@@ -452,7 +452,7 @@ targetverb=Spotlight
 validtargetcursor=cursor_target
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(interface_824:com_33)
-ontargetenter=clientscript_5294(event_com, interface_824:com_40)
+ontargetenter=clan_theatre_spot_target(event_com, interface_824:com_40)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Allows you to target the spotlight at someone on stage. Click this, then click on the person you wish to target.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
 // 824:42
@@ -537,7 +537,7 @@ xmode=abs_centre
 layer=com_48
 colour=0x1a2df5
 fill=yes
-onvartransmit=clientscript_5304(event_com){varplayer_2387}
+onvartransmit=clan_theatre_spot_colour_change(event_com){varplayer_2387}
 
 // 824:51
 [com_51]
@@ -908,7 +908,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_9, interface_824:com_127)
+onop=clan_theatre_show_colours(interface_824:com_9, interface_824:com_127)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "White", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:86
@@ -925,7 +925,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_9, interface_824:com_127)
+onop=clan_theatre_show_colours(interface_824:com_9, interface_824:com_127)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Yellow", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:87
@@ -942,7 +942,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_9, interface_824:com_127)
+onop=clan_theatre_show_colours(interface_824:com_9, interface_824:com_127)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Green", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:88
@@ -959,7 +959,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_9, interface_824:com_127)
+onop=clan_theatre_show_colours(interface_824:com_9, interface_824:com_127)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Blue", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:89
@@ -976,7 +976,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_9, interface_824:com_127)
+onop=clan_theatre_show_colours(interface_824:com_9, interface_824:com_127)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Red", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:90
@@ -1017,8 +1017,8 @@ y=14
 width=53
 height=25
 layer=com_6
-onvartransmit=clientscript_5300{varplayer_2387, varplayer_2387, varplayer_2387, varplayer_2387}
-onop=clientscript_5296
+onvartransmit=clan_theatre_spot_switch_ontransmit{varplayer_2387, varplayer_2387, varplayer_2387, varplayer_2387}
+onop=clan_theatre_spot_switch_onop_1
 
 // 824:94
 [com_94]
@@ -1175,7 +1175,7 @@ targetverb=Spotlight
 validtargetcursor=cursor_target
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(interface_824:com_33)
-ontargetenter=clientscript_5294(event_com, interface_824:com_108)
+ontargetenter=clan_theatre_spot_target(event_com, interface_824:com_108)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Allows you to target the spotlight at someone on stage. Click this, then click on the person you wish to target.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
 // 824:110
@@ -1276,7 +1276,7 @@ xmode=abs_centre
 layer=com_118
 colour=0x1a2df5
 fill=yes
-onvartransmit=clientscript_5304(event_com){varplayer_2387}
+onvartransmit=clan_theatre_spot_colour_change(event_com){varplayer_2387}
 
 // 824:121
 [com_121]
@@ -1311,7 +1311,7 @@ layer=com_114
 noclickthrough=yes
 onmouseleave=clan_colour_popout_mouseover(interface_824:com_124, "aif_browngrad_topbot,1", interface_824:com_125, "aif_browngrad_fill,1", interface_824:com_126, "aif_browngrad_topbot,1")
 onmouserepeat=clan_colour_popout_mouseover(interface_824:com_124, "aif_browngrad_topbot,0", interface_824:com_125, "aif_browngrad_fill,0", interface_824:com_126, "aif_browngrad_topbot,0")
-onclick=clientscript_5302(interface_824:com_9, interface_824:com_127)
+onclick=clan_theatre_show_colours(interface_824:com_9, interface_824:com_127)
 
 // 824:124
 [com_124]
@@ -1471,7 +1471,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_10, interface_824:com_180)
+onop=clan_theatre_show_colours(interface_824:com_10, interface_824:com_180)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "White", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:139
@@ -1488,7 +1488,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_10, interface_824:com_180)
+onop=clan_theatre_show_colours(interface_824:com_10, interface_824:com_180)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Yellow", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:140
@@ -1505,7 +1505,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_10, interface_824:com_180)
+onop=clan_theatre_show_colours(interface_824:com_10, interface_824:com_180)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Green", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:141
@@ -1522,7 +1522,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_10, interface_824:com_180)
+onop=clan_theatre_show_colours(interface_824:com_10, interface_824:com_180)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Blue", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:142
@@ -1539,7 +1539,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_10, interface_824:com_180)
+onop=clan_theatre_show_colours(interface_824:com_10, interface_824:com_180)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Red", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:143
@@ -1580,8 +1580,8 @@ y=14
 width=53
 height=25
 layer=com_5
-onvartransmit=clientscript_5300{varplayer_2387, varplayer_2387, varplayer_2387, varplayer_2387}
-onop=clientscript_5296
+onvartransmit=clan_theatre_spot_switch_ontransmit{varplayer_2387, varplayer_2387, varplayer_2387, varplayer_2387}
+onop=clan_theatre_spot_switch_onop_1
 
 // 824:147
 [com_147]
@@ -1738,7 +1738,7 @@ targetverb=Spotlight
 validtargetcursor=cursor_target
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(interface_824:com_33)
-ontargetenter=clientscript_5294(event_com, interface_824:com_161)
+ontargetenter=clan_theatre_spot_target(event_com, interface_824:com_161)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Allows you to target the spotlight at someone on stage. Click this, then click on the person you wish to target.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)
 
 // 824:163
@@ -1839,7 +1839,7 @@ xmode=abs_centre
 layer=com_171
 colour=0x1a2df5
 fill=yes
-onvartransmit=clientscript_5304(event_com){varplayer_2387}
+onvartransmit=clan_theatre_spot_colour_change(event_com){varplayer_2387}
 
 // 824:174
 [com_174]
@@ -1874,7 +1874,7 @@ layer=com_167
 noclickthrough=yes
 onmouseleave=clan_colour_popout_mouseover(interface_824:com_177, "aif_browngrad_topbot,1", interface_824:com_178, "aif_browngrad_fill,1", interface_824:com_179, "aif_browngrad_topbot,1")
 onmouserepeat=clan_colour_popout_mouseover(interface_824:com_177, "aif_browngrad_topbot,0", interface_824:com_178, "aif_browngrad_fill,0", interface_824:com_179, "aif_browngrad_topbot,0")
-onclick=clientscript_5302(interface_824:com_10, interface_824:com_180)
+onclick=clan_theatre_show_colours(interface_824:com_10, interface_824:com_180)
 
 // 824:177
 [com_177]
@@ -1943,8 +1943,8 @@ y=14
 width=53
 height=25
 layer=com_4
-onvartransmit=clientscript_5300{varplayer_2387, varplayer_2387, varplayer_2387, varplayer_2387}
-onop=clientscript_5296
+onvartransmit=clan_theatre_spot_switch_ontransmit{varplayer_2387, varplayer_2387, varplayer_2387, varplayer_2387}
+onop=clan_theatre_spot_switch_onop_1
 
 // 824:184
 [com_184]
@@ -2101,7 +2101,7 @@ targetverb=Spotlight
 validtargetcursor=cursor_target
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(interface_824:com_33)
-ontargetenter=clientscript_5294(event_com, interface_824:com_198)
+ontargetenter=clan_theatre_spot_target(event_com, interface_824:com_198)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Allows you to target the spotlight at someone on stage. Click this, then click on the person you wish to target.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)
 
 // 824:200
@@ -2202,7 +2202,7 @@ xmode=abs_centre
 layer=com_208
 colour=0x1a2df5
 fill=yes
-onvartransmit=clientscript_5304(event_com){varplayer_2387}
+onvartransmit=clan_theatre_spot_colour_change(event_com){varplayer_2387}
 
 // 824:211
 [com_211]
@@ -2237,7 +2237,7 @@ layer=com_204
 noclickthrough=yes
 onmouseleave=clan_colour_popout_mouseover(interface_824:com_214, "aif_browngrad_topbot,1", interface_824:com_215, "aif_browngrad_fill,1", interface_824:com_216, "aif_browngrad_topbot,1")
 onmouserepeat=clan_colour_popout_mouseover(interface_824:com_214, "aif_browngrad_topbot,0", interface_824:com_215, "aif_browngrad_fill,0", interface_824:com_216, "aif_browngrad_topbot,0")
-onclick=clientscript_5302(interface_824:com_11, interface_824:com_217)
+onclick=clan_theatre_show_colours(interface_824:com_11, interface_824:com_217)
 
 // 824:214
 [com_214]
@@ -2397,7 +2397,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_11, interface_824:com_217)
+onop=clan_theatre_show_colours(interface_824:com_11, interface_824:com_217)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "White", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:229
@@ -2414,7 +2414,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_11, interface_824:com_217)
+onop=clan_theatre_show_colours(interface_824:com_11, interface_824:com_217)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Yellow", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:230
@@ -2431,7 +2431,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_11, interface_824:com_217)
+onop=clan_theatre_show_colours(interface_824:com_11, interface_824:com_217)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Green", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:231
@@ -2448,7 +2448,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_11, interface_824:com_217)
+onop=clan_theatre_show_colours(interface_824:com_11, interface_824:com_217)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Blue", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:232
@@ -2465,7 +2465,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onmouseleave=deltooltip(interface_824:com_33)
-onop=clientscript_5302(interface_824:com_11, interface_824:com_217)
+onop=clan_theatre_show_colours(interface_824:com_11, interface_824:com_217)
 onmouserepeat=aif_tooltip(interface_824:com_33, event_com, -1, "Red", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)
 
 // 824:233

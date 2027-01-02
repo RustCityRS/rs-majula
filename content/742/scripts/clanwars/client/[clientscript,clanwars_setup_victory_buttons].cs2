@@ -5,5 +5,5 @@ if (~clanwars_setup_clicktest($int0) = false) {
 }
 if (%clanwars_rulevarc_endtype ! $int1) {
     %clanwars_rulevarc_endtype = $int1;
-    ~clientscript_1770;
+    ~clanwars_resynch_victorybox;
 }

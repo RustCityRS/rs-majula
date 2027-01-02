@@ -1,0 +1,4 @@
+// 6327
+[clientscript,carni_treasurechest_hovereffect_on](component $component0)
+if_settrans($component0, max(calc(if_gettrans($component0) - 20), 0));
+if_setontimer($component0, "carni_treasurechest_hovereffect_off(event_com, calc(clientclock + 2))");

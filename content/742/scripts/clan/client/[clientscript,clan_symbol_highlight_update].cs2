@@ -1,0 +1,8 @@
+// 4395
+[clientscript,clan_symbol_highlight_update](int $int0)
+if (%clan_custom_motif_a_varp > 0) {
+    ~clan_symbol_highlight(calc(%clan_custom_motif_a_varp - 1), clan_motif_chooser:top_borders, $int0);
+}
+if (%clan_custom_motif_b_varp > 0) {
+    ~clan_symbol_highlight(calc(%clan_custom_motif_b_varp - 1), clan_motif_chooser:bottom_borders, $int0);
+}

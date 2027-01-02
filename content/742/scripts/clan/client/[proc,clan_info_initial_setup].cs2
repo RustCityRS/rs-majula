@@ -15,8 +15,8 @@ if (%clan_is_recruiting_varclan = 0) {
 ~clan_general_motif_apply(clan_info:logo1_gfx, clan_info:logo2_gfx);
 ~clan_general_colours_apply(clan_info:colour1, clan_info:colour2);
 ~clan_general_motto_apply(clan_info:motto_text);
-~clientscript_4343(clan_info:keyword_text);
+~clan_custom_keywords_apply(clan_info:keyword_text);
 ~clan_general_qfc_apply(clan_info:qfc_text);
-~clientscript_4328(clan_info:flag);
-~clientscript_4420;
+~clan_general_clanflag_apply(clan_info:flag);
+~clan_event_populate;
 if_sethide(clan_info:clan_data_waiting, true);

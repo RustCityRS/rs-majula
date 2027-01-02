@@ -1,9 +1,9 @@
 // 5799
 [proc,clientscript_5799](int $int0, struct $struct1, int $int2, component $component3, string $string0)(int)
 if (~clientscript_3999($int0) = 0) {
-    $struct1 = ~clientscript_5795($int0);
+    $struct1 = ~task_get_data($int0);
 } else {
-    $struct1 = ~clientscript_5795(struct_param($struct1, param_1268));
+    $struct1 = ~task_get_data(struct_param($struct1, param_1268));
 }
 if ($struct1 = null) {
     return(0);

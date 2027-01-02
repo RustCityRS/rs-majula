@@ -1,0 +1,11 @@
+// 6366
+[proc,if_highlight_blockers_active]()(boolean)
+def_int $int0 = 0;
+while ($int0 < 8) {
+    if (~if3_component_is_showing(~if_highlight_fetch_blocker($int0)) = false) {
+        $int0 = calc($int0 + 1);
+    } else {
+        return(true);
+    }
+}
+return(false);

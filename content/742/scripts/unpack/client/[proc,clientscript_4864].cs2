@@ -53,13 +53,13 @@ def_int $int42 = 0;
 def_int $int43 = 0;
 def_int $int44 = 0;
 if (op718 = 1) {
-    $int12, $int13, $int14, $int16, $int17, $int15 = ~clientscript_4797;
+    $int12, $int13, $int14, $int16, $int17, $int15 = ~clan_build_upkeep_costs;
     while ($int3 <= 31) {
-        $int4 = ~clientscript_4790($int3);
+        $int4 = ~clan_build_read_priority_array($int3);
         if ($int4 > 0) {
-            $graphic32, $string0, $int33, $int34, $int35, $int36, $int37, $int38 = ~clientscript_4791($int4);
-            $int6, $int7, $int8, $int10, $int11, $int9 = ~clientscript_4792($int4, $int33);
-            $int5 = ~clientscript_4975($int4);
+            $graphic32, $string0, $int33, $int34, $int35, $int36, $int37, $int38 = ~clan_build_job_info($int4);
+            $int6, $int7, $int8, $int10, $int11, $int9 = ~clan_build_job_cost($int4, $int33);
+            $int5 = ~clan_stronghold_main_job_id_to_job_type($int4);
             if ($int5 = 3) {
                 $int18 = calc($int18 + $int6);
                 $int19 = calc($int19 + $int7);
@@ -67,7 +67,7 @@ if (op718 = 1) {
                 $int22 = calc($int22 + $int10);
                 $int23 = calc($int23 + $int11);
                 $int21 = calc($int21 + $int9);
-                $int6, $int7, $int8, $int10, $int11, $int9 = ~clientscript_4793($int36, $int37);
+                $int6, $int7, $int8, $int10, $int11, $int9 = ~clan_build_get_partial_payment($int36, $int37);
                 $int26 = calc($int26 + $int6);
                 $int27 = calc($int27 + $int7);
                 $int28 = calc($int28 + $int8);
@@ -128,16 +128,16 @@ if (op718 = 1) {
         }
         $int42 = calc($int42 + 1);
     }
-    ~clientscript_4866(1, %varclan_2724, $int12, $int18, $int26, $int43);
-    ~clientscript_4866(2, %varclan_2725, $int13, $int19, $int27, $int43);
-    ~clientscript_4866(3, %varclan_2726, 0, 0, 0, $int43);
-    ~clientscript_4866(4, %varclan_2727, 0, 0, 0, $int43);
-    ~clientscript_4866(5, %varclan_2728, $int14, $int20, $int28, $int43);
-    ~clientscript_4866(6, %varclan_2729, 0, 0, 0, $int43);
-    ~clientscript_4866(7, %varclan_2730, $int15, $int21, $int29, $int43);
-    ~clientscript_4866(8, %varclan_2731, $int17, $int23, $int31, $int43);
-    ~clientscript_4866(9, %varclan_2732, $int16, $int22, $int30, $int43);
-    ~clientscript_4866(10, %varclan_2733, 0, 0, 0, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(1, %varclan_2724, $int12, $int18, $int26, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(2, %varclan_2725, $int13, $int19, $int27, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(3, %varclan_2726, 0, 0, 0, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(4, %varclan_2727, 0, 0, 0, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(5, %varclan_2728, $int14, $int20, $int28, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(6, %varclan_2729, 0, 0, 0, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(7, %varclan_2730, $int15, $int21, $int29, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(8, %varclan_2731, $int17, $int23, $int31, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(9, %varclan_2732, $int16, $int22, $int30, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(10, %varclan_2733, 0, 0, 0, $int43);
     if_settext(interface_1260:com_280, $string1);
     switch_int (%varplayerbit_9553) {
         case 1 :
@@ -193,15 +193,15 @@ if (op718 = 1) {
     if (%varplayerbit_9553 > 0) {
         if_settext(interface_1260:com_85, enum(int, string, enum_4285, %varplayerbit_9553));
         if_settext(interface_1260:com_294, $string1);
-        if (~clientscript_5956(%varplayerbit_9553) = 1 | ~clientscript_5956(%varplayerbit_9553) = 2) {
+        if (~clan_skillplot_get_lock_type(%varplayerbit_9553) = 1 | ~clan_skillplot_get_lock_type(%varplayerbit_9553) = 2) {
             if_setgraphic(interface_1260:com_87, "aif_checkbox_small,1");
             if_setgraphic(interface_1260:com_89, "aif_checkbox_small,3");
         }
-        if (~clientscript_5956(%varplayerbit_9553) = 3) {
+        if (~clan_skillplot_get_lock_type(%varplayerbit_9553) = 3) {
             if_setgraphic(interface_1260:com_89, "aif_checkbox_small,1");
             if_setgraphic(interface_1260:com_87, "aif_checkbox_small,3");
         }
-        if (~clientscript_5956(%varplayerbit_9553) = 0) {
+        if (~clan_skillplot_get_lock_type(%varplayerbit_9553) = 0) {
             if_setgraphic(interface_1260:com_89, "aif_checkbox_small,3");
             if_setgraphic(interface_1260:com_87, "aif_checkbox_small,3");
         }
@@ -214,12 +214,12 @@ if (op718 = 1) {
         if_sethide(interface_1260:com_288, false);
         if_setonmouserepeat(interface_1260:com_287, "aif_tooltip(interface_1260:com_324, event_com, -1, $string5, 180, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)");
         if_setonmouseleave(interface_1260:com_287, "deltooltip(interface_1260:com_324)");
-        if (~clientscript_5224(-1) = 1) {
-            if (~clientscript_5214(%varplayerbit_9553) <= %varclan_2580) {
+        if (~clan_permission_cangather(-1) = 1) {
+            if (~clan_stronghold_main_resource_type_to_wall_tier_req(%varplayerbit_9553) <= %varclan_2580) {
                 if_sethide(interface_1260:com_288, true);
             } else {
                 if_sethide(interface_1260:com_288, false);
-                $string4 = "This resource will become available at citadel tier <tostring(~clientscript_5214(%varplayerbit_9553))>.";
+                $string4 = "This resource will become available at citadel tier <tostring(~clan_stronghold_main_resource_type_to_wall_tier_req(%varplayerbit_9553))>.";
             }
         } else {
             if_sethide(interface_1260:com_288, false);

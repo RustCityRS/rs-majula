@@ -10,7 +10,7 @@ while ($int0 < 18) {
         ~clientscript_6388(calc(11 + $int0 % 3 * 46), calc(10 + $int0 / 3 * 40), $int0, enum(int, obj, enum_5933, $int0), interface_396:com_6, interface_396:com_7);
         cc_setop(1, "Add");
         cc_setonmouseleave("deltooltip_cc_graphic_swapper(interface_396:com_14, interface_396:com_6, $int0, $graphic1)");
-        cc_setonmouserepeat("clientscript_5334(interface_396:com_7, $int0, interface_396:com_14, oc_name(enum(int, obj, enum_5933, $int0)), 25, 180)");
+        cc_setonmouserepeat("addtooltip_dynamic_graphics(interface_396:com_7, $int0, interface_396:com_14, oc_name(enum(int, obj, enum_5933, $int0)), 25, 180)");
     } else {
         ~clientscript_6388(calc(11 + $int0 % 3 * 46), calc(10 + $int0 / 3 * 40), $int0, null, interface_396:com_6, interface_396:com_7);
     }

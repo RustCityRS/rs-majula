@@ -115,7 +115,7 @@ transmitop=1
 op1=Next page
 onmouseover=graphic_swapper(event_com, "catcon_catapult_arrows,3")
 onmouseleave=graphic_swapper(event_com, "catcon_catapult_arrows,2")
-onop=clientscript_2066(event_op, sidebook:universe, sidebook:titlelayer, sidebook:textlayer)
+onop=sidebook_page+(event_op, sidebook:universe, sidebook:titlelayer, sidebook:textlayer)
 
 // 838:10
 [com_10]
@@ -132,7 +132,7 @@ transmitop=1
 op1=Previous page
 onmouseover=graphic_swapper(event_com, "catcon_catapult_arrows,1")
 onmouseleave=graphic_swapper(event_com, "catcon_catapult_arrows,0")
-onop=clientscript_2067(event_op, sidebook:universe, sidebook:titlelayer, sidebook:textlayer)
+onop=sidebook_page-(event_op, sidebook:universe, sidebook:titlelayer, sidebook:textlayer)
 
 // 838:11
 [page__]
@@ -149,7 +149,7 @@ transmitop=1
 op1=Final page
 onmouseover=graphic_swapper(event_com, "gnome_copter_arrows,3")
 onmouseleave=graphic_swapper(event_com, "gnome_copter_arrows,2")
-onop=clientscript_2069(event_op, sidebook:universe, sidebook:titlelayer, sidebook:textlayer)
+onop=sidebook_page++(event_op, sidebook:universe, sidebook:titlelayer, sidebook:textlayer)
 
 // 838:12
 [com_12]
@@ -166,7 +166,7 @@ transmitop=1
 op1=First page
 onmouseover=graphic_swapper(event_com, "gnome_copter_arrows,1")
 onmouseleave=graphic_swapper(event_com, "gnome_copter_arrows,0")
-onop=clientscript_2068(event_op, sidebook:universe, sidebook:titlelayer, sidebook:textlayer)
+onop=sidebook_page--(event_op, sidebook:universe, sidebook:titlelayer, sidebook:textlayer)
 
 // 838:13
 [com_13]

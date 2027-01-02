@@ -1,0 +1,7 @@
+// 633
+[clientscript,stock_offerbox_pulsate_up](component $component0, int $int1, int $int2, int $int3)
+def_int $int4 = calc(if_gettrans($component0) + $int3);
+if_settrans($component0, $int4);
+if ($int4 >= $int2) {
+    if_setontimer($component0, "stock_offerbox_pulsate_down($component0, $int1, $int2, $int3)");
+}

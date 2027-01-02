@@ -66,7 +66,7 @@ fill=yes
 type=layer
 width=190
 height=261
-onload=clientscript_4689
+onload=loy_def_setup_command_side
 
 // 551:6
 [com_6]
@@ -98,8 +98,8 @@ tiling=yes
 type=layer
 width=190
 height=261
-onvartransmit=clientscript_4688{varplayer_2216}
-onvarctransmit=clientscript_4688{varclient_1549, varclient_1550, varclient_1551, varclient_1552}
+onvartransmit=loy_def_update_command_cooldowns{varplayer_2216}
+onvarctransmit=loy_def_update_command_cooldowns{varclient_1549, varclient_1550, varclient_1551, varclient_1552}
 
 // 551:9
 [com_9]
@@ -112,8 +112,8 @@ layer=com_8
 transmitop=1
 op1=Cast
 targetverb=Cast
-onmouseover=clientscript_4690(event_com, 1)
-onmouseleave=clientscript_4690(event_com, 0)
+onmouseover=loy_def_command_text_highlight(event_com, 1)
+onmouseleave=loy_def_command_text_highlight(event_com, 0)
 
 // 551:10
 [com_10]
@@ -127,7 +127,7 @@ ymode=abs_centre
 layer=com_9
 colour=0x282425
 fill=yes
-onmouseleave=clientscript_4691(event_com)
+onmouseleave=loy_def_side_clear_tooltip(event_com)
 
 // 551:11
 [com_11]
@@ -271,7 +271,7 @@ textalignh=centre
 textalignv=centre
 textshadow=yes
 colour=0xebe0bc
-onvartransmit=clientscript_4687{varplayer_2216}
+onvartransmit=loy_def_update_command_points_side{varplayer_2216}
 
 // 551:23
 [com_23]
@@ -415,8 +415,8 @@ layer=com_8
 transmitop=1
 op1=Cast
 targetverb=Cast
-onmouseover=clientscript_4690(event_com, 1)
-onmouseleave=clientscript_4690(event_com, 0)
+onmouseover=loy_def_command_text_highlight(event_com, 1)
+onmouseleave=loy_def_command_text_highlight(event_com, 0)
 
 // 551:34
 [com_34]
@@ -455,7 +455,7 @@ ymode=abs_centre
 layer=com_33
 colour=0x282425
 fill=yes
-onmouseleave=clientscript_4691(event_com)
+onmouseleave=loy_def_side_clear_tooltip(event_com)
 
 // 551:37
 [com_37]
@@ -590,8 +590,8 @@ layer=com_8
 transmitop=1
 op1=Cast
 targetverb=Cast
-onmouseover=clientscript_4690(event_com, 1)
-onmouseleave=clientscript_4690(event_com, 0)
+onmouseover=loy_def_command_text_highlight(event_com, 1)
+onmouseleave=loy_def_command_text_highlight(event_com, 0)
 
 // 551:48
 [com_48]
@@ -630,7 +630,7 @@ ymode=abs_centre
 layer=com_47
 colour=0x282425
 fill=yes
-onmouseleave=clientscript_4691(event_com)
+onmouseleave=loy_def_side_clear_tooltip(event_com)
 
 // 551:51
 [com_51]
@@ -765,8 +765,8 @@ layer=com_8
 transmitop=1
 op1=Cast
 targetverb=Cast
-onmouseover=clientscript_4690(event_com, 1)
-onmouseleave=clientscript_4690(event_com, 0)
+onmouseover=loy_def_command_text_highlight(event_com, 1)
+onmouseleave=loy_def_command_text_highlight(event_com, 0)
 
 // 551:62
 [com_62]
@@ -805,7 +805,7 @@ ymode=abs_centre
 layer=com_61
 colour=0x282425
 fill=yes
-onmouseleave=clientscript_4691(event_com)
+onmouseleave=loy_def_side_clear_tooltip(event_com)
 
 // 551:65
 [com_65]

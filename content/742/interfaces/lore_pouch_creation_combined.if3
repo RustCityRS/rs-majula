@@ -323,9 +323,9 @@ height=19
 graphic="rand_checkbox,1"
 transmitop=1
 op1=Toggle
-onload=clientscript_4087(event_com)
+onload=lore_filter_toggle_onload(event_com)
 onmouseleave=deltooltip(lore_pouch_creation_combined:com_31)
-onvartransmit=clientscript_4088(event_com){lore_general_varp_1}
+onvartransmit=lore_filter_toggle_ontransmit(event_com){lore_general_varp_1}
 onmouserepeat=clientscript_779(event_com, lore_pouch_creation_combined:com_31, 5177375, 1, "Toggle filter on/off")
 
 // 79:29
@@ -338,9 +338,9 @@ height=19
 graphic="rand_checkbox,1"
 transmitop=1
 op1=Toggle
-onload=clientscript_4087(event_com)
+onload=lore_filter_toggle_onload(event_com)
 onmouseleave=deltooltip(lore_pouch_creation_combined:com_31)
-onvartransmit=clientscript_4088(event_com){lore_general_varp_1}
+onvartransmit=lore_filter_toggle_ontransmit(event_com){lore_general_varp_1}
 onmouserepeat=clientscript_779(event_com, lore_pouch_creation_combined:com_31, 5177375, 1, "Toggle filter on/off")
 
 // 79:30

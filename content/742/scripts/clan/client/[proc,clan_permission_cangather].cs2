@@ -1,0 +1,6 @@
+// 5224
+[proc,clan_permission_cangather](int $int0)(int)
+if (activeclansettings_find_affined = true) {
+    return(~clan_permission_cangather_nofind($int0));
+}
+return(0);

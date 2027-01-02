@@ -86,7 +86,7 @@ layer=com_49
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=clientscript_5440
+onop=dom_free_boss_tab_select
 
 // 1168:9
 [com_9]
@@ -99,7 +99,7 @@ layer=com_49
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=clientscript_5442
+onop=dom_free_handicaps_tab_select
 
 // 1168:10
 [com_10]
@@ -224,8 +224,8 @@ width=90
 height=90
 layer=com_40
 graphic=graphic_8430
-onmouseover=clientscript_5449(event_com, 6)
-onmouseleave=clientscript_5450(event_com, 6)
+onmouseover=dom_border_graphic_swapper_on(event_com, 6)
+onmouseleave=dom_border_graphic_swapper_off(event_com, 6)
 
 // 1168:24
 [com_24]
@@ -234,8 +234,8 @@ width=90
 height=90
 layer=com_38
 graphic=graphic_8430
-onmouseover=clientscript_5449(event_com, 5)
-onmouseleave=clientscript_5450(event_com, 5)
+onmouseover=dom_border_graphic_swapper_on(event_com, 5)
+onmouseleave=dom_border_graphic_swapper_off(event_com, 5)
 
 // 1168:25
 [com_25]
@@ -244,8 +244,8 @@ width=90
 height=90
 layer=com_36
 graphic=graphic_8430
-onmouseover=clientscript_5449(event_com, 4)
-onmouseleave=clientscript_5450(event_com, 4)
+onmouseover=dom_border_graphic_swapper_on(event_com, 4)
+onmouseleave=dom_border_graphic_swapper_off(event_com, 4)
 
 // 1168:26
 [com_26]
@@ -254,8 +254,8 @@ width=90
 height=90
 layer=com_34
 graphic=graphic_8430
-onmouseover=clientscript_5449(event_com, 3)
-onmouseleave=clientscript_5450(event_com, 3)
+onmouseover=dom_border_graphic_swapper_on(event_com, 3)
+onmouseleave=dom_border_graphic_swapper_off(event_com, 3)
 
 // 1168:27
 [com_27]
@@ -264,8 +264,8 @@ width=90
 height=90
 layer=com_32
 graphic=graphic_8430
-onmouseover=clientscript_5449(event_com, 2)
-onmouseleave=clientscript_5450(event_com, 2)
+onmouseover=dom_border_graphic_swapper_on(event_com, 2)
+onmouseleave=dom_border_graphic_swapper_off(event_com, 2)
 
 // 1168:28
 [com_28]
@@ -274,8 +274,8 @@ width=90
 height=90
 layer=com_30
 graphic=graphic_8430
-onmouseover=clientscript_5449(event_com, 1)
-onmouseleave=clientscript_5450(event_com, 1)
+onmouseover=dom_border_graphic_swapper_on(event_com, 1)
+onmouseleave=dom_border_graphic_swapper_off(event_com, 1)
 
 // 1168:29
 [com_29]
@@ -297,7 +297,7 @@ layer=com_86
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=clientscript_5448(1)
+onop=dom_free_thumbnail(1)
 
 // 1168:31
 [com_31]
@@ -324,7 +324,7 @@ layer=com_86
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=clientscript_5448(2)
+onop=dom_free_thumbnail(2)
 
 // 1168:33
 [com_33]
@@ -351,7 +351,7 @@ layer=com_86
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=clientscript_5448(3)
+onop=dom_free_thumbnail(3)
 
 // 1168:35
 [com_35]
@@ -378,7 +378,7 @@ layer=com_86
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=clientscript_5448(4)
+onop=dom_free_thumbnail(4)
 
 // 1168:37
 [com_37]
@@ -405,7 +405,7 @@ layer=com_86
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=clientscript_5448(5)
+onop=dom_free_thumbnail(5)
 
 // 1168:39
 [com_39]
@@ -432,7 +432,7 @@ layer=com_86
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=clientscript_5448(6)
+onop=dom_free_thumbnail(6)
 
 // 1168:41
 [com_41]
@@ -546,8 +546,8 @@ layer=com_53
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5407(interface_1168:com_45, interface_1168:com_47, interface_1168:com_46)
-onmouseleave=clientscript_5408(interface_1168:com_45, interface_1168:com_47, interface_1168:com_46)
+onmouseover=dom_button_swapper_brown_on(interface_1168:com_45, interface_1168:com_47, interface_1168:com_46)
+onmouseleave=dom_button_swapper_brown_off(interface_1168:com_45, interface_1168:com_47, interface_1168:com_46)
 
 // 1168:52
 [com_52]
@@ -844,7 +844,7 @@ textalignv=centre
 textshadow=yes
 colour=0xf5b241
 onmouseover=text_colour_swapper(event_com, 0xf0cf97)
-onmouseleave=clientscript_5446(event_com, 1)
+onmouseleave=dom_text_colour_swapper(event_com, 1)
 
 // 1168:78
 [com_78]
@@ -864,7 +864,7 @@ textalignv=centre
 textshadow=yes
 colour=0xf5b241
 onmouseover=text_colour_swapper(event_com, 0xf0cf97)
-onmouseleave=clientscript_5447(event_com, 1)
+onmouseleave=dom_text_colour_swapper_free_tab(event_com, 1)
 
 // 1168:79
 [com_79]
@@ -884,7 +884,7 @@ textalignv=centre
 textshadow=yes
 colour=0xf5b241
 onmouseover=text_colour_swapper(event_com, 0xf0cf97)
-onmouseleave=clientscript_5447(event_com, 0)
+onmouseleave=dom_text_colour_swapper_free_tab(event_com, 0)
 
 // 1168:80
 [com_80]
@@ -903,7 +903,7 @@ textalignv=centre
 textshadow=yes
 colour=0xf5b241
 onmouseover=text_colour_swapper(event_com, 0xf0cf97)
-onmouseleave=clientscript_5446(event_com, 2)
+onmouseleave=dom_text_colour_swapper(event_com, 2)
 
 // 1168:81
 [com_81]
@@ -922,7 +922,7 @@ textalignv=centre
 textshadow=yes
 colour=0xf5b241
 onmouseover=text_colour_swapper(event_com, 0xf0cf97)
-onmouseleave=clientscript_5446(event_com, 4)
+onmouseleave=dom_text_colour_swapper(event_com, 4)
 
 // 1168:82
 [com_82]
@@ -941,7 +941,7 @@ textalignv=centre
 textshadow=yes
 colour=0xf5b241
 onmouseover=text_colour_swapper(event_com, 0xf0cf97)
-onmouseleave=clientscript_5446(event_com, 3)
+onmouseleave=dom_text_colour_swapper(event_com, 3)
 
 // 1168:83
 [com_83]
@@ -960,7 +960,7 @@ textalignv=centre
 textshadow=yes
 colour=0xf5b241
 onmouseover=text_colour_swapper(event_com, 0xf0cf97)
-onmouseleave=clientscript_5446(event_com, 5)
+onmouseleave=dom_text_colour_swapper(event_com, 5)
 
 // 1168:84
 [com_84]
@@ -979,7 +979,7 @@ textalignv=centre
 textshadow=yes
 colour=0xf5b241
 onmouseover=text_colour_swapper(event_com, 0xf0cf97)
-onmouseleave=clientscript_5446(event_com, 6)
+onmouseleave=dom_text_colour_swapper(event_com, 6)
 
 // 1168:85
 [com_85]
@@ -998,7 +998,7 @@ textalignv=centre
 textshadow=yes
 colour=0xf5b241
 onmouseover=text_colour_swapper(event_com, 0xf0cf97)
-onmouseleave=clientscript_5446(event_com, 7)
+onmouseleave=dom_text_colour_swapper(event_com, 7)
 
 // 1168:86
 [com_86]
@@ -1043,7 +1043,7 @@ layer=com_50
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=clientscript_5443(1)
+onop=dom_free_class_select(1)
 
 // 1168:90
 [com_90]
@@ -1056,7 +1056,7 @@ layer=com_50
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=clientscript_5443(2)
+onop=dom_free_class_select(2)
 
 // 1168:91
 [com_91]
@@ -1069,7 +1069,7 @@ layer=com_50
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=clientscript_5443(3)
+onop=dom_free_class_select(3)
 
 // 1168:92
 [com_92]
@@ -1082,7 +1082,7 @@ layer=com_50
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=clientscript_5443(4)
+onop=dom_free_class_select(4)
 
 // 1168:93
 [com_93]
@@ -1095,7 +1095,7 @@ layer=com_50
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=clientscript_5443(5)
+onop=dom_free_class_select(5)
 
 // 1168:94
 [com_94]
@@ -1108,7 +1108,7 @@ layer=com_50
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=clientscript_5443(6)
+onop=dom_free_class_select(6)
 
 // 1168:95
 [com_95]
@@ -1121,7 +1121,7 @@ layer=com_50
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=clientscript_5443(7)
+onop=dom_free_class_select(7)
 
 // 1168:96
 [com_96]
@@ -1134,7 +1134,7 @@ layer=com_50
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=clientscript_5443(8)
+onop=dom_free_class_select(8)
 
 // 1168:97
 [com_97]
@@ -1153,7 +1153,7 @@ textalignv=centre
 textshadow=yes
 colour=0xf5b241
 onmouseover=text_colour_swapper(event_com, 0xf0cf97)
-onmouseleave=clientscript_5446(event_com, 8)
+onmouseleave=dom_text_colour_swapper(event_com, 8)
 
 // 1168:98
 [com_98]
@@ -1214,7 +1214,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_100
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:103
 [com_103]
@@ -1224,7 +1224,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_100
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:104
 [com_104]
@@ -1272,7 +1272,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_106
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:108
 [com_108]
@@ -1282,7 +1282,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_106
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:109
 [com_109]
@@ -1330,7 +1330,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_111
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:113
 [com_113]
@@ -1340,7 +1340,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_111
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:114
 [com_114]
@@ -1388,7 +1388,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_116
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:118
 [com_118]
@@ -1398,7 +1398,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_116
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:119
 [com_119]
@@ -1446,7 +1446,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_121
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:123
 [com_123]
@@ -1456,7 +1456,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_121
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:124
 [com_124]
@@ -1504,7 +1504,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_126
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:128
 [com_128]
@@ -1514,7 +1514,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_126
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:129
 [com_129]
@@ -1562,7 +1562,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_131
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:133
 [com_133]
@@ -1572,7 +1572,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_131
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:134
 [com_134]
@@ -1620,7 +1620,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_136
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:138
 [com_138]
@@ -1630,7 +1630,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_136
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:139
 [com_139]
@@ -1678,7 +1678,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_141
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:143
 [com_143]
@@ -1688,7 +1688,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_141
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:144
 [com_144]
@@ -1736,7 +1736,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_146
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:148
 [com_148]
@@ -1746,7 +1746,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_146
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:149
 [com_149]
@@ -1794,7 +1794,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_151
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:153
 [com_153]
@@ -1804,7 +1804,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_151
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:154
 [com_154]
@@ -1852,7 +1852,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_156
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:158
 [com_158]
@@ -1862,7 +1862,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_156
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:159
 [com_159]
@@ -1910,7 +1910,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_161
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:163
 [com_163]
@@ -1920,7 +1920,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_161
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:164
 [com_164]
@@ -1968,7 +1968,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_166
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:168
 [com_168]
@@ -1978,7 +1978,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_166
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:169
 [com_169]
@@ -2026,7 +2026,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_171
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:173
 [com_173]
@@ -2036,7 +2036,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_171
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:174
 [com_174]
@@ -2084,7 +2084,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_176
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:178
 [com_178]
@@ -2094,7 +2094,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_176
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:179
 [com_179]
@@ -2142,7 +2142,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_181
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:183
 [com_183]
@@ -2152,7 +2152,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_181
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:184
 [com_184]
@@ -2200,7 +2200,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_186
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:188
 [com_188]
@@ -2210,7 +2210,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_186
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:189
 [com_189]
@@ -2258,7 +2258,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_191
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:193
 [com_193]
@@ -2268,7 +2268,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_191
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:194
 [com_194]
@@ -2316,7 +2316,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_196
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:198
 [com_198]
@@ -2326,7 +2326,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_196
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:199
 [com_199]
@@ -2374,7 +2374,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_201
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:203
 [com_203]
@@ -2384,7 +2384,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_201
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:204
 [com_204]
@@ -2432,7 +2432,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=com_206
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:208
 [com_208]
@@ -2442,7 +2442,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=com_206
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:209
 [com_209]
@@ -2471,8 +2471,8 @@ layer=com_53
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5407(interface_1168:com_42, interface_1168:com_44, interface_1168:com_43)
-onmouseleave=clientscript_5408(interface_1168:com_42, interface_1168:com_44, interface_1168:com_43)
+onmouseover=dom_button_swapper_brown_on(interface_1168:com_42, interface_1168:com_44, interface_1168:com_43)
+onmouseleave=dom_button_swapper_brown_off(interface_1168:com_42, interface_1168:com_44, interface_1168:com_43)
 
 // 1168:211
 [com_211]
@@ -2656,7 +2656,7 @@ text=Freestyle Mode
 textalignh=centre
 textalignv=centre
 colour=0xf5b241
-onload=clientscript_5439
+onload=dom_free_setup
 
 // 1168:227
 [com_227]
@@ -2885,8 +2885,8 @@ xmode=abs_centre
 layer=com_228
 transmitop=1
 op1=Ok
-onmouseover=clientscript_5409(interface_1168:com_247, interface_1168:com_248, interface_1168:com_249)
-onmouseleave=clientscript_5410(interface_1168:com_247, interface_1168:com_248, interface_1168:com_249)
+onmouseover=dom_button_swapper_blue_on(interface_1168:com_247, interface_1168:com_248, interface_1168:com_249)
+onmouseleave=dom_button_swapper_blue_off(interface_1168:com_247, interface_1168:com_248, interface_1168:com_249)
 
 // 1168:247
 [com_247]
@@ -2984,8 +2984,8 @@ ymode=abs_centre
 layer=com_251
 transmitop=1
 op1=Hold-on
-onmouseover=clientscript_5416(interface_1168:com_256, interface_1168:com_258, interface_1168:com_257)
-onmouseleave=clientscript_5417(interface_1168:com_256, interface_1168:com_258, interface_1168:com_257)
+onmouseover=dom_button_swapper_orange_on(interface_1168:com_256, interface_1168:com_258, interface_1168:com_257)
+onmouseleave=dom_button_swapper_orange_off(interface_1168:com_256, interface_1168:com_258, interface_1168:com_257)
 
 // 1168:256
 [com_256]
@@ -3045,8 +3045,8 @@ ymode=abs_centre
 layer=com_251
 transmitop=1
 op1=Proceed
-onmouseover=clientscript_5416(interface_1168:com_262, interface_1168:com_264, interface_1168:com_263)
-onmouseleave=clientscript_5417(interface_1168:com_262, interface_1168:com_264, interface_1168:com_263)
+onmouseover=dom_button_swapper_orange_on(interface_1168:com_262, interface_1168:com_264, interface_1168:com_263)
+onmouseleave=dom_button_swapper_orange_off(interface_1168:com_262, interface_1168:com_264, interface_1168:com_263)
 
 // 1168:261
 [com_261]
@@ -3288,8 +3288,8 @@ ymode=abs_centre
 layer=com_261
 transmitop=1
 op1=Select taunt
-onmouseover=clientscript_5407(interface_1168:com_283, interface_1168:com_285, interface_1168:com_284)
-onmouseleave=clientscript_5408(interface_1168:com_283, interface_1168:com_285, interface_1168:com_284)
+onmouseover=dom_button_swapper_brown_on(interface_1168:com_283, interface_1168:com_285, interface_1168:com_284)
+onmouseleave=dom_button_swapper_brown_off(interface_1168:com_283, interface_1168:com_285, interface_1168:com_284)
 
 // 1168:283
 [com_283]
@@ -3372,7 +3372,7 @@ type=layer
 width=16
 height=16
 layer=com_288
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:290
 [com_290]
@@ -3380,7 +3380,7 @@ type=layer
 width=16
 height=16
 layer=com_288
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:291
 [com_291]
@@ -3635,8 +3635,8 @@ layer=com_292
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5479(interface_1168:com_315)
-onmouseleave=clientscript_5480(interface_1168:com_315)
+onmouseover=dom_text_swapper_taunt_on(interface_1168:com_315)
+onmouseleave=dom_text_swapper_taunt_off(interface_1168:com_315)
 
 // 1168:313
 [com_313]
@@ -3683,8 +3683,8 @@ layer=com_292
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5479(interface_1168:com_319)
-onmouseleave=clientscript_5480(interface_1168:com_319)
+onmouseover=dom_text_swapper_taunt_on(interface_1168:com_319)
+onmouseleave=dom_text_swapper_taunt_off(interface_1168:com_319)
 
 // 1168:317
 [com_317]
@@ -3731,8 +3731,8 @@ layer=com_292
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5479(interface_1168:com_323)
-onmouseleave=clientscript_5480(interface_1168:com_323)
+onmouseover=dom_text_swapper_taunt_on(interface_1168:com_323)
+onmouseleave=dom_text_swapper_taunt_off(interface_1168:com_323)
 
 // 1168:321
 [com_321]
@@ -3794,8 +3794,8 @@ layer=com_292
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5479(interface_1168:com_328)
-onmouseleave=clientscript_5480(interface_1168:com_328)
+onmouseover=dom_text_swapper_taunt_on(interface_1168:com_328)
+onmouseleave=dom_text_swapper_taunt_off(interface_1168:com_328)
 
 // 1168:326
 [com_326]
@@ -3842,8 +3842,8 @@ layer=com_292
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5479(interface_1168:com_332)
-onmouseleave=clientscript_5480(interface_1168:com_332)
+onmouseover=dom_text_swapper_taunt_on(interface_1168:com_332)
+onmouseleave=dom_text_swapper_taunt_off(interface_1168:com_332)
 
 // 1168:330
 [com_330]
@@ -3890,8 +3890,8 @@ layer=com_292
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5479(interface_1168:com_336)
-onmouseleave=clientscript_5480(interface_1168:com_336)
+onmouseover=dom_text_swapper_taunt_on(interface_1168:com_336)
+onmouseleave=dom_text_swapper_taunt_off(interface_1168:com_336)
 
 // 1168:334
 [com_334]
@@ -3953,8 +3953,8 @@ layer=com_292
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5479(interface_1168:com_341)
-onmouseleave=clientscript_5480(interface_1168:com_341)
+onmouseover=dom_text_swapper_taunt_on(interface_1168:com_341)
+onmouseleave=dom_text_swapper_taunt_off(interface_1168:com_341)
 
 // 1168:339
 [com_339]
@@ -4001,8 +4001,8 @@ layer=com_292
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5479(interface_1168:com_345)
-onmouseleave=clientscript_5480(interface_1168:com_345)
+onmouseover=dom_text_swapper_taunt_on(interface_1168:com_345)
+onmouseleave=dom_text_swapper_taunt_off(interface_1168:com_345)
 
 // 1168:343
 [com_343]
@@ -4049,8 +4049,8 @@ layer=com_292
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5479(interface_1168:com_349)
-onmouseleave=clientscript_5480(interface_1168:com_349)
+onmouseover=dom_text_swapper_taunt_on(interface_1168:com_349)
+onmouseleave=dom_text_swapper_taunt_off(interface_1168:com_349)
 
 // 1168:347
 [com_347]
@@ -4097,8 +4097,8 @@ layer=com_292
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseover=clientscript_5479(interface_1168:com_353)
-onmouseleave=clientscript_5480(interface_1168:com_353)
+onmouseover=dom_text_swapper_taunt_on(interface_1168:com_353)
+onmouseleave=dom_text_swapper_taunt_off(interface_1168:com_353)
 
 // 1168:351
 [com_351]
@@ -4183,7 +4183,7 @@ type=layer
 width=20
 height=20
 layer=com_356
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:358
 [com_358]
@@ -4191,7 +4191,7 @@ type=layer
 width=20
 height=20
 layer=com_356
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:359
 [com_359]
@@ -4212,7 +4212,7 @@ type=layer
 width=20
 height=20
 layer=com_359
-onload=clientscript_5422(event_com)
+onload=dom_checkbox_selected_layer_onload(event_com)
 
 // 1168:361
 [com_361]
@@ -4220,7 +4220,7 @@ type=layer
 width=20
 height=20
 layer=com_359
-onload=clientscript_5423(event_com)
+onload=dom_checkbox_deselected_layer_onload(event_com)
 
 // 1168:362
 [com_362]
@@ -4232,8 +4232,8 @@ xmode=abs_centre
 layer=com_292
 transmitop=1
 op1=Ok
-onmouseover=clientscript_5409(interface_1168:com_363, interface_1168:com_364, interface_1168:com_365)
-onmouseleave=clientscript_5410(interface_1168:com_363, interface_1168:com_364, interface_1168:com_365)
+onmouseover=dom_button_swapper_blue_on(interface_1168:com_363, interface_1168:com_364, interface_1168:com_365)
+onmouseleave=dom_button_swapper_blue_off(interface_1168:com_363, interface_1168:com_364, interface_1168:com_365)
 
 // 1168:363
 [com_363]

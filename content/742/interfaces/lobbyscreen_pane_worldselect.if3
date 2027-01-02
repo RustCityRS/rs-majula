@@ -526,8 +526,8 @@ layer=lootshare_title_main
 graphic=loot_login
 colour=0xffffffff
 op10=  
-onmouseover=clientscript_3149(event_com, -1, "Loot share")
-onmouseleave=clientscript_3153(event_com, -1)
+onmouseover=lobby_worldswitch_tooltip(event_com, -1, "Loot share")
+onmouseleave=lobby_worldswitch_tooltip_end(event_com, -1)
 
 // 910:47
 [lootshare_title_sorts]
@@ -578,8 +578,8 @@ xmode=abs_right
 layer=type_title_main
 opbase=Information
 op1=More
-onmouseover=clientscript_3149(event_com, -1, "More information on members benefits")
-onmouseleave=clientscript_3153(event_com, -1)
+onmouseover=lobby_worldswitch_tooltip(event_com, -1, "More information on members benefits")
+onmouseleave=lobby_worldswitch_tooltip_end(event_com, -1)
 onop=openurl_nologin("members_benefits.ws", true)
 
 // 910:51
@@ -620,9 +620,9 @@ layer=location_title_main
 opbase=Information
 op1=More
 op10= 
-onmouseover=clientscript_3149(event_com, -1, "More information on themed worlds")
-onmouseleave=clientscript_3153(event_com, -1)
-onop=clientscript_5338("rswiki", "en/Themed_Worlds", false)
+onmouseover=lobby_worldswitch_tooltip(event_com, -1, "More information on themed worlds")
+onmouseleave=lobby_worldswitch_tooltip_end(event_com, -1)
+onop=openurl("rswiki", "en/Themed_Worlds", false)
 
 // 910:54
 [world_title]

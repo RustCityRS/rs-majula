@@ -1,10 +1,10 @@
 // 711
 [clientscript,skillmulti2010_build]
-if_setonop(skillmulti2010_numbers:up, "clientscript_2023(event_op, 1)");
-if_setonop(skillmulti2010_numbers:down, "clientscript_2023(event_op, -1)");
-~clientscript_2020(1, "1", 41, skillmulti2010_numbers:com_5);
-~clientscript_2020(5, "5", 41, skillmulti2010_numbers:com_6);
-~clientscript_2020(10, "10", 41, skillmulti2010_numbers:com_7);
+if_setonop(skillmulti2010_numbers:up, "skillmulti2010_numberbutton_increment(event_op, 1)");
+if_setonop(skillmulti2010_numbers:down, "skillmulti2010_numberbutton_increment(event_op, -1)");
+~skillmulti2010_numberbutton(1, "1", 41, skillmulti2010_numbers:com_5);
+~skillmulti2010_numberbutton(5, "5", 41, skillmulti2010_numbers:com_6);
+~skillmulti2010_numberbutton(10, "10", 41, skillmulti2010_numbers:com_7);
 def_int $int0 = if_getwidth(skillmulti2010_numbers:static_section);
 def_int $int1 = if_getwidth(skillmulti2010:number_layer);
 def_int $int2 = calc($int1 - $int0 - (41 * 3 + 5 * 2));
@@ -14,8 +14,8 @@ def_string $string0 = "All";
 def_string $string1 = "Custom";
 if (~clientscript_1103 = true) {
     $int3 = calc(max(stringwidth($string0, p11_full), stringwidth($string1, p11_full)) + 20);
-    ~clientscript_2020(%skill_creation_maximum, $string0, $int3, skillmulti2010_numbers:all);
-    ~clientscript_2020(-1, $string1, $int3, skillmulti2010:custom);
+    ~skillmulti2010_numberbutton(%skill_creation_maximum, $string0, $int3, skillmulti2010_numbers:all);
+    ~skillmulti2010_numberbutton(-1, $string1, $int3, skillmulti2010:custom);
     $int2 = calc($int2 - ($int3 * 2 + 5));
     $int4 = scale(2, 5, $int2);
     if_setposition(skillmulti2010_numbers:all, $int4, 0, ^setpos_abs_left, ^setpos_abs_centre);
@@ -115,7 +115,7 @@ $int4 = ~skillmulti2010_menubutton($int4, $int3, $int2, %if_side_modal_stone, %v
 $int4 = ~skillmulti2010_menubutton($int4, $int3, $int2, %if_side_modal2_stone, %varclient_2338, skillmulti2010:k);
 $int4 = ~skillmulti2010_menubutton($int4, $int3, $int2, %playerdesign2_client_head, %varclient_2339, skillmulti2010:l);
 $int4 = ~skillmulti2010_menubutton($int4, $int3, $int2, %playerdesign2_client_arms, %varclient_2340, skillmulti2010:n);
-~clientscript_2047;
+~skillmulti2010_updatenumber;
 $int3 = calc(if_getwidth(skillmulti2010:item_layer) - 50);
 def_graphic $graphic7 = "sm_select_body_button,0";
 $graphic6 = "sm_select_body_button,2";
@@ -131,7 +131,7 @@ if ($int4 > $int3) {
     if_setonhold(skillmulti2010:right, "skillmulti2010_scroller(event_com, $graphic9, 6)");
     if_setonmouseleave(skillmulti2010:left, "graphic_swapper(event_com, $graphic7)");
     if_setonmouseleave(skillmulti2010:right, "graphic_swapper(event_com, $graphic6)");
-    ~clientscript_2370;
+    ~skillmulti2010_scrollertrans;
 } else {
     if_setsize(skillmulti2010:menu, $int4, 0, ^setsize_abs, ^setsize_minus);
     if_setscrollsize(skillmulti2010:menu, 0, 0);
@@ -144,4 +144,4 @@ if ($int4 > $int3) {
 if_setgraphic(skillmulti2010:left, $graphic7);
 if_setgraphic(skillmulti2010:right, $graphic6);
 if_setonvarctransmit(skillmulti2010:universe, "skillmulti2010_build{skill_multi_num}");
-if_setonvartransmit(skillmulti2010:universe, "clientscript_2025{varplayer_1363}");
+if_setonvartransmit(skillmulti2010:universe, "skillmulti2010_updatenumber{varplayer_1363}");

@@ -1,0 +1,6 @@
+// 4696
+[clientscript,loy_defence_load]
+if_setontimer(interface_500:com_8, "loy_defence_update_overlay(0)");
+if (if_gethide(interface_500:com_11) = false) {
+    if_setontimer(interface_500:com_11, "loy_flash_arrow(0, 0)");
+}

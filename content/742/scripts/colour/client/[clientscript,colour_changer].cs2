@@ -1,0 +1,4 @@
+// 5613
+[clientscript,colour_changer](component $component0, int $int1, int $int2, int $int3, int $int4)
+$int2, $int3, $int4 = ~colour_changer($component0, $int1, $int2, $int3, $int4);
+if_setontimer($component0, "colour_changer($component0, $int1, $int2, $int3, $int4)");

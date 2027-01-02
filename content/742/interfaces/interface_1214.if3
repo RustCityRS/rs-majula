@@ -204,7 +204,7 @@ transmitop=1
 op1=Close
 onmouseover=graphic_swapper(event_com, "intro_close_button,1")
 onmouseleave=graphic_swapper(event_com, "intro_close_button,0")
-onop=clientscript_5676
+onop=xp_setup_close
 
 // 1214:19
 [com_19]
@@ -238,7 +238,7 @@ height=200
 xmode=abs_centre
 ymode=abs_centre
 noclickthrough=yes
-onload=clientscript_5672
+onload=xp_setup_onload
 
 // 1214:22
 [com_22]
@@ -729,9 +729,9 @@ textshadow=yes
 colour=0xebe0bc
 transmitop=1
 op1=Reset-counter
-onmouseleave=clientscript_5671
-onclickrepeat=clientscript_5669
-onrelease=clientscript_5670
+onmouseleave=xp_reset_onleave
+onclickrepeat=xp_reset_onclickrepeat
+onrelease=xp_reset_onrelease
 
 // 1214:62
 [com_62]

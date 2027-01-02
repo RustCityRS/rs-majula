@@ -15,7 +15,7 @@
 ~macro_beekeeper_update($component1, $component2, $component3, $component4, $component5, $component6, $component7, $component8);
 if_setontimer($component0, "macro_beekeeper_timer($component1, $component2, $component3, $component4, $component5, $component6, $component7, $component8)");
 def_int $int9 = calc(clientclock + 100);
-if_setontimer(beehive:start_1_model, "clientscript_5613(beehive:start_1_model, random(63), random(127), random(2), $int9)");
-if_setontimer(beehive:start_2_model, "clientscript_5613(beehive:start_2_model, random(63), random(127), random(2), $int9)");
-if_setontimer(beehive:start_3_model, "clientscript_5613(beehive:start_3_model, random(63), random(127), random(2), $int9)");
-if_setontimer(beehive:start_4_model, "clientscript_5613(beehive:start_4_model, random(63), random(127), random(2), $int9)");
+if_setontimer(beehive:start_1_model, "colour_changer(beehive:start_1_model, random(63), random(127), random(2), $int9)");
+if_setontimer(beehive:start_2_model, "colour_changer(beehive:start_2_model, random(63), random(127), random(2), $int9)");
+if_setontimer(beehive:start_3_model, "colour_changer(beehive:start_3_model, random(63), random(127), random(2), $int9)");
+if_setontimer(beehive:start_4_model, "colour_changer(beehive:start_4_model, random(63), random(127), random(2), $int9)");

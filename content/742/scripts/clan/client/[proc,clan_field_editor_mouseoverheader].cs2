@@ -1,0 +1,23 @@
+// 5058
+[proc,clan_field_editor_mouseoverheader](component $component0, boolean $boolean1)
+if ($boolean1 = true) {
+    if (cc_find($component0, 0) = true) {
+        cc_setgraphic(graphic_7565);
+    }
+    if (cc_find($component0, 1) = true) {
+        cc_setgraphic(graphic_7564);
+    }
+    if (cc_find($component0, 2) = true) {
+        cc_setgraphic(graphic_7566);
+    }
+} else {
+    if (cc_find($component0, 0) = true) {
+        cc_setgraphic(graphic_7562);
+    }
+    if (cc_find($component0, 1) = true) {
+        cc_setgraphic(graphic_7561);
+    }
+    if (cc_find($component0, 2) = true) {
+        cc_setgraphic(graphic_7563);
+    }
+}

@@ -1,0 +1,16 @@
+// 4663
+[clientscript,fremsaga_vengeance_camera](component $component0)
+switch_int (%varclient_1534) {
+    case default :
+        cam_reset;
+    case 1 :
+        ~fremsaga_vengeance_cam_1($component0);
+    case 2 :
+        ~fremsaga_vengeance_cam_2($component0);
+    case 3 :
+        ~fremsaga_vengeance_cam_3($component0);
+    case 4 :
+        ~fremsaga_vengeance_cam_4($component0);
+    case 5 :
+        ~fremsaga_vengeance_cam_5($component0);
+}

@@ -9,7 +9,7 @@ fill=yes
 trans=170
 transmitop=1
 op1=Close
-onop=clientscript_6110
+onop=shop_stats_close
 
 // 1265:1
 [com_1]
@@ -170,7 +170,7 @@ transmitop=1
 op1=+1
 onmouseover=graphic_swapper(event_com, 10459)
 onmouseleave=graphic_swapper(event_com, 10458)
-onop=clientscript_6074(1)
+onop=shop_buysell_change(1)
 
 // 1265:16
 [com_16]
@@ -282,7 +282,7 @@ ymode=abs_bottom
 layer=com_55
 transmitop=1
 op1=Buy
-onop=clientscript_6085(0)
+onop=shop_redraw_sellmode(0)
 
 // 1265:29
 [com_29]
@@ -295,7 +295,7 @@ ymode=abs_bottom
 layer=com_55
 transmitop=1
 op1=Sell
-onop=clientscript_6085(1)
+onop=shop_redraw_sellmode(1)
 
 // 1265:30
 [com_30]
@@ -423,8 +423,8 @@ textalignh=centre
 textalignv=centre
 textshadow=yes
 colour=0xb3ada1
-onvarctransmit=clientscript_6103{varclient_1876}
-onvarcstrtransmit=clientscript_6103{varclient_2384}
+onvarctransmit=shop_populate_description{varclient_1876}
+onvarcstrtransmit=shop_populate_description{varclient_2384}
 
 // 1265:41
 [com_41]
@@ -524,11 +524,11 @@ layer=com_55
 graphic=graphic_10484
 transmitop=1
 op1=Verbose
-onload=clientscript_6079(event_com, 0)
-onmouseover=clientscript_6079(event_com, 1)
-onmouseleave=clientscript_6079(event_com, 0)
-onvartransmit=clientscript_6079(event_com, 0){varplayer_1078}
-onop=clientscript_6084(1)
+onload=shop_filter_button(event_com, 0)
+onmouseover=shop_filter_button(event_com, 1)
+onmouseleave=shop_filter_button(event_com, 0)
+onvartransmit=shop_filter_button(event_com, 0){varplayer_1078}
+onop=shop_redraw_filter(1)
 onmouserepeat=aif_tooltip(interface_1265:com_89, event_com, -1, "Display full names of items", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 3, event_mousex, event_mousey)
 
 // 1265:50
@@ -542,11 +542,11 @@ layer=com_55
 graphic=graphic_10486
 transmitop=1
 op1=Compact
-onload=clientscript_6079(event_com, 0)
-onmouseover=clientscript_6079(event_com, 1)
-onmouseleave=clientscript_6079(event_com, 0)
-onvartransmit=clientscript_6079(event_com, 0){varplayer_1078}
-onop=clientscript_6084(0)
+onload=shop_filter_button(event_com, 0)
+onmouseover=shop_filter_button(event_com, 1)
+onmouseleave=shop_filter_button(event_com, 0)
+onvartransmit=shop_filter_button(event_com, 0){varplayer_1078}
+onop=shop_redraw_filter(0)
 onmouserepeat=aif_tooltip(interface_1265:com_89, event_com, -1, "Display only icons of items", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 3, event_mousex, event_mousey)
 
 // 1265:51
@@ -930,8 +930,8 @@ text=shop_title
 textalignh=centre
 textalignv=centre
 colour=0xe5b051
-onload=clientscript_6078(event_com)
-onvarcstrtransmit=clientscript_6078(event_com){varclient_2383}
+onload=shop_title(event_com)
+onvarcstrtransmit=shop_title(event_com){varclient_2383}
 
 // 1265:86
 [com_86]
@@ -982,8 +982,8 @@ type=layer
 width=512
 height=334
 candrop=yes
-onload=clientscript_6080
-onvartransmit=clientscript_6083{varplayer_1078, varplayer_2565}
+onload=shop_startup
+onvartransmit=shop_draw{varplayer_1078, varplayer_2565}
 
 // 1265:91
 [com_91]
@@ -991,7 +991,7 @@ type=layer
 width=512
 height=334
 layer=com_90
-onvartransmit=clientscript_6102{varplayer_2564}
+onvartransmit=shop_buysell_amount{varplayer_2564}
 
 // 1265:92
 [com_92]
@@ -999,9 +999,9 @@ type=layer
 width=512
 height=334
 layer=com_90
-onvartransmit=clientscript_6104{varplayer_2561, varplayer_2563, varplayer_2562}
-onvarctransmit=clientscript_6104{varclient_1876, varclient_1877}
-onvarcstrtransmit=clientscript_6104{varclient_2384, objreq_wearable, objreq_useable}
+onvartransmit=shop_refresh_item_info{varplayer_2561, varplayer_2563, varplayer_2562}
+onvarctransmit=shop_refresh_item_info{varclient_1876, varclient_1877}
+onvarcstrtransmit=shop_refresh_item_info{varclient_2384, objreq_wearable, objreq_useable}
 
 // 1265:93
 [com_93]
@@ -1009,7 +1009,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_90
-onvarctransmit=clientscript_6091{varclient_1879}
+onvarctransmit=shop_refresh_stock{varclient_1879}
 
 // 1265:94
 [com_94]
@@ -1056,7 +1056,7 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_3
-onload=clientscript_4758(event_com)
+onload=aif_window_1_no_title_background_layer_onload(event_com)
 
 // 1265:100
 [com_100]
@@ -1197,7 +1197,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=com_3
-onload=clientscript_4759(event_com)
+onload=aif_window_1_no_title_frame_layer_onload(event_com)
 
 // 1265:111
 [com_111]
@@ -1212,7 +1212,7 @@ layer=com_3
 graphic=graphic_8278
 transmitop=1
 op1=Close
-onop=clientscript_6110
+onop=shop_stats_close
 
 // 1265:112
 [com_112]
@@ -1989,7 +1989,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_6109
+onop=shop_stats_button
 
 // 1265:172
 [com_172]
@@ -2035,7 +2035,7 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_2
-onload=clientscript_4758(event_com)
+onload=aif_window_1_no_title_background_layer_onload(event_com)
 
 // 1265:176
 [com_176]
@@ -2098,7 +2098,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=com_2
-onload=clientscript_4759(event_com)
+onload=aif_window_1_no_title_frame_layer_onload(event_com)
 
 // 1265:181
 [com_181]
@@ -2373,7 +2373,7 @@ transmitop=1
 op1=+5
 onmouseover=graphic_swapper(event_com, 10459)
 onmouseleave=graphic_swapper(event_com, 10458)
-onop=clientscript_6074(5)
+onop=shop_buysell_change(5)
 
 // 1265:209
 [com_209]
@@ -2410,7 +2410,7 @@ transmitop=1
 op1=Max
 onmouseover=graphic_swapper(event_com, 10459)
 onmouseleave=graphic_swapper(event_com, 10458)
-onop=clientscript_6074(^max_32bit_int)
+onop=shop_buysell_change(^max_32bit_int)
 
 // 1265:212
 [com_212]
@@ -2447,7 +2447,7 @@ transmitop=1
 op1=-1
 onmouseover=graphic_swapper(event_com, 10459)
 onmouseleave=graphic_swapper(event_com, 10458)
-onop=clientscript_6074(-1)
+onop=shop_buysell_change(-1)
 
 // 1265:215
 [com_215]
@@ -2484,7 +2484,7 @@ transmitop=1
 op1=-5
 onmouseover=graphic_swapper(event_com, 10459)
 onmouseleave=graphic_swapper(event_com, 10458)
-onop=clientscript_6074(-5)
+onop=shop_buysell_change(-5)
 
 // 1265:218
 [com_218]
@@ -2521,7 +2521,7 @@ transmitop=1
 op1=Min
 onmouseover=graphic_swapper(event_com, 10459)
 onmouseleave=graphic_swapper(event_com, 10458)
-onop=clientscript_6074(-100000000)
+onop=shop_buysell_change(-100000000)
 
 // 1265:221
 [com_221]
@@ -2632,7 +2632,7 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_229
-onload=clientscript_4758(event_com)
+onload=aif_window_1_no_title_background_layer_onload(event_com)
 
 // 1265:231
 [com_231]
@@ -2849,4 +2849,4 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=com_229
-onload=clientscript_4759(event_com)
+onload=aif_window_1_no_title_frame_layer_onload(event_com)

@@ -65,7 +65,7 @@ while ($int5 < $int0) {
         } else {
             $string3 = "Last known as: <$string1>";
         }
-        cc_setonmouserepeat("clientscript_1594(friends2:tooltip_layer, event_com, event_comsubid, $string3, event_mousex, event_mousey)");
+        cc_setonmouserepeat("chatchannel_tooltip(friends2:tooltip_layer, event_com, event_comsubid, $string3, event_mousex, event_mousey)");
         cc_setonmouseleave("deltooltip(friends2:tooltip_layer)");
     }
     cc_create(friends2:ignorebox, ^iftype_graphic, calc($int8 + 1));

@@ -3,5 +3,5 @@
 if (%easter10_teggworkers > 0) {
     sound_synth(synth_8729, 1, 0);
     %easter10_teggworkers = calc(%easter10_teggworkers - 1);
-    ~clientscript_2220;
+    ~easter10_refreshinterface;
 }

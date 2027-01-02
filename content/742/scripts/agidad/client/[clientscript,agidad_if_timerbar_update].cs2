@@ -1,0 +1,26 @@
+// 5366
+[clientscript,agidad_if_timerbar_update]
+def_int $int0 = calc(100 / 8);
+def_int $int1 = calc(%varclient_1655 / $int0);
+if (calc(%varclient_1655 % $int0) = 0) {
+    $int1 = calc($int1 - 1);
+}
+def_int $int2 = 0;
+while ($int2 < 8) {
+    if ($int2 > $int1) {
+        ~agidad_segment_adjust(calc($int2 * 6 + 3), 0);
+        ~agidad_segment_adjust(calc($int2 * 6 + 4), 0);
+        ~agidad_segment_adjust(calc($int2 * 6 + 5), 0);
+    } else if ($int2 < $int1) {
+        ~agidad_segment_adjust(calc($int2 * 6 + 3), 2);
+        ~agidad_segment_adjust(calc($int2 * 6 + 4), 2);
+        ~agidad_segment_adjust(calc($int2 * 6 + 5), 2);
+    } else if ($int2 = $int1 & $int2 ! %varclient_1657) {
+        %varclient_1658 = 0;
+        %varclient_1657 = $int2;
+        ~agidad_segment_adjust(calc($int2 * 6 + 3), 1);
+        ~agidad_segment_adjust(calc($int2 * 6 + 4), 1);
+        ~agidad_segment_adjust(calc($int2 * 6 + 5), 1);
+    }
+    $int2 = calc($int2 + 1);
+}

@@ -1,7 +1,7 @@
 // 5765
 [proc,clientscript_5765](stat $stat0)(int)
 if ($stat0 = null) {
-    return(~clientscript_5766(10));
+    return(~any_skill_higher_than(10));
 } else if (stat_base($stat0) >= 10) {
     return(1);
 } else if ($stat0 = attack) {

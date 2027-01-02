@@ -1,0 +1,7 @@
+// 2893
+[clientscript,sfa_hide_models_from_server]
+if (%sfa_initial_disappear = 1) {
+    if_setontimer(sfa:initial, null);
+    if_sethide(sfa:initial, true);
+    %sfa_initial_disappear = 0;
+}

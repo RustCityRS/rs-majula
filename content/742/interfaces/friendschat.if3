@@ -275,7 +275,7 @@ transmitop=1
 op1=Join Chat
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(friendschat:tooltip)
-onop=clientscript_194(event_op)
+onop=joinfriendschat_onop(event_op)
 onmouserepeat=aif_tooltip(friendschat:tooltip, event_com, -1, "Join / leave a Friends Chat channel.", 120, verdana_11pt_regular, verdana_11pt_regular, 0xf5b241, 13, 4, 0, event_mousex, event_mousey)
 
 // 1109:27

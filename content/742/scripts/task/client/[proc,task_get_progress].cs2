@@ -1,7 +1,7 @@
 // 3227
 [proc,task_get_progress](int $int0)(int)
-if (struct_param(~clientscript_6798($int0), param_1270) ! 4094) {
-    return(~ql4_getprogress(struct_param(~clientscript_6798($int0), param_1270)));
+if (struct_param(~task_get_struct($int0), param_1270) ! 4094) {
+    return(~ql4_getprogress(struct_param(~task_get_struct($int0), param_1270)));
 } else {
     switch_int ($int0) {
         case default :

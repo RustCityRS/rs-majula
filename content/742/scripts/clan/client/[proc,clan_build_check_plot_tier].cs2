@@ -1,0 +1,13 @@
+// 4789
+[proc,clan_build_check_plot_tier](int $int0)(int)
+def_int $int1 = 4;
+def_int $int2 = 0;
+def_int $int3 = 0;
+while ($int1 <= 15) {
+    $int2 = ~clan_stronghold_main_hotspot_id_to_hotspot_type($int1);
+    if ($int2 = $int0) {
+        return(~clan_stronghold_main_hotspot_id_to_hotspot_tier($int1));
+    }
+    $int1 = calc($int1 + 1);
+}
+return(0);

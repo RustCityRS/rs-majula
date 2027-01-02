@@ -19,7 +19,7 @@ if ($int1 <= 0) {
 if ($int1 = 1) {
     $boolean10 = false;
 }
-def_struct $struct12 = ~clientscript_5795($int0);
+def_struct $struct12 = ~task_get_data($int0);
 def_int $int13 = 1;
 def_int $int14 = 0;
 def_int $int15 = 1;
@@ -91,7 +91,7 @@ cc_deleteall($component2);
 if ($int1 = 0 & $int13 = 0) {
     $string0 = "There are no hints available for this Task. Good luck!";
 }
-def_int $int16 = ~clientscript_5798($int0, $struct12, 0, $string0, 0, $component2, null, -1);
+def_int $int16 = ~task_generate_hint_step($int0, $struct12, 0, $string0, 0, $component2, null, -1);
 if (cc_find($component2, 0) = true) {
     cc_setsize(0, 0, ^setsize_minus, ^setsize_minus);
 }

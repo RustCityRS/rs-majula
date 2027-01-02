@@ -69,7 +69,7 @@ if ($int1 = 21) {
         if ($int0 = 0) {
             ~login_dologin;
         } else {
-            ~clientscript_4634($int0);
+            ~login_dologin_3rdparty($int0);
         }
         return;
     }
@@ -305,9 +305,9 @@ switch_int ($int1) {
         $string2 = "Your game session has now ended.<br><br>To play again, please close your browser tab/window and wait 5 minutes before reloading the game. ";
     case 53 :
         %loginscreen_hopblocked_time = op171;
-        $int15, $int16, $int17 = ~clientscript_6716(%loginscreen_hopblocked_time);
+        $int15, $int16, $int17 = ~ban_time_remaining(%loginscreen_hopblocked_time);
         $string2 = "Your ban will be lifted in<br><tostring($int15)> hours, <tostring($int16)> minutes, <tostring($int17)> seconds";
-        if_setontimer(login:popup, "clientscript_6715");
+        if_setontimer(login:popup, "temp_ban_result_timer");
     case 50 :
         $string2 = "The Jagex Account Guardian is protecting this account.<br><br>This device is not recognised.<br><br>No new devices can be added for up to 24 hours as too many failed attempts to answer the security questions have been made.<br><br>During this time access will still be granted to any devices already trusted.";
         $graphic10 = graphic_13105;

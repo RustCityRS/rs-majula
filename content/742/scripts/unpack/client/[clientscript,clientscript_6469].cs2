@@ -23,8 +23,8 @@ if ($component2 ! null) {
             cc_set2dangle(49152);
             cc_setvflip(true);
         }
-        ~clientscript_6467;
-        ~clientscript_6470($component1, $component2);
+        ~mtxmgt_compress_list;
+        ~mtxmgt_check_list_scroll($component1, $component2);
     } else {
         if_sethide($component2, true);
         if ($component2 = %varclient_1966) {
@@ -44,6 +44,6 @@ if ($component2 ! null) {
             cc_set2dangle(0);
             cc_setvflip(false);
         }
-        ~clientscript_6467;
+        ~mtxmgt_compress_list;
     }
 }

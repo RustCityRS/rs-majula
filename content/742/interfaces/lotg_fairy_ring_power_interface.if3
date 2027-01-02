@@ -232,8 +232,8 @@ transmitop=1
 op1=Add
 onmouseover=comp_sethide(false, lotg_fairy_ring_power_interface:outer_ring)
 onmouseleave=comp_sethide(true, lotg_fairy_ring_power_interface:outer_ring)
-onvartransmit=clientscript_555{lotg_base}
-onop=clientscript_549
+onvartransmit=lotg_machine_update_meters{lotg_base}
+onop=lotg_machine_ring1_add
 
 // 624:22
 [com_22]
@@ -248,7 +248,7 @@ transmitop=1
 op1=Subtract
 onmouseover=comp_sethide(false, lotg_fairy_ring_power_interface:outer_ring)
 onmouseleave=comp_sethide(true, lotg_fairy_ring_power_interface:outer_ring)
-onop=clientscript_550
+onop=lotg_machine_ring1_sub
 
 // 624:23
 [com_23]
@@ -263,7 +263,7 @@ transmitop=1
 op1=Add
 onmouseover=comp_sethide(false, lotg_fairy_ring_power_interface:middle_ring)
 onmouseleave=comp_sethide(true, lotg_fairy_ring_power_interface:middle_ring)
-onop=clientscript_551
+onop=lotg_machine_ring2_add
 
 // 624:24
 [com_24]
@@ -278,7 +278,7 @@ transmitop=1
 op1=Subtract
 onmouseover=comp_sethide(false, lotg_fairy_ring_power_interface:middle_ring)
 onmouseleave=comp_sethide(true, lotg_fairy_ring_power_interface:middle_ring)
-onop=clientscript_552
+onop=lotg_machine_ring2_sub
 
 // 624:25
 [com_25]
@@ -293,7 +293,7 @@ transmitop=1
 op1=Add
 onmouseover=comp_sethide(false, lotg_fairy_ring_power_interface:centre_ring)
 onmouseleave=comp_sethide(true, lotg_fairy_ring_power_interface:centre_ring)
-onop=clientscript_553
+onop=lotg_machine_ring3_add
 
 // 624:26
 [com_26]
@@ -308,7 +308,7 @@ transmitop=1
 op1=Subtract
 onmouseover=comp_sethide(false, lotg_fairy_ring_power_interface:centre_ring)
 onmouseleave=comp_sethide(true, lotg_fairy_ring_power_interface:centre_ring)
-onop=clientscript_554
+onop=lotg_machine_ring3_sub
 
 // 624:27
 [meter1_]

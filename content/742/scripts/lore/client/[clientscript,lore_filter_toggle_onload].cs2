@@ -1,0 +1,7 @@
+// 4087
+[clientscript,lore_filter_toggle_onload](component $component0)
+if (%varplayerbit_8701 = 1) {
+    if_setgraphic($component0, "rand_checkbox,3");
+} else {
+    if_setgraphic($component0, "rand_checkbox,1");
+}

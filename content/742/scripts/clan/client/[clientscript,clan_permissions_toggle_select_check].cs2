@@ -1,0 +1,9 @@
+// 5143
+[clientscript,clan_permissions_toggle_select_check](component $component0, component $component1)
+if (if_gethide($component0) = true) {
+    if_sethide($component0, false);
+    if_sethide($component1, true);
+} else {
+    if_sethide($component0, true);
+    if_sethide($component1, false);
+}

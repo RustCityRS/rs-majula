@@ -17,7 +17,7 @@ if_setposition($component0, 2, 0, ^setpos_abs_left, ^setpos_abs_centre);
 if_setobject($component0, $obj2, inv_getnum(worn, $int1));
 if_setoutline($component0, 1);
 if_setgraphicshadow($component0, 0x302020);
-if_setonop($component0, "clientscript_1620(event_com, -1, 100, 0, 8)");
+if_setonop($component0, "swap_transparency_temporarily(event_com, -1, 100, 0, 8)");
 if_clearops($component0);
 if (oc_param($obj2, param_2091) = true) {
 } else if (oc_param($obj2, param_1430) ! 0 & (playermember = true | oc_members($obj2) = 0)) {
@@ -46,5 +46,5 @@ if (string_length($string0) > 0) {
 }
 if_setop($component0, 10, "Examine");
 if_setopbase($component0, "<col=ff9040><oc_name($obj2)>");
-if_setonmouserepeat($component0, "clientscript_5495($obj2)");
-if_setonmouseleave($component0, "clientscript_5495(null)");
+if_setonmouserepeat($component0, "tli_info_text_object($obj2)");
+if_setonmouseleave($component0, "tli_info_text_object(null)");

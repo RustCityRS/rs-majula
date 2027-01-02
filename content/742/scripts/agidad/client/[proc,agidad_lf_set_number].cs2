@@ -1,0 +1,13 @@
+// 5373
+[proc,agidad_lf_set_number](component $component0, int $int1)
+if ($int1 = -1) {
+    sound_vorbis_volume(vorbis_7715, 45, 0, 100);
+    if_setontimer($component0, "agidad_if_randomise($component0)");
+} else {
+    if_setontimer($component0, null);
+    if ($int1 = -2) {
+        if_settext($component0, "-");
+    } else {
+        if_settext($component0, tostring($int1));
+    }
+}

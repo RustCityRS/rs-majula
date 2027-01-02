@@ -30,8 +30,8 @@ if (cc_find($component2, $int3) = true) {
         }
         cc_setgraphicshadow(0x302020);
         cc_setoutline(1);
-        cc_setonmouserepeat("clientscript_5495(inv_getobj($inv0, $int1))");
-        cc_setonmouseleave("clientscript_5495(null)");
+        cc_setonmouserepeat("tli_info_text_object(inv_getobj($inv0, $int1))");
+        cc_setonmouseleave("tli_info_text_object(null)");
     } else {
         cc_setobject_nonum(null, 0);
         cc_clearops;

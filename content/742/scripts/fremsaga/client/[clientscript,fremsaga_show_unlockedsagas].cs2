@@ -1,0 +1,43 @@
+// 4641
+[clientscript,fremsaga_show_unlockedsagas]
+~clientscript_4639;
+if (testbit(%varplayer_2189, 1) = ^true) {
+    if_setgraphic(interface_153:com_15, graphic_6268);
+    if_setonop(interface_153:com_100, "fremsaga_update_flavour_text(1)");
+    ~fremsaga_completion_icons(1);
+} else {
+    if_setgraphic(interface_153:com_15, graphic_6271);
+    if_setonop(interface_153:com_100, "fremsaga_storyselect_lockedsound");
+}
+if (testbit(%varplayer_2189, 2) = ^true) {
+    if_setgraphic(interface_153:com_12, graphic_6270);
+    if_setonop(interface_153:com_113, "fremsaga_update_flavour_text(2)");
+    ~fremsaga_completion_icons(2);
+} else {
+    if_setgraphic(interface_153:com_12, graphic_6271);
+    if_setonop(interface_153:com_113, "fremsaga_storyselect_lockedsound");
+}
+if (testbit(%varplayer_2189, 4) = ^true) {
+    if_setgraphic(interface_153:com_9, graphic_6269);
+    if_setonop(interface_153:com_126, "fremsaga_update_flavour_text(4)");
+    ~fremsaga_completion_icons(4);
+} else {
+    if_setgraphic(interface_153:com_9, graphic_6271);
+    if_setonop(interface_153:com_126, "fremsaga_storyselect_lockedsound");
+}
+if (testbit(%varplayer_2189, 3) = ^true) {
+    if_setgraphic(interface_153:com_200, graphic_10569);
+    if_setonop(interface_153:com_199, "fremsaga_update_flavour_text(3)");
+    ~fremsaga_completion_icons(3);
+} else {
+    if_setgraphic(interface_153:com_200, graphic_6271);
+    if_setonop(interface_153:com_199, "fremsaga_storyselect_lockedsound");
+}
+if (testbit(%varplayer_2189, 6) = ^true) {
+    if_setgraphic(interface_153:com_184, graphic_10568);
+    if_setonop(interface_153:com_183, "fremsaga_update_flavour_text(6)");
+    ~fremsaga_completion_icons(6);
+} else {
+    if_setgraphic(interface_153:com_184, graphic_6271);
+    if_setonop(interface_153:com_183, "fremsaga_storyselect_lockedsound");
+}

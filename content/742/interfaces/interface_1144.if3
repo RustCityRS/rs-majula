@@ -8,7 +8,7 @@ height=110
 widthmode=minus
 heightmode=minus
 layer=com_5
-onload=clientscript_4735(event_com, 74973185)
+onload=wom2_setup(event_com, 74973185)
 
 // 1144:1
 [com_1]
@@ -39,7 +39,7 @@ x=4
 y=9
 width=501
 height=308
-onload=clientscript_4734
+onload=wom2_onload
 onvarctransmit=clientscript_4737(event_com){trade_pricechecker_value_0}
 
 // 1144:4
@@ -425,7 +425,7 @@ layer=com_32
 transmitop=1
 op1=Decline
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_4742(event_op)
+onop=wom2_confirm_dialog_decline(event_op)
 
 // 1144:37
 [com_37]
@@ -460,7 +460,7 @@ width=400
 height=150
 xmode=abs_centre
 ymode=abs_centre
-onvartransmit=clientscript_4740{varplayer_2397}
+onvartransmit=wom2_show_confirm_dialog{varplayer_2397}
 
 // 1144:40
 [com_40]

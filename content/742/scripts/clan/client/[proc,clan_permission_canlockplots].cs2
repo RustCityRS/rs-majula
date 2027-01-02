@@ -1,0 +1,6 @@
+// 5961
+[proc,clan_permission_canlockplots](int $int0)(int)
+if (activeclansettings_find_affined = true) {
+    return(~clan_permission_canlockplots_nofind($int0));
+}
+return(0);

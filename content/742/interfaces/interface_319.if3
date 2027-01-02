@@ -8,7 +8,7 @@ height=15
 xmode=abs_right
 onload=aif_build_close_button_layer(event_com)
 onmouseleave=deltooltip(interface_319:com_5)
-onmouserepeat=clientscript_5332(event_com, interface_319:com_5, "Closing this interface will stop using the Sound Effects Machine.", 20, 170)
+onmouserepeat=addtooltip_graphics(event_com, interface_319:com_5, "Closing this interface will stop using the Sound Effects Machine.", 20, 170)
 
 // 319:1
 [com_1]
@@ -28,7 +28,7 @@ width=10
 height=37
 widthmode=minus
 heightmode=minus
-onload=clientscript_5312(event_com)
+onload=clan_sound_effect_init(event_com)
 
 // 319:3
 [com_3]
@@ -104,8 +104,8 @@ type=layer
 height=21
 widthmode=minus
 layer=com_2
-onclick=clientscript_5317
-onvarctransmit=clientscript_5314(interface_319:com_6, interface_319:com_18, interface_319:com_19, interface_319:com_20, interface_319:com_21){varclient_1608, varclient_1609, varclient_1610, varclient_1611, varclient_1612, varclient_1613, varclient_1614, varclient_1615, varclient_1616, varclient_1617, varclient_1618, varclient_1619, varclient_1620, varclient_1621, varclient_1622, varclient_1623, varclient_1624, varclient_1625, varclient_1626, varclient_1627, varclient_1628, varclient_1629, varclient_1630, varclient_1631, varclient_1632, varclient_1633, varclient_1634, varclient_1635, varclient_1636, varclient_1637, varclient_1638, varclient_1639, varclient_1640, varclient_1641, varclient_1642, varclient_1643, varclient_1644, varclient_1645, varclient_1646, varclient_1647}
+onclick=clan_keep_theatre_switchlist
+onvarctransmit=clan_keep_theatre_update_bm(interface_319:com_6, interface_319:com_18, interface_319:com_19, interface_319:com_20, interface_319:com_21){varclient_1608, varclient_1609, varclient_1610, varclient_1611, varclient_1612, varclient_1613, varclient_1614, varclient_1615, varclient_1616, varclient_1617, varclient_1618, varclient_1619, varclient_1620, varclient_1621, varclient_1622, varclient_1623, varclient_1624, varclient_1625, varclient_1626, varclient_1627, varclient_1628, varclient_1629, varclient_1630, varclient_1631, varclient_1632, varclient_1633, varclient_1634, varclient_1635, varclient_1636, varclient_1637, varclient_1638, varclient_1639, varclient_1640, varclient_1641, varclient_1642, varclient_1643, varclient_1644, varclient_1645, varclient_1646, varclient_1647}
 
 // 319:12
 [com_12]
@@ -362,7 +362,7 @@ height=20
 widthmode=proportion
 ymode=abs_centre
 layer=com_17
-onload=clientscript_5630(event_com, struct_1772)
+onload=aif_build_tab_layer_unhide(event_com, struct_1772)
 
 // 319:39
 [com_39]
@@ -436,7 +436,7 @@ transmitop=1
 op1=Sort
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(interface_319:com_5)
-onop=clientscript_5310
+onop=clan_sounds_sort
 onmouserepeat=aif_tooltip(interface_319:com_5, event_com, -1, "Reverse the order of the list.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)
 
 // 319:46

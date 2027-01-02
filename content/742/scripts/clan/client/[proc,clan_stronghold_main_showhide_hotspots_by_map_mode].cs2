@@ -1,0 +1,24 @@
+// 4853
+[proc,clan_stronghold_main_showhide_hotspots_by_map_mode]
+~clan_stronghold_main_restore_empty_hotspots;
+switch_int (%varplayerbit_9552) {
+    case 0 :
+        if_sethide(interface_1259:com_5, true);
+        if (%varclient_1794 = 0) {
+            if_sethide(interface_1259:com_5, false);
+        }
+    case 1 :
+        ~clan_stronghold_main_restore_filled_hotspots;
+        ~clan_stronghold_main_hide_empty_hotspots;
+    case 2 :
+        ~clan_stronghold_main_restore_filled_hotspots;
+    case 4 :
+        ~clan_stronghold_main_restore_filled_hotspots;
+        ~clan_stronghold_main_disable_filled_hotspots;
+    case 3 :
+        ~clan_stronghold_main_unhide_all_building_hotspots;
+        ~clan_stronghold_main_restore_filled_hotspots;
+        ~clan_stronghold_main_hide_nomove_hotspots;
+}
+~clan_stronghold_main_hide_unavailable_building_hotspots;
+~clan_stronghold_main_hide_unavailable_custom_hotspots;

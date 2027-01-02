@@ -1,0 +1,6 @@
+// 5963
+[proc,clan_permission_can_check_resources](int $int0)(int)
+if (activeclansettings_find_affined = true) {
+    return(~clan_permission_can_check_resources_nofind($int0));
+}
+return(0);

@@ -202,8 +202,8 @@ height=35
 xmode=abs_right
 layer=com_55_
 graphic=graphic_6298
-onmouseover=clientscript_3082(event_com, -1, "Cancel")
-onmouseleave=clientscript_3086(event_com, -1)
+onmouseover=lobby_ui_tooltip(event_com, -1, "Cancel")
+onmouseleave=lobby_ui_tooltip_end(event_com, -1)
 onclick=clientscript_4702
 
 // 906:16
@@ -2376,8 +2376,8 @@ height=37
 layer=login_favs
 graphic="favorite_world_border,0"
 colour=0xffffffff
-onmouseover=clientscript_3082(event_com, -1, "Your selected favourite worlds")
-onmouseleave=clientscript_3086(event_com, -1)
+onmouseover=lobby_ui_tooltip(event_com, -1, "Your selected favourite worlds")
+onmouseleave=lobby_ui_tooltip_end(event_com, -1)
 
 // 906:189
 [login_favs_m]
@@ -2388,8 +2388,8 @@ height=37
 widthmode=minus
 layer=login_favs
 graphic="favorite_world_border,1"
-onmouseover=clientscript_3082(event_com, -1, "Your selected favourite worlds")
-onmouseleave=clientscript_3086(event_com, -1)
+onmouseover=lobby_ui_tooltip(event_com, -1, "Your selected favourite worlds")
+onmouseleave=lobby_ui_tooltip_end(event_com, -1)
 
 // 906:190
 [login_favs_icon]
@@ -2400,8 +2400,8 @@ width=30
 height=35
 layer=login_favs
 graphic=favorite_world_icon2
-onmouseover=clientscript_3082(event_com, -1, "Your selected favourite worlds")
-onmouseleave=clientscript_3086(event_com, -1)
+onmouseover=lobby_ui_tooltip(event_com, -1, "Your selected favourite worlds")
+onmouseleave=lobby_ui_tooltip_end(event_com, -1)
 
 // 906:191
 [com_165]
@@ -2413,7 +2413,7 @@ height=31
 layer=login_favs
 graphic=graphic_4660
 colour=0xffffffff
-onmouseleave=clientscript_3086(event_com, -1)
+onmouseleave=lobby_ui_tooltip_end(event_com, -1)
 
 // 906:192
 [com_166]
@@ -2427,7 +2427,7 @@ graphic=graphic_4660
 colour=0xffffffff
 transmitop=10
 op10= 
-onmouseleave=clientscript_3086(event_com, -1)
+onmouseleave=lobby_ui_tooltip_end(event_com, -1)
 
 // 906:193
 [login_favs_text1]
@@ -4244,7 +4244,7 @@ transmitop=1
 op1=Logout
 onmouseover=lobbyscreen_button_highlight(event_com, "intro_close_button,1", null, null, null, null)
 onmouseleave=lobbyscreen_button_highlight(event_com, "intro_close_button,0", null, null, null, null)
-onop=clientscript_6206
+onop=evalid_close_interface
 
 // 906:346
 [com_346]
@@ -4374,7 +4374,7 @@ y=22
 width=250
 height=27
 layer=com_354
-onclick=clientscript_6194(1)
+onclick=evalid_focus(1)
 
 // 906:357
 [com_357]
@@ -4425,7 +4425,7 @@ layer=com_360
 textfont=verdana_11pt_regular
 textalignv=centre
 colour=0xebe0bc
-onclick=clientscript_6197(event_mousex, event_mousey, lobbyscreen:com_361, lobbyscreen:com_362)
+onclick=evalid_input_movecaret_click(event_mousex, event_mousey, lobbyscreen:com_361, lobbyscreen:com_362)
 
 // 906:362
 [com_362]
@@ -4446,7 +4446,7 @@ y=65
 width=250
 height=27
 layer=com_354
-onclick=clientscript_6194(2)
+onclick=evalid_focus(2)
 
 // 906:364
 [com_364]
@@ -4496,7 +4496,7 @@ layer=com_367
 textfont=verdana_11pt_regular
 textalignv=centre
 colour=0xebe0bc
-onclick=clientscript_6197(event_mousex, event_mousey, lobbyscreen:com_368, lobbyscreen:com_369)
+onclick=evalid_input_movecaret_click(event_mousex, event_mousey, lobbyscreen:com_368, lobbyscreen:com_369)
 
 // 906:369
 [com_369]
@@ -4570,7 +4570,7 @@ transmitop=1
 op1=Submit
 onmouseover=graphic_swapper(lobbyscreen:com_375, 10885)
 onmouseleave=graphic_swapper(lobbyscreen:com_375, 10884)
-onop=clientscript_6202
+onop=evalid_enter_email
 
 // 906:375
 [com_375]
@@ -4606,7 +4606,7 @@ transmitop=1
 op1=Skip
 onmouseover=graphic_swapper3(lobbyscreen:com_378, 10856, lobbyscreen:com_379, 10857, lobbyscreen:com_380, 10858)
 onmouseleave=graphic_swapper3(lobbyscreen:com_378, 10853, lobbyscreen:com_379, 10854, lobbyscreen:com_380, 10855)
-onop=clientscript_6193
+onop=evalid_skip
 
 // 906:378
 [com_378]
@@ -4738,7 +4738,7 @@ transmitop=1
 op1=Logout
 onmouseover=lobbyscreen_button_highlight(event_com, "intro_close_button,1", null, null, null, null)
 onmouseleave=lobbyscreen_button_highlight(event_com, "intro_close_button,0", null, null, null, null)
-onop=clientscript_6206
+onop=evalid_close_interface
 
 // 906:390
 [com_390]
@@ -4853,7 +4853,7 @@ transmitop=1
 op1=Back
 onmouseover=graphic_swapper3(lobbyscreen:com_399, 10856, lobbyscreen:com_400, 10857, lobbyscreen:com_401, 10858)
 onmouseleave=graphic_swapper3(lobbyscreen:com_399, 10853, lobbyscreen:com_400, 10854, lobbyscreen:com_401, 10855)
-onop=clientscript_6205
+onop=evalid_resend_email
 
 // 906:399
 [com_399]
@@ -4927,7 +4927,7 @@ transmitop=1
 op1=Skip
 onmouseover=graphic_swapper3(lobbyscreen:com_405, 10856, lobbyscreen:com_406, 10857, lobbyscreen:com_407, 10858)
 onmouseleave=graphic_swapper3(lobbyscreen:com_405, 10853, lobbyscreen:com_406, 10854, lobbyscreen:com_407, 10855)
-onop=clientscript_6193
+onop=evalid_skip
 
 // 906:405
 [com_405]
@@ -5059,7 +5059,7 @@ transmitop=1
 op1=Logout
 onmouseover=lobbyscreen_button_highlight(event_com, "intro_close_button,1", null, null, null, null)
 onmouseleave=lobbyscreen_button_highlight(event_com, "intro_close_button,0", null, null, null, null)
-onop=clientscript_6206
+onop=evalid_close_interface
 
 // 906:417
 [com_417]
@@ -5121,7 +5121,7 @@ xmode=abs_centre
 layer=com_409
 onmouseover=graphic_swapper(lobbyscreen:com_423, 10885)
 onmouseleave=graphic_swapper(lobbyscreen:com_423, 10884)
-onclick=clientscript_6207
+onclick=evalid_enter_game
 
 // 906:422
 [com_422]
@@ -5252,7 +5252,7 @@ y=5
 width=336
 height=170
 layer=com_432
-onload=clientscript_4003(event_com)
+onload=aif_gold_frame_2_build_on_layer(event_com)
 
 // 906:434
 [com_434]

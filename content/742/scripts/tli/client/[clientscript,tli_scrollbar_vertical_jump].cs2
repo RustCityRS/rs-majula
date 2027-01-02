@@ -1,0 +1,5 @@
+// 720
+[clientscript,tli_scrollbar_vertical_jump](component $component0, component $component1, int $int2)
+if (cc_find($component0, 3) = true) {
+    cc_dragpickup(0, calc(cc_getheight / 2));
+}

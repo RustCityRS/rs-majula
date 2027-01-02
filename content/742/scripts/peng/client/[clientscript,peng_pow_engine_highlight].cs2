@@ -1,0 +1,23 @@
+// 6602
+[clientscript,peng_pow_engine_highlight]
+if_sethide(interface_1327:com_45, false);
+switch_int (%varplayerbit_11817) {
+    case 0 :
+        if_sethide(interface_1327:com_45, true);
+    case 1 :
+        ~peng_pow_engine_set_highlight(interface_1327:com_27);
+    case 2 :
+        ~peng_pow_engine_set_highlight(interface_1327:com_8);
+    case 3 :
+        ~peng_pow_engine_set_highlight(interface_1327:com_9);
+    case 4 :
+        ~peng_pow_engine_set_highlight(interface_1327:com_10);
+    case 5 :
+        ~peng_pow_engine_set_highlight(interface_1327:com_13);
+    case 6 :
+        ~peng_pow_engine_set_highlight(interface_1327:com_11);
+    case 7 :
+        ~peng_pow_engine_set_highlight(interface_1327:com_12);
+    case 8 :
+        ~peng_pow_engine_set_highlight(interface_1327:com_24);
+}

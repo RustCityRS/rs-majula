@@ -10,7 +10,7 @@ if ($clanforumqfc0 ! null) {
     if_sethide(clan_noticeboard:qfc_button_disabled, false);
 }
 if (activeclansettings_find_listened = true) {
-    if (~clientscript_4616($int2, $int3) > 0 & $int4 > 0 & $int5 > 0 & $int6 > 0) {
+    if (~clan_events_date_time_compare($int2, $int3) > 0 & $int4 > 0 & $int5 > 0 & $int6 > 0) {
         if_sethide(clan_noticeboard:watch_layer, false);
     }
     ~clan_noticeboard_watch_tick_update(clan_noticeboard:watch_tick);

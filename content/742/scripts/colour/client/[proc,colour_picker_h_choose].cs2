@@ -1,0 +1,8 @@
+// 5161
+[proc,colour_picker_h_choose](component $component0, component $component1, component $component2, int $int3, int $int4)
+def_int $int5 = if_getheight($component1);
+def_colour $colour6 = calc(($int5 - $int4) * 64 / $int5);
+if_setcolour($component0, $colour6);
+%varplayerbit_9642 = calc($colour6 % 64);
+~colour_picker_set_line($int4);
+if_setcolour($component2, op879(%varplayer_2347));

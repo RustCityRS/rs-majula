@@ -6,7 +6,7 @@ if (map_members = true) {
     if_sethide(topstat_lore:com_2, false);
     if_sethide(topstat_lore:com_1, false);
     if_sethide(topstat_lore:select_leftclick_layer, false);
-    ~clientscript_817(animallore);
+    ~topstat_statusbar_skill(animallore);
     if_sethide(topstat_lore:topstat_text_lore, false);
     if_setcolour(topstat_lore:topstat_text_lore, ~topstat_set_text_colour_skill(animallore));
     if_settext(topstat_lore:topstat_text_lore, tostring(stat(animallore)));

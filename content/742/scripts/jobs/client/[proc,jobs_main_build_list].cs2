@@ -1,0 +1,9 @@
+// 6725
+[proc,jobs_main_build_list]
+if (%varplayer_2751 = 0) {
+    ~jobs_main_build_list_recommended;
+} else if (%varplayer_2751 = 63) {
+    ~jobs_main_build_list_challenges;
+} else {
+    ~jobs_main_build_list_skill;
+}

@@ -1,0 +1,6 @@
+// 3114
+[clientscript,lobby_worldswitcher_pingtimer](int $int0)
+if (clientclock > $int0) {
+    ~lobby_worldswitcher_drawlist;
+}
+return;

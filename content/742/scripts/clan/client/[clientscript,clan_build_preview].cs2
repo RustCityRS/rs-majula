@@ -1,5 +1,5 @@
 // 4385
 [clientscript,clan_build_preview]
-if_setonvartransmit(clan_motif_chooser:clan_flag, "clientscript_4390(clan_motif_chooser:flag_base){clan_custom_motif_base_varp, clan_custom_motif_colour1_varp, clan_custom_motif_colour2_varp, clan_custom_colour1_varp, clan_custom_colour2_varp}");
-~clientscript_4391(clan_motif_chooser:flag_base);
-~clientscript_4392(clan_motif_chooser:flag_base);
+if_setonvartransmit(clan_motif_chooser:clan_flag, "clan_motif_setflag_custom(clan_motif_chooser:flag_base){clan_custom_motif_base_varp, clan_custom_motif_colour1_varp, clan_custom_motif_colour2_varp, clan_custom_colour1_varp, clan_custom_colour2_varp}");
+~clan_motif_setflag_textures(clan_motif_chooser:flag_base);
+~clan_motif_setflag_colours(clan_motif_chooser:flag_base);

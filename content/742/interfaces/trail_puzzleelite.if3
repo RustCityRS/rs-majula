@@ -38,8 +38,8 @@ height=44
 layer=content_layer
 transmitop=10
 op10= 
-onmouseover=clientscript_3629(trail_puzzleelite:puzzle_complete_layer1, trail_puzzleelite:puzzle_hint_text, ^white)
-onmouseleave=clientscript_3630(trail_puzzleelite:puzzle_complete_layer1, trail_puzzleelite:puzzle_hint_text, 0xfad782)
+onmouseover=trail_show_hiddenrunes(trail_puzzleelite:puzzle_complete_layer1, trail_puzzleelite:puzzle_hint_text, ^white)
+onmouseleave=trail_hide_hiddenrunes(trail_puzzleelite:puzzle_complete_layer1, trail_puzzleelite:puzzle_hint_text, 0xfad782)
 
 // 998:3
 [puzzle_hint_scroll]

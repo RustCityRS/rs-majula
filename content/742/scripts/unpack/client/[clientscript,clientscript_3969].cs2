@@ -16,7 +16,7 @@ if (if_gethide(interface_1055:com_0_) = true) {
         $int0 = max(calc($int0 - 8), 0);
         if_settrans(interface_1055:com_3, $int0);
     } else {
-        $struct1 = ~clientscript_5795(%varclient_1425);
+        $struct1 = ~task_get_data(%varclient_1425);
         if ($struct1 ! null) {
             if_setfill(interface_1055:com_3, true);
             if_settrans(interface_1055:task_title_text, 0);
@@ -37,7 +37,7 @@ if (if_gethide(interface_1055:com_0_) = true) {
                 $graphic5 = struct_param($struct1, param_1271);
             }
             if_setgraphic(interface_1055:com_13, $graphic5);
-            if_setontimer(interface_1055:com_0, "clientscript_3970");
+            if_setontimer(interface_1055:com_0, "task_popup_main_ontimer");
             if_sethide(interface_1055:com_0_, false);
         } else {
             if_setontimer(interface_1055:com_2, null);

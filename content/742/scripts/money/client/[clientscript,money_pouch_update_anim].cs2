@@ -1,0 +1,37 @@
+// 5561
+[clientscript,money_pouch_update_anim](int $int0, int $int1)
+def_string $string0 = null;
+def_colour $colour2 = null;
+def_string $string1 = null;
+$string0, $colour2 = ~money_pouch_int_to_string($int0);
+if ($int1 = 0) {
+    $string1 = "-";
+    $colour2 = ^red;
+} else if ($int1 = 1) {
+    $string1 = "+";
+}
+if (if_gethide(toplevel_fullscreen:com_246) = false) {
+    if_settext(toplevel_fullscreen:com_255, append($string1, $string0));
+    if_setcolour(toplevel_fullscreen:com_255, $colour2);
+    if_sethide(toplevel_fullscreen:com_254, false);
+    if_setontimer(toplevel_fullscreen:com_254, "money_pouch_anim_move(clientclock)");
+}
+if (if_gethide(toplevel:com_200) = false) {
+    if_settext(toplevel:com_205, append($string1, $string0));
+    if_setcolour(toplevel:com_205, $colour2);
+    if_sethide(toplevel:com_204, false);
+    if_setontimer(toplevel:com_204, "money_pouch_anim_move(clientclock)");
+}
+if ($int1 = 0) {
+    if_sethide(toplevel_fullscreen:com_252, true);
+    if_sethide(toplevel_fullscreen:com_251, false);
+    if_setontimer(toplevel_fullscreen:com_249, "money_pouch_anim_glow(clientclock, toplevel_fullscreen:com_251)");
+    if_sethide(toplevel:com_36, false);
+    if_setontimer(toplevel:com_169_, "money_pouch_anim_glow(clientclock, toplevel:com_36)");
+} else if ($int1 = 1) {
+    if_sethide(toplevel_fullscreen:com_251, true);
+    if_sethide(toplevel_fullscreen:com_252, false);
+    if_setontimer(toplevel_fullscreen:com_249, "money_pouch_anim_glow(clientclock, toplevel_fullscreen:com_252)");
+    if_sethide(toplevel:com_35, false);
+    if_setontimer(toplevel:com_169_, "money_pouch_anim_glow(clientclock, toplevel:com_35)");
+}

@@ -1,0 +1,12 @@
+// 5992
+[proc,clan_stronghold_main_get_tab]()(int)
+if (~if_hasmainmodal_specific(interface_1259) = true) {
+    return(0);
+} else if (~if_hasmainmodal_specific(interface_1261) = true) {
+    return(1);
+} else if (~if_hasmainmodal_specific(interface_1258) = true) {
+    return(2);
+} else if (~if_hasmainmodal_specific(interface_1260) = true) {
+    return(3);
+}
+return(-1);

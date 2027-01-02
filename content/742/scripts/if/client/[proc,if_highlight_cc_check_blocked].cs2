@@ -1,0 +1,37 @@
+// 6377
+[proc,if_highlight_cc_check_blocked]()(boolean)
+def_component $component0 = cc_getlayer;
+def_component $component1 = null;
+while ($component0 ! null) {
+    if (~if_highlight_is_blocker($component0) = true) {
+        return(false);
+    }
+    $component1 = $component0;
+    $component0 = if_getlayer($component0);
+}
+if ($component1 = null) {
+    return(false);
+}
+if (~if_highlights_check_toplevel_blocked($component1) = true) {
+    return(true);
+}
+if (~if_highlight_blockers_active = false) {
+    return(false);
+}
+def_component $component2 = null;
+def_int $int3 = 0;
+while ($int3 < 8) {
+    $component0 = ~if_highlight_fetch_blocker($int3);
+    if ($component0 = null) {
+        return(false);
+    }
+    while ($component0 ! null) {
+        $component2 = $component0;
+        $component0 = if_getlayer($component0);
+    }
+    if ($component2 = $component1 | ~if_highlight_check_if_subinterface($component2) = $component1) {
+        return(true);
+    }
+    $int3 = calc($int3 + 1);
+}
+return(false);

@@ -26,7 +26,7 @@ switch_int ($int2) {
         $graphic3 = graphic_9874;
 }
 if_setgraphic($component1, $graphic3);
-def_struct $struct5 = ~clientscript_5936(%varplayerbit_10860);
+def_struct $struct5 = ~wof_spinner_root(%varplayerbit_10860);
 def_int $int6 = struct_param($struct5, param_2268);
 def_obj $obj7 = null;
 def_int $int8 = -1;
@@ -37,7 +37,7 @@ if (%varplayerbit_10861 > 0) {
     if_setgraphic(interface_1253:com_35, $graphic4);
     if_setobject(interface_1253:com_36, $obj7, $int8);
     if_setobject(interface_1253:com_210, $obj7, $int8);
-    if_settext(interface_1253:com_169, ~clientscript_5909($int6, %varplayerbit_10865, $obj7, $int8));
+    if_settext(interface_1253:com_169, ~wof_reward_string($int6, %varplayerbit_10865, $obj7, $int8));
 } else {
     if_setgraphic(interface_1253:com_209, null);
     if_setgraphic(interface_1253:com_35, null);

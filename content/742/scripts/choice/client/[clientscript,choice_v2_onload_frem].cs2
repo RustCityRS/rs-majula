@@ -1,0 +1,8 @@
+// 5581
+[clientscript,choice_v2_onload_frem]
+if_setsize(interface_1193:com_5, 250, 30, ^setsize_abs, ^setsize_abs);
+if_setontimer(interface_1193:com_11, "chatv2_choice_timer_frem(interface_1193:com_11, interface_1193:com_3)");
+if_setontimer(interface_1193:com_13, "chatv2_choice_timer_frem(interface_1193:com_13, interface_1193:com_23)");
+if_setontimer(interface_1193:com_14, "chatv2_choice_timer_frem(interface_1193:com_14, interface_1193:com_28)");
+if_setontimer(interface_1193:com_15, "chatv2_choice_timer_frem(interface_1193:com_15, interface_1193:com_33)");
+if_setonkey(interface_1193:com_4, "choice_v2_keypress_frem(event_keycode, event_keychar)");

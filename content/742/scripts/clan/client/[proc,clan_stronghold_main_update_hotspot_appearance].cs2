@@ -1,0 +1,66 @@
+// 4908
+[proc,clan_stronghold_main_update_hotspot_appearance](int $int0)
+def_int $int1 = -1;
+def_int $int2 = 0;
+def_int $int3 = 0;
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_int $int6 = ~clan_stronghold_name_hotspot_id_to_hotspot_category($int0);
+def_int $int7 = 0;
+def_int $int8 = 0;
+def_int $int9 = 0;
+def_int $int10 = 0;
+def_component $component11 = null;
+def_struct $struct12 = null;
+def_graphic $graphic13 = null;
+def_int $int14 = 1;
+if (op718 = 1) {
+    if (%varclient_1794 = 0) {
+        $struct12 = ~clan_citadel_get_coord_struct(%varclan_2598, %varclan_2580);
+    } else {
+        $struct12 = ~clan_citadel_get_coord_struct(%varclan_2074, %varclan_2580);
+    }
+    if ($struct12 = null) {
+        return;
+    }
+    if ($int6 = 6 | $int6 = 5) {
+        $int5 = ~clan_stronghold_main_hotspot_id_to_custom_id($int0);
+        $graphic13 = ~clan_custom_hotspot_graphic($int5);
+    } else {
+        $graphic13 = ~clan_stronghold_main_hotspot_id_to_filled_graphic($int0);
+    }
+    $int4 = ~clan_stronghold_main_hotspot_id_to_hotspot_type($int0);
+    $int7 = ~clan_stronghold_main_skill_hotspot_id_to_job_id($int0, 1);
+    $int8 = ~clan_stronghold_main_build_job_id_to_build_job_priority($int7);
+    if ($int8 > 0) {
+        $graphic13 = graphic_7432;
+    }
+    $int9 = ~clan_stronghold_main_skill_hotspot_id_to_job_id($int0, 3);
+    $int10 = ~clan_stronghold_main_build_job_id_to_build_job_priority($int9);
+    if (($int6 = 6 | $int6 = 6 | $int6 = 5) & (%varclan_2148 = $int5 | %varclan_2165 = $int5 | %varclan_2182 = $int5)) {
+        $graphic13 = graphic_7432;
+    }
+    if ($int10 > 0) {
+        $graphic13 = graphic_7432;
+    }
+    if ($int6 = 5) {
+        if (%varclan_2148 = $int5 | %varclan_2165 = $int5 | %varclan_2182 = $int5) {
+            if_setgraphic(~clan_stronghold_main_hotspot_id_to_pin_component($int0), graphic_7659);
+            if_setop(~clan_stronghold_main_hotspot_id_to_active_layer($int0), 2, ^string_empty);
+        } else if ($int4 > 0) {
+            if_setgraphic(~clan_stronghold_main_hotspot_id_to_pin_component($int0), graphic_7657);
+            if_setop(~clan_stronghold_main_hotspot_id_to_active_layer($int0), 2, "Reset hotspot to its default state");
+        } else {
+            if_setgraphic(~clan_stronghold_main_hotspot_id_to_pin_component($int0), graphic_7658);
+            if_setop(~clan_stronghold_main_hotspot_id_to_active_layer($int0), 2, ^string_empty);
+        }
+    }
+    $component11 = ~clan_stronghold_main_hotspot_id_to_active_layer($int0);
+    if ($component11 = null) {
+        return;
+    }
+    if (cc_find($component11, 0) = true) {
+        cc_setgraphic($graphic13);
+    } else {
+    }
+}

@@ -3,9 +3,9 @@
 type=layer
 width=190
 height=261
-onload=clientscript_4895
-onvartransmit=clientscript_5880{varplayer_2533}
-onvarctransmit=clientscript_5880{varclient_1800}
+onload=wof_side_onload
+onvartransmit=wof_spins_left_ontransmit{varplayer_2533}
+onvarctransmit=wof_spins_left_ontransmit{varclient_1800}
 
 // 1139:1
 [com_1]
@@ -14,8 +14,8 @@ y=-5
 height=130
 widthmode=minus
 layer=com_0
-onmouseover=clientscript_6493(interface_1139:com_3)
-onmouseleave=clientscript_6495(interface_1139:com_3)
+onmouseover=wof_side_fade_in(interface_1139:com_3)
+onmouseleave=wof_side_fade_out(interface_1139:com_3)
 
 // 1139:2
 [com_2]
@@ -26,7 +26,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_1
 graphic=graphic_11775
-onload=clientscript_6498(event_com)
+onload=wof_side_wof_graphic(event_com)
 
 // 1139:3
 [com_3]
@@ -96,8 +96,8 @@ y=112
 height=130
 widthmode=minus
 layer=com_0
-onmouseover=clientscript_6493(interface_1139:com_11)
-onmouseleave=clientscript_6495(interface_1139:com_11)
+onmouseover=wof_side_fade_in(interface_1139:com_11)
+onmouseleave=wof_side_fade_out(interface_1139:com_11)
 
 // 1139:9
 [com_9]
@@ -108,7 +108,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_8
 graphic=graphic_11774
-onload=clientscript_6497(event_com)
+onload=wof_side_imp_graphic(event_com)
 
 // 1139:10
 [com_10]
@@ -190,8 +190,8 @@ y=236
 height=26
 widthmode=minus
 layer=com_0
-onmouseover=clientscript_6493(interface_1139:com_18)
-onmouseleave=clientscript_6495(interface_1139:com_18)
+onmouseover=wof_side_fade_in(interface_1139:com_18)
+onmouseleave=wof_side_fade_out(interface_1139:com_18)
 
 // 1139:17
 [com_17]

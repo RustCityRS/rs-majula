@@ -69,7 +69,7 @@ def_int $int4 = 0;
 def_int $int5 = 0;
 def_obj $obj6 = null;
 def_obj $obj7 = null;
-$obj0, $int1, $obj2, $int3, $int4, $int5, $obj6, $obj7 = ~clientscript_6264;
+$obj0, $int1, $obj2, $int3, $int4, $int5, $obj6, $obj7 = ~fishcomp_calculate_fish_reward;
 if ($int4 = 0) {
     if_settext(interface_925:com_65, "(Insufficient tokens)");
 } else {
@@ -125,9 +125,9 @@ if (~fishcomp_reward_slot_available($int9, 7) = 1) {
     $int10 = calc($int10 + 1);
 }
 if ($int10 = 1) {
-    $string1 = "<$string1><tostring($int10)> stack of <tostring(~clientscript_6261($int9))> bait<br>";
+    $string1 = "<$string1><tostring($int10)> stack of <tostring(~fishcomp_reward_get_bait_slot_max($int9))> bait<br>";
 } else if ($int10 > 0) {
-    $string1 = "<$string1><tostring($int10)> stacks of <tostring(~clientscript_6261($int9))> bait<br>";
+    $string1 = "<$string1><tostring($int10)> stacks of <tostring(~fishcomp_reward_get_bait_slot_max($int9))> bait<br>";
 }
 def_int $int11 = 0;
 if (~fishcomp_reward_slot_available($int9, 8) = 1) {
@@ -146,9 +146,9 @@ if (~fishcomp_reward_slot_available($int9, 10) = 1) {
     $int12 = calc($int12 + 1);
 }
 if ($int12 = 1) {
-    $string1 = "<$string1><tostring($int12)> stack of <tostring(~clientscript_6262($int9))> raw fish<br>";
+    $string1 = "<$string1><tostring($int12)> stack of <tostring(~fishcomp_reward_get_fish_slot_max($int9))> raw fish<br>";
 } else if ($int12 > 0) {
-    $string1 = "<$string1><tostring($int12)> stacks of <tostring(~clientscript_6262($int9))> raw fish<br>";
+    $string1 = "<$string1><tostring($int12)> stacks of <tostring(~fishcomp_reward_get_fish_slot_max($int9))> raw fish<br>";
 }
 $string1 = "<$string1>The fishing outfit<br>";
 $int4 = enum(int, int, enum_5886, $int9);
@@ -159,7 +159,7 @@ if (%varplayerbit_11303 = 2) {
 if_settext(interface_925:com_25, "<tostring($int4)> tokens");
 def_int $int13 = enum(int, int, enum_5887, $int9);
 if_settext(interface_925:com_24, "Requires <tostring($int13)> medals");
-if (~clientscript_259(fishcomp_tackle_box_01) = 0 & ~clientscript_259(fishcomp_tackle_box_02) = 0 & ~clientscript_259(fishcomp_tackle_box_03) = 0 & ~clientscript_259(fishcomp_tackle_box_04) = 0 & ~clientscript_259(fishcomp_tackle_box_05) = 0 & %varplayerbit_7306 > 0) {
+if (~obj_gettotal(fishcomp_tackle_box_01) = 0 & ~obj_gettotal(fishcomp_tackle_box_02) = 0 & ~obj_gettotal(fishcomp_tackle_box_03) = 0 & ~obj_gettotal(fishcomp_tackle_box_04) = 0 & ~obj_gettotal(fishcomp_tackle_box_05) = 0 & %varplayerbit_7306 > 0) {
     if_sethide(interface_925:com_185, true);
 } else if (%varplayerbit_7295 < $int4 | %varplayerbit_7285 < $int13 | %varplayerbit_7306 = 5) {
     if_sethide(interface_925:com_185, false);

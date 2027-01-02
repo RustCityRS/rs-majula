@@ -61,7 +61,7 @@ height=15
 xmode=abs_right
 onload=aif_build_close_button_layer(event_com)
 onmouseleave=deltooltip(interface_823:com_15)
-onmouserepeat=clientscript_5332(event_com, interface_823:com_15, "Closing this interface will stop using the Prop Machine.", 20, 170)
+onmouserepeat=addtooltip_graphics(event_com, interface_823:com_15, "Closing this interface will stop using the Prop Machine.", 20, 170)
 
 // 823:7
 [com_7]
@@ -73,7 +73,7 @@ height=32
 widthmode=minus
 heightmode=minus
 ymode=abs_bottom
-onload=clientscript_5307
+onload=clan_theatre_prop_onload
 
 // 823:8
 [com_8]

@@ -1,0 +1,17 @@
+// 4918
+[clientscript,clan_stronghold_main_onvarclantransmit]
+if (op718 = 1) {
+    ~clan_stronghold_main_refresh;
+    ~clan_stronghold_main_update_map_graphics;
+    ~clan_stronghold_main_update_hotspot_positions;
+    ~clan_stronghold_main_update_hotspot_appearances;
+    ~clan_stronghold_main_update_teleport_buttons;
+    ~clan_stronghold_main_save_layout_button_update;
+    ~clientscript_4864;
+    ~clientscript_4994;
+    ~clan_stronghold_main_custom_tiercheck;
+    ~clan_stronghold_main_showhide_hotspots_by_map_mode;
+    ~clan_stronghold_main_show_building_details(%varplayerbit_9550);
+} else {
+    ~closemodals;
+}

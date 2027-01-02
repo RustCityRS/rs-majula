@@ -128,7 +128,7 @@ cc_deleteall($component17);
 ~loginscreen_brightness(graphics_options_advanced_client:brightness_dragzone, graphics_options_advanced_client:brightness_slider);
 if_setdraggable(graphics_options_advanced_client:brightness_slider, graphics_options_advanced_client:brightness_dragzone, -1);
 ~graphics_options_titlebox("Camera zoom", 1, $int14, $component16);
-~clientscript_6503(graphics_options_advanced_client:com_77, graphics_options_advanced_client:com_78);
+~loginscreen_zoom(graphics_options_advanced_client:com_77, graphics_options_advanced_client:com_78);
 if_setdraggable(graphics_options_advanced_client:com_78, graphics_options_advanced_client:com_77, -1);
 cc_create($component17, ^iftype_rectangle, if_getnextsubid($component17));
 cc_setsize(2, 1, ^setsize_minus, ^setsize_abs);

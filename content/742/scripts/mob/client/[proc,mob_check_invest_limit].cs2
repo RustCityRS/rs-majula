@@ -1,0 +1,7 @@
+// 2509
+[proc,mob_check_invest_limit](int $int0)(int)
+if (%mob_client_invest_scenario <= calc(~mob_get_invest_limit - $int0)) {
+    return(1);
+} else {
+    return(0);
+}

@@ -74,7 +74,7 @@ width=385
 height=55
 ymode=abs_centre
 layer=com_38
-onmouseleave=clientscript_5246
+onmouseleave=hlr4m_delete_tooltip
 onmouserepeat=addtooltip(event_com, interface_1128:com_77, "Volatile Tool<br>This will give an XP bonus when used. It will transform in to one of seven tools, but you have no control over which type it will become. After a certain number of uses it will decay.<br>Level 40 in the relevant skill is required.", 25, 275)
 
 // 1128:7
@@ -407,7 +407,7 @@ type=layer
 width=512
 height=334
 onload=clientscript_3439
-onvarctransmit=clientscript_5248{sc_client_remaining_points}
+onvarctransmit=hlr4m_update_sc_points{sc_client_remaining_points}
 
 // 1128:37
 [com_37]
@@ -502,9 +502,9 @@ height=28
 layer=com_78
 transmitop=1
 op1=Purchase
-onmouseover=clientscript_5243(0)
-onmouseleave=clientscript_5244(0)
-onrelease=clientscript_5247
+onmouseover=hlr4m_sc_highlight_reward(0)
+onmouseleave=hlr4m_sc_unhighlight_reward(0)
+onrelease=hlr4m_remove_selection
 
 // 1128:46
 [com_46]
@@ -1339,7 +1339,7 @@ width=385
 height=55
 ymode=abs_centre
 layer=com_105
-onmouseleave=clientscript_5246
+onmouseleave=hlr4m_delete_tooltip
 onmouserepeat=addtooltip(event_com, interface_1128:com_77, "Morphic Tool<br>This will give an XP bonus when used. It will transform in to one of seven tools, and you can choose which tool it will become. After a certain number of uses it will decay.<br>Level 40 in the relevant skill is required.", 25, 275)
 
 // 1128:122
@@ -1790,7 +1790,7 @@ width=385
 height=55
 ymode=abs_centre
 layer=com_143
-onmouseleave=clientscript_5246
+onmouseleave=hlr4m_delete_tooltip
 onmouserepeat=addtooltip(event_com, interface_1128:com_77, "Morphic Body Armour<br>This transforms between melee, ranged and magic armour when operated. Other morphic armour and weapons worn will change with it. After a certain number of uses it will decay.<br>Level 40 in the relevant skill is required.", 25, 275)
 
 // 1128:160
@@ -2228,7 +2228,7 @@ width=385
 height=55
 ymode=abs_centre
 layer=com_180
-onmouseleave=clientscript_5246
+onmouseleave=hlr4m_delete_tooltip
 onmouserepeat=addtooltip(event_com, interface_1128:com_77, "Morphic Leg Armour<br>This transforms between melee, ranged and magic armour when operated. Other morphic armour and weapons worn will change with it. After a certain number of uses it will decay.<br>Level 40 in the relevant skill is required.", 25, 275)
 
 // 1128:197
@@ -2666,7 +2666,7 @@ width=385
 height=55
 ymode=abs_centre
 layer=com_217
-onmouseleave=clientscript_5246
+onmouseleave=hlr4m_delete_tooltip
 onmouserepeat=addtooltip(event_com, interface_1128:com_77, "Morphic Head Armour<br>This transforms between melee, ranged and magic armour when operated. Other morphic armour and weapons worn will change with it. After a certain number of uses it will decay.<br>Level 40 in the relevant skill is required.", 25, 275)
 
 // 1128:234
@@ -3104,7 +3104,7 @@ width=385
 height=55
 ymode=abs_centre
 layer=com_254
-onmouseleave=clientscript_5246
+onmouseleave=hlr4m_delete_tooltip
 onmouserepeat=addtooltip(event_com, interface_1128:com_77, "Morphic Weapon<br>This transforms between melee, ranged and magic weaponry on demand. Morphic armour worn will change with it. After a certain number of uses it will decay.<br>Level 40 in the relevant skill is required.", 25, 275)
 
 // 1128:271
@@ -3542,7 +3542,7 @@ width=385
 height=55
 ymode=abs_centre
 layer=com_291
-onmouseleave=clientscript_5246
+onmouseleave=hlr4m_delete_tooltip
 onmouserepeat=addtooltip(event_com, interface_1128:com_77, "Morphic Shield<br>This transforms between melee, ranged and magic defence on demand. Morphic armour worn will not change with it. It will decay as it defends against attacks, with a chance to absorb twice as much damage as a normal shield.<br>Level 65 in Defence is required.", 25, 275)
 
 // 1128:308
@@ -3824,9 +3824,9 @@ layer=com_78
 transmitop=1
 op1=Recharge
 onload=aif_set_default_cursor(event_com)
-onmouseover=clientscript_5243(1)
-onmouseleave=clientscript_5244(1)
-onrelease=clientscript_5247
+onmouseover=hlr4m_sc_highlight_reward(1)
+onmouseleave=hlr4m_sc_unhighlight_reward(1)
+onrelease=hlr4m_remove_selection
 
 // 1128:331
 [com_331]

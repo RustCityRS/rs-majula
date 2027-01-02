@@ -81,8 +81,8 @@ if ($struct0 ! null) {
     $int6 = calc($int6 + 1);
     cc_setposition(calc($int2 - $int12), $int3, ^setpos_abs_left, ^setpos_abs_top);
     cc_setsize(calc($int12 * 3), $int4, ^setsize_abs, ^setsize_abs);
-    cc_setonmouseover("clientscript_5359($component14, event_comsubid, $struct0, true)");
-    cc_setonmouseleave("clientscript_5359($component14, event_comsubid, $struct0, false)");
+    cc_setonmouseover("loy_shop_tooltip($component14, event_comsubid, $struct0, true)");
+    cc_setonmouseleave("loy_shop_tooltip($component14, event_comsubid, $struct0, false)");
     cc_create($component14, ^iftype_graphic, $int6);
     $int6 = calc($int6 + 1);
     cc_setposition($int2, $int3, ^setpos_abs_left, ^setpos_abs_top);
@@ -140,8 +140,8 @@ if ($struct0 ! null) {
     cc_setsize(90, 23, ^setsize_abs, ^setsize_abs);
     if ($intbool30 = ^true & $int42 = 1) {
     } else {
-        cc_setonmouseover("clientscript_5336($component14, $int6, $graphic32)");
-        cc_setonmouseleave("clientscript_5336($component14, $int6, $graphic31)");
+        cc_setonmouseover("graphic_swapper_dynamic($component14, $int6, $graphic32)");
+        cc_setonmouseleave("graphic_swapper_dynamic($component14, $int6, $graphic31)");
     }
     $int6 = calc($int6 + 1);
     $int28 = 0;
@@ -256,7 +256,7 @@ if ($struct0 ! null) {
         $graphic36 = $graphic37;
         cc_setop(1, "Add to Favourites");
         if (%varplayerbit_9487 ! 8) {
-            cc_setonop("clientscript_5354($component27, $int33, $graphic36, $graphic37, $graphic39, $graphic38, $graphic40)");
+            cc_setonop("loy_fav_onop($component27, $int33, $graphic36, $graphic37, $graphic39, $graphic38, $graphic40)");
         }
     } else {
         $graphic34 = $graphic39;
@@ -264,13 +264,13 @@ if ($struct0 ! null) {
         $graphic36 = $graphic38;
         cc_setop(1, "Remove from Favourites");
         if (%varplayerbit_9487 ! 8) {
-            cc_setonop("clientscript_5354($component27, $int33, $graphic36, $graphic37, $graphic39, $graphic38, $graphic40)");
+            cc_setonop("loy_fav_onop($component27, $int33, $graphic36, $graphic37, $graphic39, $graphic38, $graphic40)");
         }
     }
     cc_setgraphic($graphic34);
     cc_setsize(21, 21, ^setsize_abs, ^setsize_abs);
-    cc_setonmouseover("clientscript_5343($component27, $int33, $graphic35)");
-    cc_setonmouseleave("clientscript_5343($component27, $int33, $graphic34)");
+    cc_setonmouseover("graphic_swapper_child($component27, $int33, $graphic35)");
+    cc_setonmouseleave("graphic_swapper_child($component27, $int33, $graphic34)");
     $int33 = calc($int33 + 1);
     cc_create($component14, ^iftype_graphic, $int6);
     $int6 = calc($int6 + 1);

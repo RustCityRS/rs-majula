@@ -1,0 +1,5 @@
+// 6485
+[clientscript,mtx_side_fade_out](component $component0, component $component1, component $component2)
+if_setontimer($component0, "mtx_side_fade_out_full($component0)");
+if_setontimer($component1, "mtx_side_fade_out_full($component1)");
+if_setontimer($component2, "mtx_side_fade_out_full($component2)");

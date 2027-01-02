@@ -1,0 +1,7 @@
+// 4711
+[clientscript,emotes2_dropdownbox_openclose](component $component0, component $component1, component $component2, component $component3, int $int4)
+if (if_gethide($component1) = true) {
+    ~emotes2_dropdownbox_open($component0, $component1, $component2, $component3, $int4);
+} else {
+    ~emotes2_dropdownbox_close($component0, $component1, $component2, $component3, $int4);
+}

@@ -48,8 +48,8 @@ layer=com_236
 type=layer
 width=1
 height=1
-onload=clientscript_5576
-onvartransmit=clientscript_5580{varplayer_2455}
+onload=rden2_setup_shop
+onvartransmit=rden2_update_text{varplayer_2455}
 
 // 1181:6
 [com_6]
@@ -760,7 +760,7 @@ op3=Buy-3
 op4=Buy-4
 op5=Buy-5
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5577(-1)
+onop=rden2_buybutton_check(-1)
 
 // 1181:69
 [com_69]
@@ -902,7 +902,7 @@ op3=Buy-3
 op4=Buy-4
 op5=Buy-5
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5577(-1)
+onop=rden2_buybutton_check(-1)
 
 // 1181:81
 [com_81]
@@ -1044,7 +1044,7 @@ op3=Buy-3
 op4=Buy-4
 op5=Buy-5
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5577(-1)
+onop=rden2_buybutton_check(-1)
 
 // 1181:93
 [com_93]
@@ -1186,7 +1186,7 @@ op3=Buy-3
 op4=Buy-4
 op5=Buy-5
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5577(-1)
+onop=rden2_buybutton_check(-1)
 
 // 1181:105
 [com_105]
@@ -1328,7 +1328,7 @@ op3=Buy-3
 op4=Buy-4
 op5=Buy-5
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5577(-1)
+onop=rden2_buybutton_check(-1)
 
 // 1181:117
 [com_117]
@@ -1471,7 +1471,7 @@ op3=Buy-3
 op4=Buy-4
 op5=Buy-5
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5577(-1)
+onop=rden2_buybutton_check(-1)
 
 // 1181:129
 [com_129]
@@ -1614,7 +1614,7 @@ op3=Buy-3
 op4=Buy-4
 op5=Buy-5
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5577(-1)
+onop=rden2_buybutton_check(-1)
 
 // 1181:141
 [com_141]
@@ -1757,7 +1757,7 @@ op3=Buy-3
 op4=Buy-4
 op5=Buy-5
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_5577(-1)
+onop=rden2_buybutton_check(-1)
 
 // 1181:153
 [com_153]
@@ -2042,7 +2042,7 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_13
-onload=clientscript_4758(event_com)
+onload=aif_window_1_no_title_background_layer_onload(event_com)
 
 // 1181:178
 [com_178]
@@ -2086,7 +2086,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=com_13
-onload=clientscript_4759(event_com)
+onload=aif_window_1_no_title_frame_layer_onload(event_com)
 
 // 1181:182
 [com_182]
@@ -2330,7 +2330,7 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=com_14
-onload=clientscript_4758(event_com)
+onload=aif_window_1_no_title_background_layer_onload(event_com)
 
 // 1181:203
 [com_203]
@@ -2483,7 +2483,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=com_14
-onload=clientscript_4759(event_com)
+onload=aif_window_1_no_title_frame_layer_onload(event_com)
 
 // 1181:216
 [com_216]

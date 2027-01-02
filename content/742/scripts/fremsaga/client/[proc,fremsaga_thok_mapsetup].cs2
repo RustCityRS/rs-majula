@@ -1,0 +1,12 @@
+// 4649
+[proc,fremsaga_thok_mapsetup]
+switch_int (%varplayerbit_9367) {
+    case default :
+        return;
+    case 1 :
+        ~fremsaga_thok_frozenmap;
+    case 2 :
+        ~fremsaga_thok_mainmap;
+    case 3 :
+        ~fremsaga_thok_furnishedmap;
+}

@@ -26,14 +26,14 @@ while ($int9 <= $int2) {
         }
         cc_setcolour(0xefb063);
         cc_settextshadow(true);
-        cc_setonmouseover("clientscript_4502($component6, $component7, event_comsubid)");
+        cc_setonmouseover("aif_move_highlight($component6, $component7, event_comsubid)");
         $int11 = calc($int11 + 1);
     }
     $int10 = calc($int10 + cc_getheight);
     $int9 = calc(1 + $int9);
 }
 if ($int1 = 1) {
-    ~clientscript_4508($component7, calc($int9 - 1));
+    ~dropdown_sort($component7, calc($int9 - 1));
 }
 $int3 = min($int11, $int3);
 $int3 = max($int3, 1);
@@ -71,10 +71,10 @@ if (calc(if_gety($component15) + $int13) > if_getheight(if_getlayer($component15
     if_setposition($component14, 0, 0, ^setpos_abs_left, ^setpos_abs_bottom);
 }
 if_sethide($component14, true);
-if_setonclick($component4, "clientscript_4505($component7, $component4, $component8)");
+if_setonclick($component4, "aif_dropdown_show_list($component7, $component4, $component8)");
 if_setsize($component6, 0, 15, ^setsize_minus, ^setsize_abs);
 if_sethide($component6, true);
 if_setscrollsize($component7, 0, calc($int10 + 5));
 cc_deleteall($component5);
 ~scrollbar_vertical($component5, $component7, "aif_scrollbar_dragger_2,3", "aif_scrollbar_dragger_2,0", "aif_scrollbar_dragger_2,1", "aif_scrollbar_dragger_2,2", "aif_scrollbar_arrow_2,1", "aif_scrollbar_arrow_2,0");
-~clientscript_4501($component4, $string0);
+~aif_dropdown_set_selected($component4, $string0);

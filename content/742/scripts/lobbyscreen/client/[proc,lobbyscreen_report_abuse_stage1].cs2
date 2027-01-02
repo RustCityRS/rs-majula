@@ -10,7 +10,7 @@ if (playermod = 1 | staffmodlevel > 0) {
     $int2 = 1;
 }
 if ($int1 = 1) {
-    ~clientscript_2920($string0, $int2, playermodlevel);
+    ~lobbyscreen_report_abuse_stage1_entername($string0, $int2, playermodlevel);
 } else {
     ~lobbyscreen_report_abuse_stage1_namelist(removetags($string0), $int2, playermodlevel);
 }

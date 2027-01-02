@@ -48,7 +48,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to this skill plot
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:5
 [com_5]
@@ -104,7 +104,7 @@ width=229
 height=250
 layer=com_20
 noclickthrough=yes
-onload=clientscript_3993(event_com)
+onload=aif_gold_frame_build_on_layer(event_com)
 
 // 1259:11
 [com_11]
@@ -331,7 +331,7 @@ width=42
 height=30
 layer=com_43
 noclickthrough=yes
-onload=clientscript_5990(event_com, 0)
+onload=clan_stronghold_main_build_main_tab_button_front(event_com, 0)
 onmouseleave=deltooltip(interface_1259:com_57)
 onmouserepeat=aif_tooltip(interface_1259:com_57, event_com, -1, "View map layout options and teleports.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
@@ -345,7 +345,7 @@ height=30
 layer=com_43
 hide=yes
 noclickthrough=yes
-onload=clientscript_5990(event_com, 1)
+onload=clan_stronghold_main_build_main_tab_button_front(event_com, 1)
 onmouseleave=deltooltip(interface_1259:com_57)
 onmouserepeat=aif_tooltip(interface_1259:com_57, event_com, -1, "View buildings.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
@@ -359,7 +359,7 @@ height=30
 layer=com_43
 hide=yes
 noclickthrough=yes
-onload=clientscript_5990(event_com, 2)
+onload=clan_stronghold_main_build_main_tab_button_front(event_com, 2)
 onmouseleave=deltooltip(interface_1259:com_57)
 onmouserepeat=aif_tooltip(interface_1259:com_57, event_com, -1, "View customisation builder.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
@@ -373,7 +373,7 @@ height=30
 layer=com_43
 hide=yes
 noclickthrough=yes
-onload=clientscript_5990(event_com, 3)
+onload=clan_stronghold_main_build_main_tab_button_front(event_com, 3)
 onmouseleave=deltooltip(interface_1259:com_57)
 onmouserepeat=aif_tooltip(interface_1259:com_57, event_com, -1, "View resources.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
@@ -386,9 +386,9 @@ height=28
 layer=com_41
 transmitop=1
 op1=Show buildings
-onload=clientscript_5989(event_com, 1)
+onload=clan_stronghold_main_build_main_tab_button_back(event_com, 1)
 onmouseleave=deltooltip(interface_1259:com_57)
-onop=clientscript_5988(0, 1)
+onop=clan_main_if_tab_switch(0, 1)
 onmouserepeat=aif_tooltip(interface_1259:com_57, event_com, -1, "View buildings.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
 // 1259:39
@@ -400,9 +400,9 @@ height=28
 layer=com_41
 transmitop=1
 op1=Show decor
-onload=clientscript_5989(event_com, 2)
+onload=clan_stronghold_main_build_main_tab_button_back(event_com, 2)
 onmouseleave=deltooltip(interface_1259:com_57)
-onop=clientscript_5988(0, 2)
+onop=clan_main_if_tab_switch(0, 2)
 onmouserepeat=aif_tooltip(interface_1259:com_57, event_com, -1, "View customisation builder.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
 // 1259:40
@@ -414,9 +414,9 @@ height=28
 layer=com_41
 transmitop=1
 op1=Show supplies
-onload=clientscript_5989(event_com, 3)
+onload=clan_stronghold_main_build_main_tab_button_back(event_com, 3)
 onmouseleave=deltooltip(interface_1259:com_57)
-onop=clientscript_5988(0, 3)
+onop=clan_main_if_tab_switch(0, 3)
 onmouserepeat=aif_tooltip(interface_1259:com_57, event_com, -1, "View resources.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
 // 1259:41
@@ -523,7 +523,7 @@ width=504
 height=307
 xmode=abs_centre
 ymode=abs_centre
-onload=clientscript_5968(event_com)
+onload=clan_stronghold_main_init(event_com)
 
 // 1259:52
 [com_52]
@@ -531,7 +531,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_51
-onload=clientscript_4758(event_com)
+onload=aif_window_1_no_title_background_layer_onload(event_com)
 
 // 1259:53
 [com_53]
@@ -554,7 +554,7 @@ height=8
 widthmode=minus
 heightmode=minus
 layer=com_51
-onload=clientscript_4759(event_com)
+onload=aif_window_1_no_title_frame_layer_onload(event_com)
 
 // 1259:55
 [com_55]
@@ -689,7 +689,7 @@ height=20
 widthmode=proportion
 ymode=abs_centre
 layer=com_11
-onload=clientscript_4412(event_com, struct_2433)
+onload=aif_build_small_button_layer(event_com, struct_2433)
 
 // 1259:67
 [com_67]
@@ -699,7 +699,7 @@ height=20
 widthmode=proportion
 ymode=abs_centre
 layer=com_11
-onload=clientscript_4412(event_com, struct_2434)
+onload=aif_build_small_button_layer(event_com, struct_2434)
 
 // 1259:68
 [com_68]
@@ -709,7 +709,7 @@ height=20
 widthmode=proportion
 ymode=abs_centre
 layer=com_11
-onload=clientscript_4412(event_com, struct_2435)
+onload=aif_build_small_button_layer(event_com, struct_2435)
 
 // 1259:69
 [com_69]
@@ -750,7 +750,7 @@ widthmode=proportion
 ymode=abs_centre
 layer=com_11
 noclickthrough=yes
-onload=clientscript_4412(event_com, struct_2822)
+onload=aif_build_small_button_layer(event_com, struct_2822)
 
 // 1259:72
 [com_72]
@@ -769,7 +769,7 @@ height=20
 widthmode=proportion
 ymode=abs_centre
 layer=com_12
-onload=clientscript_4412(event_com, struct_2433)
+onload=aif_build_small_button_layer(event_com, struct_2433)
 
 // 1259:74
 [com_74]
@@ -779,7 +779,7 @@ height=20
 widthmode=proportion
 ymode=abs_centre
 layer=com_12
-onload=clientscript_4412(event_com, struct_2434)
+onload=aif_build_small_button_layer(event_com, struct_2434)
 
 // 1259:75
 [com_75]
@@ -789,7 +789,7 @@ height=20
 widthmode=proportion
 ymode=abs_centre
 layer=com_12
-onload=clientscript_4412(event_com, struct_2435)
+onload=aif_build_small_button_layer(event_com, struct_2435)
 
 // 1259:76
 [com_76]
@@ -820,7 +820,7 @@ transmitop=1
 op1=Select
 opcursor0=cursor_use
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_4892
+onop=clan_stronghold_main_revert_map_onop
 
 // 1259:78
 [com_78]
@@ -831,7 +831,7 @@ widthmode=proportion
 ymode=abs_centre
 layer=com_12
 noclickthrough=yes
-onload=clientscript_4412(event_com, struct_2822)
+onload=aif_build_small_button_layer(event_com, struct_2822)
 
 // 1259:79
 [com_79]
@@ -883,7 +883,7 @@ layer=com_9
 transmitop=1
 op1=View next week
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_4911(event_com)
+onop=clan_stronghold_main_view_next_week(event_com)
 
 // 1259:85
 [com_85]
@@ -971,7 +971,7 @@ layer=com_29
 transmitop=1
 op1=View this week
 onload=aif_set_default_cursor(event_com)
-onop=clientscript_4912(event_com)
+onop=clan_stronghold_main_view_this_week(event_com)
 
 // 1259:94
 [com_94]
@@ -1060,7 +1060,7 @@ transmitop=1
 op1=Select night
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(interface_1259:com_57)
-onop=clientscript_4894
+onop=clan_stronghold_main_select_night_mode
 onmouserepeat=aif_tooltip(interface_1259:com_57, event_com, -1, "Select nighttime map.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
 // 1259:103
@@ -1115,7 +1115,7 @@ transmitop=1
 op1=Select day
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(interface_1259:com_57)
-onop=clientscript_4893
+onop=clan_stronghold_main_select_day_mode
 onmouserepeat=aif_tooltip(interface_1259:com_57, event_com, -1, "Select daytime map.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
 // 1259:109
@@ -1170,7 +1170,7 @@ transmitop=1
 op1=Choose map
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(interface_1259:com_57)
-onop=clientscript_4890(0)
+onop=clan_stronghold_main_select_map_onop(0)
 onmouserepeat=aif_tooltip(interface_1259:com_57, event_com, -1, "Select layout 1.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
 // 1259:115
@@ -1215,7 +1215,7 @@ transmitop=1
 op1=Choose map
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(interface_1259:com_57)
-onop=clientscript_4890(1)
+onop=clan_stronghold_main_select_map_onop(1)
 onmouserepeat=aif_tooltip(interface_1259:com_57, event_com, -1, "Select layout 2.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
 // 1259:120
@@ -1260,7 +1260,7 @@ transmitop=1
 op1=Choose map
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(interface_1259:com_57)
-onop=clientscript_4890(3)
+onop=clan_stronghold_main_select_map_onop(3)
 onmouserepeat=aif_tooltip(interface_1259:com_57, event_com, -1, "Select layout 4.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)
 
 // 1259:125
@@ -1305,7 +1305,7 @@ transmitop=1
 op1=Choose map
 onload=aif_set_default_cursor(event_com)
 onmouseleave=deltooltip(interface_1259:com_57)
-onop=clientscript_4890(2)
+onop=clan_stronghold_main_select_map_onop(2)
 onmouserepeat=aif_tooltip(interface_1259:com_57, event_com, -1, "Select layout 3.", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)
 
 // 1259:130
@@ -1518,7 +1518,7 @@ width=230
 height=250
 layer=com_150
 noclickthrough=yes
-onload=clientscript_3993(event_com)
+onload=aif_gold_frame_build_on_layer(event_com)
 
 // 1259:152
 [com_152]
@@ -1655,7 +1655,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to this skill plot
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:164
 [com_164]
@@ -1667,7 +1667,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to this skill plot
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:165
 [com_165]
@@ -1679,7 +1679,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to this skill plot
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:166
 [com_166]
@@ -1691,7 +1691,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to this skill plot
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:167
 [com_167]
@@ -1703,7 +1703,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to this skill plot
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:168
 [com_168]
@@ -1715,7 +1715,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to this skill plot
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:169
 [com_169]
@@ -1727,7 +1727,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to this skill plot
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:170
 [com_170]
@@ -1739,7 +1739,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to this skill plot
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:171
 [com_171]
@@ -1751,7 +1751,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to this skill plot
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:172
 [com_172]
@@ -1763,7 +1763,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to this skill plot
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:173
 [com_173]
@@ -1775,7 +1775,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to this skill plot
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:174
 [com_174]
@@ -1787,7 +1787,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to the keep
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:175
 [com_175]
@@ -1799,7 +1799,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to the portal
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:176
 [com_176]
@@ -1811,7 +1811,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to the welcome area
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:177
 [com_177]
@@ -1823,7 +1823,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to the town square
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:178
 [com_178]
@@ -1835,7 +1835,7 @@ height=24
 layer=com_5
 transmitop=1
 op1=Travel to the battlefield
-onload=clientscript_4910(event_com)
+onload=clan_stronghold_main_teleport_button_onload(event_com)
 
 // 1259:179
 [com_179]
@@ -1897,7 +1897,7 @@ textfont=verdana_11pt_regular
 textalignv=centre
 textshadow=yes
 colour=0xd4c7a6
-onvarctransmit=clientscript_4920{varclient_1559}
+onvarctransmit=clan_stronghold_main_refresh_countdown{varclient_1559}
 
 // 1259:184
 [com_184]
@@ -1967,7 +1967,7 @@ textfont=verdana_11pt_regular
 textalignv=centre
 textshadow=yes
 colour=0xd4c7a6
-onvarctransmit=clientscript_4920{varclient_1559}
+onvarctransmit=clan_stronghold_main_refresh_countdown{varclient_1559}
 
 // 1259:190
 [com_190]
@@ -1982,7 +1982,7 @@ text=Count:
 textalignv=centre
 textshadow=yes
 colour=0xd4c7a6
-onvarctransmit=clientscript_4920{varclient_1559}
+onvarctransmit=clan_stronghold_main_refresh_countdown{varclient_1559}
 
 // 1259:191
 [com_191]

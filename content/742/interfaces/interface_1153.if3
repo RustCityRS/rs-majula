@@ -50,8 +50,8 @@ width=55
 height=55
 layer=com_82
 graphic=graphic_7942
-onmouseover=clientscript_5384(event_com)
-onmouseleave=clientscript_5385(event_com)
+onmouseover=hooks3_mouseover(event_com)
+onmouseleave=hooks3_mouseoff(event_com)
 
 // 1153:6
 [com_6]
@@ -72,8 +72,8 @@ width=45
 height=45
 layer=com_24
 graphic=graphic_7936
-onmouseover=clientscript_5384(event_com)
-onmouseleave=clientscript_5385(event_com)
+onmouseover=hooks3_mouseover(event_com)
+onmouseleave=hooks3_mouseoff(event_com)
 
 // 1153:8
 [com_8]
@@ -221,7 +221,7 @@ layer=com_41
 transmitop=1
 op1=Air Rune
 onmouseleave=deltooltip(interface_1153:com_98)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_98, "Air Rune", 20, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_98, "Air Rune", 20, 200)
 
 // 1153:25
 [com_25]
@@ -234,7 +234,7 @@ layer=com_41
 transmitop=1
 op1=Mind Rune
 onmouseleave=deltooltip(interface_1153:com_98)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_98, "Mind Rune", 20, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_98, "Mind Rune", 20, 200)
 
 // 1153:26
 [com_26]
@@ -243,8 +243,8 @@ width=45
 height=45
 layer=com_25
 graphic=graphic_7936
-onmouseover=clientscript_5384(event_com)
-onmouseleave=clientscript_5385(event_com)
+onmouseover=hooks3_mouseover(event_com)
+onmouseleave=hooks3_mouseoff(event_com)
 
 // 1153:27
 [com_27]
@@ -257,7 +257,7 @@ layer=com_41
 transmitop=1
 op1=Water Rune
 onmouseleave=deltooltip(interface_1153:com_98)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_98, "Water Rune", 20, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_98, "Water Rune", 20, 200)
 
 // 1153:28
 [com_28]
@@ -266,8 +266,8 @@ width=45
 height=45
 layer=com_27
 graphic=graphic_7936
-onmouseover=clientscript_5384(event_com)
-onmouseleave=clientscript_5385(event_com)
+onmouseover=hooks3_mouseover(event_com)
+onmouseleave=hooks3_mouseoff(event_com)
 
 // 1153:29
 [com_29]
@@ -280,7 +280,7 @@ layer=com_41
 transmitop=1
 op1=Earth Rune
 onmouseleave=deltooltip(interface_1153:com_98)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_98, "Earth Rune", 20, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_98, "Earth Rune", 20, 200)
 
 // 1153:30
 [com_30]
@@ -289,8 +289,8 @@ width=45
 height=45
 layer=com_29
 graphic=graphic_7936
-onmouseover=clientscript_5384(event_com)
-onmouseleave=clientscript_5385(event_com)
+onmouseover=hooks3_mouseover(event_com)
+onmouseleave=hooks3_mouseoff(event_com)
 
 // 1153:31
 [com_31]
@@ -303,7 +303,7 @@ layer=com_41
 transmitop=1
 op1=Fire Rune
 onmouseleave=deltooltip(interface_1153:com_98)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_98, "Fire Rune", 20, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_98, "Fire Rune", 20, 200)
 
 // 1153:32
 [com_32]
@@ -312,8 +312,8 @@ width=45
 height=45
 layer=com_31
 graphic=graphic_7936
-onmouseover=clientscript_5384(event_com)
-onmouseleave=clientscript_5385(event_com)
+onmouseover=hooks3_mouseover(event_com)
+onmouseleave=hooks3_mouseoff(event_com)
 
 // 1153:33
 [com_33]
@@ -326,7 +326,7 @@ layer=com_41
 transmitop=1
 op1=Body Rune
 onmouseleave=deltooltip(interface_1153:com_98)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_98, "Body Rune", 20, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_98, "Body Rune", 20, 200)
 
 // 1153:34
 [com_34]
@@ -335,8 +335,8 @@ width=45
 height=45
 layer=com_33
 graphic=graphic_7936
-onmouseover=clientscript_5384(event_com)
-onmouseleave=clientscript_5385(event_com)
+onmouseover=hooks3_mouseover(event_com)
+onmouseleave=hooks3_mouseoff(event_com)
 
 // 1153:35
 [com_35]
@@ -423,7 +423,7 @@ width=125
 height=26
 layer=com_42
 onmouseleave=deltooltip(interface_1153:com_1)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_1, "Select this button, then an unlocked rune on the left to teleport to the appropriate runecrafting altar. Recharges daily.", 30, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_1, "Select this button, then an unlocked rune on the left to teleport to the appropriate runecrafting altar. Recharges daily.", 30, 200)
 
 // 1153:44
 [com_44]
@@ -443,7 +443,7 @@ width=125
 height=26
 layer=com_42
 onmouseleave=deltooltip(interface_1153:com_1)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_1, "Select this button to retrieve rune essence. Recharges daily.", 30, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_1, "Select this button to retrieve rune essence. Recharges daily.", 30, 200)
 
 // 1153:46
 [com_46]
@@ -463,7 +463,7 @@ width=125
 height=26
 layer=com_42
 onmouseleave=deltooltip(interface_1153:com_1)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_1, "Select this button, then an unlocked rune on the left to gather that variety of rune. Recharges daily.", 30, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_1, "Select this button, then an unlocked rune on the left to gather that variety of rune. Recharges daily.", 30, 200)
 
 // 1153:48
 [com_48]
@@ -795,7 +795,7 @@ layer=com_41
 transmitop=1
 op1=Cosmic Rune
 onmouseleave=deltooltip(interface_1153:com_98)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_98, "Cosmic Rune", 20, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_98, "Cosmic Rune", 20, 200)
 
 // 1153:81
 [com_81]
@@ -804,8 +804,8 @@ width=55
 height=55
 layer=com_80
 graphic=graphic_7942
-onmouseover=clientscript_5384(event_com)
-onmouseleave=clientscript_5385(event_com)
+onmouseover=hooks3_mouseover(event_com)
+onmouseleave=hooks3_mouseoff(event_com)
 
 // 1153:82
 [com_82]
@@ -818,7 +818,7 @@ layer=com_41
 transmitop=1
 op1=Chaos Rune
 onmouseleave=deltooltip(interface_1153:com_98)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_98, "Chaos Rune", 20, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_98, "Chaos Rune", 20, 200)
 
 // 1153:83
 [com_83]
@@ -831,7 +831,7 @@ layer=com_41
 transmitop=1
 op1=Astral Rune
 onmouseleave=deltooltip(interface_1153:com_98)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_98, "Astral Rune", 20, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_98, "Astral Rune", 20, 200)
 
 // 1153:84
 [com_84]
@@ -840,8 +840,8 @@ width=55
 height=55
 layer=com_83
 graphic=graphic_7942
-onmouseover=clientscript_5384(event_com)
-onmouseleave=clientscript_5385(event_com)
+onmouseover=hooks3_mouseover(event_com)
+onmouseleave=hooks3_mouseoff(event_com)
 
 // 1153:85
 [com_85]
@@ -854,7 +854,7 @@ layer=com_41
 transmitop=1
 op1=Nature Rune
 onmouseleave=deltooltip(interface_1153:com_98)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_98, "Nature Rune", 20, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_98, "Nature Rune", 20, 200)
 
 // 1153:86
 [com_86]
@@ -863,8 +863,8 @@ width=55
 height=55
 layer=com_85
 graphic=graphic_7942
-onmouseover=clientscript_5384(event_com)
-onmouseleave=clientscript_5385(event_com)
+onmouseover=hooks3_mouseover(event_com)
+onmouseleave=hooks3_mouseoff(event_com)
 
 // 1153:87
 [com_87]
@@ -877,7 +877,7 @@ layer=com_41
 transmitop=1
 op1=Law Rune
 onmouseleave=deltooltip(interface_1153:com_98)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_98, "Law Rune", 20, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_98, "Law Rune", 20, 200)
 
 // 1153:88
 [com_88]
@@ -886,8 +886,8 @@ width=55
 height=55
 layer=com_87
 graphic=graphic_7942
-onmouseover=clientscript_5384(event_com)
-onmouseleave=clientscript_5385(event_com)
+onmouseover=hooks3_mouseover(event_com)
+onmouseleave=hooks3_mouseoff(event_com)
 
 // 1153:89
 [com_89]
@@ -900,7 +900,7 @@ layer=com_41
 transmitop=1
 op1=Death Rune
 onmouseleave=deltooltip(interface_1153:com_98)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_98, "Death Rune", 20, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_98, "Death Rune", 20, 200)
 
 // 1153:90
 [com_90]
@@ -909,8 +909,8 @@ width=55
 height=55
 layer=com_89
 graphic=graphic_7942
-onmouseover=clientscript_5384(event_com)
-onmouseleave=clientscript_5385(event_com)
+onmouseover=hooks3_mouseover(event_com)
+onmouseleave=hooks3_mouseoff(event_com)
 
 // 1153:91
 [com_91]
@@ -923,7 +923,7 @@ layer=com_41
 transmitop=1
 op1=Blood Rune
 onmouseleave=deltooltip(interface_1153:com_98)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_98, "Blood Rune", 20, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_98, "Blood Rune", 20, 200)
 
 // 1153:92
 [com_92]
@@ -932,8 +932,8 @@ width=55
 height=55
 layer=com_91
 graphic=graphic_7942
-onmouseover=clientscript_5384(event_com)
-onmouseleave=clientscript_5385(event_com)
+onmouseover=hooks3_mouseover(event_com)
+onmouseleave=hooks3_mouseoff(event_com)
 
 // 1153:93
 [com_93]
@@ -946,7 +946,7 @@ layer=com_41
 transmitop=1
 op1=Soul Rune
 onmouseleave=deltooltip(interface_1153:com_98)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_98, "Soul Rune", 20, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_98, "Soul Rune", 20, 200)
 
 // 1153:94
 [com_94]
@@ -955,8 +955,8 @@ width=55
 height=55
 layer=com_93
 graphic=graphic_7942
-onmouseover=clientscript_5384(event_com)
-onmouseleave=clientscript_5385(event_com)
+onmouseover=hooks3_mouseover(event_com)
+onmouseleave=hooks3_mouseoff(event_com)
 
 // 1153:95
 [com_95]
@@ -969,7 +969,7 @@ layer=com_41
 transmitop=1
 op1=Omni
 onmouseleave=deltooltip(interface_1153:com_98)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_98, "Omni", 20, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_98, "Omni", 20, 200)
 
 // 1153:96
 [com_96]
@@ -982,7 +982,7 @@ layer=com_41
 transmitop=1
 op1=Elemental
 onmouseleave=deltooltip(interface_1153:com_98)
-onmouserepeat=clientscript_5332(event_com, interface_1153:com_98, "Elemental", 20, 200)
+onmouserepeat=addtooltip_graphics(event_com, interface_1153:com_98, "Elemental", 20, 200)
 
 // 1153:97
 [com_97]
@@ -1091,7 +1091,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_47
-onload=clientscript_5387(event_com, struct_2750)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2750)
 
 // 1153:108
 [com_108]
@@ -1101,7 +1101,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_47
-onload=clientscript_5387(event_com, struct_2751)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2751)
 
 // 1153:109
 [com_109]
@@ -1111,7 +1111,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_47
-onload=clientscript_5387(event_com, struct_2753)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2753)
 
 // 1153:110
 [com_110]
@@ -1121,7 +1121,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_47
-onload=clientscript_5387(event_com, struct_2752)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2752)
 
 // 1153:111
 [com_111]
@@ -1145,7 +1145,7 @@ layer=com_47
 noclickthrough=yes
 transmitop=1
 op1=Runes
-onload=clientscript_5387(event_com, struct_2754)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2754)
 
 // 1153:113
 [com_113]
@@ -1180,7 +1180,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_45
-onload=clientscript_5387(event_com, struct_2750)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2750)
 
 // 1153:116
 [com_116]
@@ -1190,7 +1190,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_45
-onload=clientscript_5387(event_com, struct_2751)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2751)
 
 // 1153:117
 [com_117]
@@ -1200,7 +1200,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_45
-onload=clientscript_5387(event_com, struct_2753)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2753)
 
 // 1153:118
 [com_118]
@@ -1210,7 +1210,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_45
-onload=clientscript_5387(event_com, struct_2752)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2752)
 
 // 1153:119
 [com_119]
@@ -1234,7 +1234,7 @@ layer=com_45
 noclickthrough=yes
 transmitop=1
 op1=Essence
-onload=clientscript_5387(event_com, struct_2754)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2754)
 
 // 1153:121
 [com_121]
@@ -1269,7 +1269,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_43
-onload=clientscript_5387(event_com, struct_2750)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2750)
 
 // 1153:124
 [com_124]
@@ -1279,7 +1279,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_43
-onload=clientscript_5387(event_com, struct_2751)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2751)
 
 // 1153:125
 [com_125]
@@ -1289,7 +1289,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_43
-onload=clientscript_5387(event_com, struct_2753)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2753)
 
 // 1153:126
 [com_126]
@@ -1299,7 +1299,7 @@ height=26
 widthmode=proportion
 ymode=abs_centre
 layer=com_43
-onload=clientscript_5387(event_com, struct_2752)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2752)
 
 // 1153:127
 [com_127]
@@ -1323,7 +1323,7 @@ layer=com_43
 noclickthrough=yes
 transmitop=1
 op1=Teleport
-onload=clientscript_5387(event_com, struct_2754)
+onload=aif_build_bluebronze_tab_layer(event_com, struct_2754)
 
 // 1153:129
 [com_129]

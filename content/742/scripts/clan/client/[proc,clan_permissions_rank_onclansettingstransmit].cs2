@@ -1,0 +1,6 @@
+// 5132
+[proc,clan_permissions_rank_onclansettingstransmit]
+if (~clan_permissions_rank_data_recieved = 1) {
+    ~clan_permissions_rank_loading_hide;
+    ~clan_permissions_rank_update;
+}

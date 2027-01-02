@@ -333,7 +333,7 @@ onload=playerdesign4_init(event_com)
 type=layer
 width=800
 height=600
-onload=clientscript_2724(playerdesign4:com_195, playerdesign4:com_199, playerdesign4:com_203, playerdesign4:com_207, playerdesign4:com_61, playerdesign4:com_111, playerdesign4:com_164, playerdesign4:com_169)
+onload=playerdesign4_text_setup(playerdesign4:com_195, playerdesign4:com_199, playerdesign4:com_203, playerdesign4:com_207, playerdesign4:com_61, playerdesign4:com_111, playerdesign4:com_164, playerdesign4:com_169)
 
 // 1028:32
 [com_32]
@@ -1998,8 +1998,8 @@ height=22
 layer=character_name_group
 hide=yes
 graphic="symbols_1,1"
-onmouseover=clientscript_3934(event_com)
-onmouseleave=clientscript_3935
+onmouseover=create_information_mouseover(event_com)
+onmouseleave=create_information_mouseleave
 
 // 1028:185
 [com_177]
