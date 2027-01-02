@@ -29,7 +29,7 @@ layer=skillcape_colour1
 colour=0xffffff
 fill=yes
 onmouseleave=deltooltip(skillcape_customise:com_204)
-onvartransmit=clientscript_4614(event_com){varplayer_2172}
+onvartransmit=skillcape_set_colour_swatch(event_com){varplayer_2172}
 onmouserepeat=aif_tooltip(skillcape_customise:com_204, event_com, -1, "Click here to edit this colour", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
 // 20:3
@@ -62,7 +62,7 @@ layer=skillcape_colour4
 colour=0xffffff
 fill=yes
 onmouseleave=deltooltip(skillcape_customise:com_204)
-onvartransmit=clientscript_4614(event_com){varplayer_2173}
+onvartransmit=skillcape_set_colour_swatch(event_com){varplayer_2173}
 onmouserepeat=aif_tooltip(skillcape_customise:com_204, event_com, -1, "Click here to edit this colour", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
 // 20:6
@@ -95,7 +95,7 @@ layer=skillcape_colour2
 colour=0xffffff
 fill=yes
 onmouseleave=deltooltip(skillcape_customise:com_204)
-onvartransmit=clientscript_4614(event_com){varplayer_2172}
+onvartransmit=skillcape_set_colour_swatch(event_com){varplayer_2172}
 onmouserepeat=aif_tooltip(skillcape_customise:com_204, event_com, -1, "Click here to edit this colour", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
 // 20:9
@@ -128,7 +128,7 @@ layer=skillcape_colour3
 colour=0xffffff
 fill=yes
 onmouseleave=deltooltip(skillcape_customise:com_204)
-onvartransmit=clientscript_4614(event_com){varplayer_2173}
+onvartransmit=skillcape_set_colour_swatch(event_com){varplayer_2173}
 onmouserepeat=aif_tooltip(skillcape_customise:com_204, event_com, -1, "Click here to edit this colour", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
 // 20:12
@@ -177,7 +177,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=clientscript_4615(event_com){varplayer_2172, varplayer_2173}
+onvartransmit=skillcape_set_colour_mini(event_com){varplayer_2172, varplayer_2173}
 
 // 20:16
 [picker_border_top1]
@@ -204,7 +204,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=clientscript_4615(event_com){varplayer_2172, varplayer_2173}
+onvartransmit=skillcape_set_colour_mini(event_com){varplayer_2172, varplayer_2173}
 
 // 20:18
 [picker_border_middle1]
@@ -231,7 +231,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=clientscript_4615(event_com){varplayer_2172, varplayer_2173}
+onvartransmit=skillcape_set_colour_mini(event_com){varplayer_2172, varplayer_2173}
 
 // 20:20
 [picker_border_bottom1]
@@ -459,7 +459,7 @@ ymode=abs_centre
 layer=colour_popout1
 onmouseover=clan_colour_popout_mouseover(skillcape_customise:popout_top1, "aif_browngrad_topbot,1", skillcape_customise:popout_middle1, "aif_browngrad_fill,1", skillcape_customise:popout_bottom1, "aif_browngrad_topbot,1")
 onmouseleave=clan_colour_popout_mouseover(skillcape_customise:popout_top1, "aif_browngrad_topbot,0", skillcape_customise:popout_middle1, "aif_browngrad_fill,0", skillcape_customise:popout_bottom1, "aif_browngrad_topbot,0")
-onclick=clientscript_4543(event_com, skillcape_customise:popout_arrow1, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 35, 0, 1)
+onclick=sliding_popout(event_com, skillcape_customise:popout_arrow1, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 35, 0, 1)
 
 // 20:41
 [popout_arrow1]
@@ -1727,7 +1727,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=clientscript_4615(event_com){varplayer_2172, varplayer_2173}
+onvartransmit=skillcape_set_colour_mini(event_com){varplayer_2172, varplayer_2173}
 
 // 20:156
 [picker_border_top2]
@@ -1754,7 +1754,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=clientscript_4615(event_com){varplayer_2172, varplayer_2173}
+onvartransmit=skillcape_set_colour_mini(event_com){varplayer_2172, varplayer_2173}
 
 // 20:158
 [picker_border_middle2]
@@ -1781,7 +1781,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=clientscript_4615(event_com){varplayer_2172, varplayer_2173}
+onvartransmit=skillcape_set_colour_mini(event_com){varplayer_2172, varplayer_2173}
 
 // 20:160
 [picker_border_bottom2]
@@ -1806,7 +1806,7 @@ ymode=abs_centre
 layer=colour_popout2
 onmouseover=clan_colour_popout_mouseover(skillcape_customise:popout_top2, "aif_browngrad_topbot,1", skillcape_customise:popout_middle2, "aif_browngrad_fill,1", skillcape_customise:popout_bottom2, "aif_browngrad_topbot,1")
 onmouseleave=clan_colour_popout_mouseover(skillcape_customise:popout_top2, "aif_browngrad_topbot,0", skillcape_customise:popout_middle2, "aif_browngrad_fill,0", skillcape_customise:popout_bottom2, "aif_browngrad_topbot,0")
-onclick=clientscript_4543(event_com, skillcape_customise:popout_arrow2, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 35, 0, 1)
+onclick=sliding_popout(event_com, skillcape_customise:popout_arrow2, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 35, 0, 1)
 
 // 20:162
 [popout_top2]
@@ -1891,7 +1891,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=clientscript_4615(event_com){varplayer_2172, varplayer_2173}
+onvartransmit=skillcape_set_colour_mini(event_com){varplayer_2172, varplayer_2173}
 
 // 20:170
 [picker_border_top3]
@@ -1918,7 +1918,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=clientscript_4615(event_com){varplayer_2172, varplayer_2173}
+onvartransmit=skillcape_set_colour_mini(event_com){varplayer_2172, varplayer_2173}
 
 // 20:172
 [picker_border_middle3]
@@ -1945,7 +1945,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=clientscript_4615(event_com){varplayer_2172, varplayer_2173}
+onvartransmit=skillcape_set_colour_mini(event_com){varplayer_2172, varplayer_2173}
 
 // 20:174
 [picker_border_bottom3]
@@ -1970,7 +1970,7 @@ ymode=abs_centre
 layer=colour_popout3
 onmouseover=clan_colour_popout_mouseover(skillcape_customise:popout_top3, "aif_browngrad_topbot,1", skillcape_customise:popout_middle3, "aif_browngrad_fill,1", skillcape_customise:popout_bottom3, "aif_browngrad_topbot,1")
 onmouseleave=clan_colour_popout_mouseover(skillcape_customise:popout_top3, "aif_browngrad_topbot,0", skillcape_customise:popout_middle3, "aif_browngrad_fill,0", skillcape_customise:popout_bottom3, "aif_browngrad_topbot,0")
-onclick=clientscript_4543(event_com, skillcape_customise:popout_arrow3, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 35, 0, 1)
+onclick=sliding_popout(event_com, skillcape_customise:popout_arrow3, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 35, 0, 1)
 
 // 20:176
 [popout_top3]
@@ -2055,7 +2055,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=clientscript_4615(event_com){varplayer_2172, varplayer_2173}
+onvartransmit=skillcape_set_colour_mini(event_com){varplayer_2172, varplayer_2173}
 
 // 20:184
 [picker_border_top4]
@@ -2082,7 +2082,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=clientscript_4615(event_com){varplayer_2172, varplayer_2173}
+onvartransmit=skillcape_set_colour_mini(event_com){varplayer_2172, varplayer_2173}
 
 // 20:186
 [picker_border_middle4]
@@ -2109,7 +2109,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=clientscript_4615(event_com){varplayer_2172, varplayer_2173}
+onvartransmit=skillcape_set_colour_mini(event_com){varplayer_2172, varplayer_2173}
 
 // 20:188
 [picker_border_bottom4]
@@ -2134,7 +2134,7 @@ ymode=abs_centre
 layer=colour_popout4
 onmouseleave=clan_colour_popout_mouseover(skillcape_customise:popout_top4, "aif_browngrad_topbot,1", skillcape_customise:popout_middle4, "aif_browngrad_fill,1", skillcape_customise:popout_bottom4, "aif_browngrad_topbot,1")
 onmouserepeat=clan_colour_popout_mouseover(skillcape_customise:popout_top4, "aif_browngrad_topbot,0", skillcape_customise:popout_middle4, "aif_browngrad_fill,0", skillcape_customise:popout_bottom4, "aif_browngrad_topbot,0")
-onclick=clientscript_4543(event_com, skillcape_customise:popout_arrow4, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 35, 0, 1)
+onclick=sliding_popout(event_com, skillcape_customise:popout_arrow4, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 35, 0, 1)
 
 // 20:190
 [popout_top4]

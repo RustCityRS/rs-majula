@@ -1,12 +1,12 @@
 // 1466
 [proc,bank_v2_get_size]()(int)
 if (playermember = true) {
-    if (~clientscript_3287 = true) {
+    if (~bank_v2_email_registered = true) {
         return(516);
     } else {
         return(calc(516 - 10));
     }
-} else if (~clientscript_3287 = true) {
+} else if (~bank_v2_email_registered = true) {
     return(calc(516 - 439 + 1));
 } else {
     return(calc(516 - 439 + 1 - 10));

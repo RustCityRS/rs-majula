@@ -51,7 +51,7 @@ if (%clanwars_transmit_battlecommenced = true) {
     if (%clanwars_rules_timelimit > 0) {
         if_settext($component15, "Time remaining:");
         if (%clanwars_transmit_time > 60) {
-            ~clientscript_1791($component16);
+            ~clanwars_overlay_status_displayhours($component16);
         } else if (%clanwars_transmit_time > 1) {
             if_settext($component16, "<tostring(%clanwars_transmit_time)> minutes");
         } else if (%clanwars_transmit_time = 1) {
@@ -70,7 +70,7 @@ if (%clanwars_transmit_battlecommenced = true) {
     if_settext($component15, "Countdown to battle:");
     if (%clanwars_countdown_timer ! %clanwars_transmit_time) {
         %clanwars_countdown_timer = %clanwars_transmit_time;
-        ~clientscript_1790($component16);
+        ~clanwars_overlay_status_displaysecs($component16);
         if_setontimer($component16, "clanwars_overlay_status_timecounter($component16, clientclock, %clanwars_transmit_time)");
     }
     if_sethide($component15, false);
@@ -96,7 +96,7 @@ def_int $int23 = calc($int20 + 10 + $int21);
 if ($int19 = 0) {
     if_setsize($component0, calc($int23 + 8), calc($int22 + 8), ^setsize_abs, ^setsize_abs);
     if_setsize($component1, if_getwidth($component0), if_getheight($component0), ^setsize_abs, ^setsize_abs);
-    ~clientscript_1788($int20, $component3, $component4, $component5, $component6, $component7, $component8, $int21, $component9, $component10, $component11, $component12, $component13, $component14, $int23);
+    ~clanwars_overlay_status_detailpositions($int20, $component3, $component4, $component5, $component6, $component7, $component8, $int21, $component9, $component10, $component11, $component12, $component13, $component14, $int23);
     if_setposition($component2, calc(4 + $int20 + 5), 4, ^setpos_abs_left, ^setpos_abs_top);
     if_setsize($component2, 0, $int22, ^setsize_abs, ^setsize_abs);
     ~clanwars_setup_createbox($component0, 0, 0, 0);
@@ -108,7 +108,7 @@ $int23 = max(parawidth(if_gettext($component15), 512, p11_full), $int23);
 $int23 = max(parawidth(if_gettext($component16), 512, p11_full), $int23);
 if_setsize($component0, calc($int23 + 8), calc($int22 + 8), ^setsize_abs, ^setsize_abs);
 if_setsize($component1, if_getwidth($component0), if_getheight($component0), ^setsize_abs, ^setsize_abs);
-~clientscript_1788($int20, $component3, $component4, $component5, $component6, $component7, $component8, $int21, $component9, $component10, $component11, $component12, $component13, $component14, $int23);
+~clanwars_overlay_status_detailpositions($int20, $component3, $component4, $component5, $component6, $component7, $component8, $int21, $component9, $component10, $component11, $component12, $component13, $component14, $int23);
 if_setposition($component2, calc(4 + $int20 + ($int23 - ($int20 + $int21)) / 2), 4, ^setpos_abs_left, ^setpos_abs_top);
 if_setsize($component2, 0, $int24, ^setsize_abs, ^setsize_abs);
 if_setsize($component15, $int23, if_getheight($component15), ^setsize_abs, ^setsize_abs);

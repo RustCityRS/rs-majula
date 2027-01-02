@@ -2,7 +2,7 @@
 [proc,inventory_setophelds](obj $obj0)
 switch_obj ($obj0) {
     case mourning_teleport_crystal_4, mourning_teleport_crystal_3, mourning_teleport_crystal_2, mourning_teleport_crystal_1 :
-        ~clientscript_2411($obj0);
+        ~inventory_setophelds_mourningteleports($obj0);
         return;
     case atlum_ring_med, atlum_ring_elite, atlum_ring_hard :
         ~clientscript_2431($obj0);

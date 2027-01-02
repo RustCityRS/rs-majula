@@ -16,7 +16,7 @@ if (activeclanchannel_find_affined = true) {
     if (if_find(clan_chat:clan_list_button_popout_layer) = true) {
         cc_setsize(1, 19, ^setsize_abs, ^setsize_abs);
         cc_setposition(0, $int2, ^setpos_abs_right, ^setpos_abs_top);
-        cc_setontimer("clientscript_4629(1)");
+        cc_setontimer("clan_chat_popout_showhide(1)");
         if_sethide(clan_chat:selected_highlight_layer, false);
         if_setposition(clan_chat:selected_highlight_layer, 0, $int2, ^setpos_abs_right, ^setpos_abs_top);
     }

@@ -155,7 +155,7 @@ if_setevents(bank_v2_side:inventory_layer, 0, 27, calc(^if_op1 + ^if_op2 + ^if_o
 // unset, the title shows a search for 'null': clientscript 1479's "Bank of
 // RuneScape (search: '...')").
 ~bank_spaces_used;
-runclientscript("clientscript_1465()");
+runclientscript("bank_v2_usedslots_update()");
 %varclient_190 = true;
 
 [label,closebank]

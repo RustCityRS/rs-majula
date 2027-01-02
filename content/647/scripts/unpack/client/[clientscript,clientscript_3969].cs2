@@ -36,7 +36,7 @@ if (if_gethide(interface_1055:task_info_layer) = true) {
                 $graphic5 = struct_param($struct1, param_1271);
             }
             if_setgraphic(interface_1055:task_icon, $graphic5);
-            if_setontimer(interface_1055:com_0, "clientscript_3970");
+            if_setontimer(interface_1055:com_0, "task_popup_main_ontimer");
             if_sethide(interface_1055:task_info_layer, false);
         } else {
             if_setontimer(interface_1055:com_12, null);

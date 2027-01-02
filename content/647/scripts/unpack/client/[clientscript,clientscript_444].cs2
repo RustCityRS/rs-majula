@@ -97,14 +97,14 @@ while ($int3 < inv_size(inv_583)) {
 }
 if (string_length($string0) > 0) {
     if_settext(conq_confirm:stake_text, $string0);
-    ~clientscript_447(conq_confirm:stake_scrollbar_layer, conq_confirm:minigamefools, conq_confirm:stake_text);
+    ~conq_set_stake_scrollbar(conq_confirm:stake_scrollbar_layer, conq_confirm:minigamefools, conq_confirm:stake_text);
     if_sethide(conq_confirm:com_12, true);
 } else {
     if_sethide(conq_confirm:com_12, false);
 }
 if (string_length($string1) > 0) {
     if_settext(conq_confirm:opponent_text, $string1);
-    ~clientscript_447(conq_confirm:opponent_scrollbar_layer, conq_confirm:opponent_text_layer, conq_confirm:opponent_text);
+    ~conq_set_stake_scrollbar(conq_confirm:opponent_scrollbar_layer, conq_confirm:opponent_text_layer, conq_confirm:opponent_text);
     if_sethide(conq_confirm:com_19, true);
 } else {
     if_sethide(conq_confirm:com_19, false);

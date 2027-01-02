@@ -21,8 +21,8 @@ if (gender = 1) {
     %player_kit_hair_client = ~int_to_bool(%varplayerbit_6084);
     if_setgraphic(player_kit_hair:hair_tab, "player_kit_fancy,4");
     if_setgraphic(player_kit_hair:beard_tab, "player_kit_fancy_off,3");
-    if_setonop(player_kit_hair:hair_tab, "clientscript_2830(event_op, false)");
-    if_setonop(player_kit_hair:beard_tab, "clientscript_2830(event_op, true)");
+    if_setonop(player_kit_hair:hair_tab, "player_kit_hair_tabbutton(event_op, false)");
+    if_setonop(player_kit_hair:beard_tab, "player_kit_hair_tabbutton(event_op, true)");
     if_setonmouserepeat(player_kit_hair:hair_tab, "clientscript_1160(event_com, -1, player_kit_hair:tooltip, $string0, 25, 512)");
     if_setonmouseleave(player_kit_hair:hair_tab, "deltooltip(player_kit_hair:tooltip)");
     $string0 = "Choose your facial hair";

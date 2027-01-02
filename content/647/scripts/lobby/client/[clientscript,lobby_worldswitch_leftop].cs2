@@ -1,0 +1,6 @@
+// 3128
+[clientscript,lobby_worldswitch_leftop](int $int0, int $int1, int $int2)
+if ($int0 = 1) {
+    ~lobby_worldswitch_alterfavourites($int2);
+}
+return;

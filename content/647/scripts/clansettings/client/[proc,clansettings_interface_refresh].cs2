@@ -3,23 +3,23 @@
 def_int $int0 = 0;
 def_int $int1 = 0;
 if (activeclansettings_find_affined = true) {
-    ~clientscript_4501(clansettings:com_128, enum(int, string, enum_3725, calc(activeclansettings_getranktalk + 1)));
-    ~clientscript_4501(clansettings:com_142, enum(int, string, enum_3716, activeclansettings_getrankkick));
+    ~aif_dropdown_set_selected(clansettings:com_128, enum(int, string, enum_3725, calc(activeclansettings_getranktalk + 1)));
+    ~aif_dropdown_set_selected(clansettings:com_142, enum(int, string, enum_3716, activeclansettings_getrankkick));
     if (activeclansettings_getallowunaffined = true) {
         $int1 = 1;
     } else if (activeclansettings_getallowunaffined = false) {
         $int1 = 0;
     }
-    ~clientscript_4501(clansettings:com_156, enum(int, string, enum_3718, $int1));
+    ~aif_dropdown_set_selected(clansettings:com_156, enum(int, string, enum_3718, $int1));
     $int0 = %clan_time_offset_varclan;
     $int0 = calc($int0 / 10 + 72);
-    ~clientscript_4501(clansettings:com_220, enum(int, string, enum_3711, $int0));
-    ~clientscript_4501(clansettings:com_368, enum(int, string, enum_3797, %clansettings_clanmate_filter_rank_plus_1));
+    ~aif_dropdown_set_selected(clansettings:com_220, enum(int, string, enum_3711, $int0));
+    ~aif_dropdown_set_selected(clansettings:com_368, enum(int, string, enum_3797, %clansettings_clanmate_filter_rank_plus_1));
     ~clan_general_qfc_apply(clansettings:qfc_text);
     if (%clan_homeworld_varclan = 0) {
-        ~clientscript_4501(clansettings:com_275, "Not set");
+        ~aif_dropdown_set_selected(clansettings:com_275, "Not set");
     } else {
-        ~clientscript_4501(clansettings:com_275, enum(int, string, enum_3700, %clan_homeworld_varclan));
+        ~aif_dropdown_set_selected(clansettings:com_275, enum(int, string, enum_3700, %clan_homeworld_varclan));
     }
     if (%clan_events_time_varclan = 1) {
         if (~clientscript_4292 = 1) {

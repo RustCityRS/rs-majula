@@ -1,0 +1,7 @@
+// 3044
+[clientscript,lobbyscreen_pane_friendslist_pmfilter_redraw](component $component0)
+if (chat_getfilter_private = null) {
+    return;
+}
+if_setontimer($component0, null);
+~lobbyscreen_pane_friendslist_pmfilter_redraw;

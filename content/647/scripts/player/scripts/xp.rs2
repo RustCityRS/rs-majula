@@ -44,7 +44,7 @@ def_int $total = calc($xp * $mult / 1000);
 %doublexp_runningtotal = calc(%doublexp_runningtotal + $total - $xp);
 stat_advance($stat, $total);
 // ClientScript 723 calls proc 776 to refresh the bonus XP tooltip.
-runclientscript("clientscript_723()");
+runclientscript("doublexp_updateinterface()");
 
 // Summoning pouch xp: a Bonus XP event gives it 1.1x whatever the event's multiplier.
 // 2011's: cache 786: clientscript 338 returns 1100 for stat 23 (Summoning) at any time; the
@@ -78,7 +78,7 @@ if (%doublexp_setupflag = 1) {
     // Refresh the open bonus popup each game-minute so Elapsed + Multiplier tick
     // live (the multiplier decays every 30 min; without this the popup is stale
     // until reopened). Same rebuild as the orb toggle (cs2 776).
-    runclientscript("clientscript_723()");
+    runclientscript("doublexp_updateinterface()");
 }
 
 // Orb "Reset XP Total" (op8 on the XP orb), one per gameframe. op1 "Toggle XP Total"

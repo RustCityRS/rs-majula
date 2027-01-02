@@ -6,7 +6,7 @@ switch_int ($key0) {
             worldmap_jumptodisplaycoord($coord3);
         }
         %worldmap_findtext = ^string_empty;
-        ~clientscript_308($component2);
+        ~worldmap_resetsearchbox($component2);
         return;
     case ^key_left :
         ~worldmap_arrowkey(-1, 0);
@@ -34,7 +34,7 @@ if (paraheight($string0, if_getwidth($component2), p11_full) > 1) {
 %worldmap_findtext = lowercase($string0);
 def_int $int4 = string_length(%worldmap_findtext);
 if ($int4 <= 0) {
-    ~clientscript_308($component2);
+    ~worldmap_resetsearchbox($component2);
     return;
 }
 def_mapelement $mapelement5 = null;

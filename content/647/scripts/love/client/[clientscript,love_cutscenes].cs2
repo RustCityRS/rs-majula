@@ -9,18 +9,18 @@ if (%tutorial3_cutscene_tracker <= 0) {
 if (%tutorial3_cutscene_tracker <= 10) {
     if_sethide($component1, true);
     if_sethide($component4, true);
-    ~clientscript_3470($component0, ~coord_0_0(coord));
+    ~love_houseintro($component0, ~coord_0_0(coord));
     return;
 }
 if (%tutorial3_cutscene_tracker <= 20) {
     if_sethide($component1, true);
     if_sethide($component4, true);
-    ~clientscript_3465($component0, ~coord_0_0(coord));
+    ~love_dungeonintro($component0, ~coord_0_0(coord));
     return;
 }
 if (%tutorial3_cutscene_tracker <= 30) {
     if_sethide($component4, true);
-    ~clientscript_3462($component0, $component1, $component2, $component3);
+    ~love_dungeondummy($component0, $component1, $component2, $component3);
     return;
 }
 if (%tutorial3_cutscene_tracker <= 40) {

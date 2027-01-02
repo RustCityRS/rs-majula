@@ -56,8 +56,8 @@ textfont=b12_full
 text=0
 textshadow=yes
 colour=0x910000
-onload=clientscript_1757(brew_overlay:hopper_fire_model, brew_overlay:hopper_amount)
-onvarctransmit=clientscript_1757(brew_overlay:hopper_fire_model, brew_overlay:hopper_amount){brew_varc_hopper_fire}
+onload=brew_hopperfires(brew_overlay:hopper_fire_model, brew_overlay:hopper_amount)
+onvarctransmit=brew_hopperfires(brew_overlay:hopper_fire_model, brew_overlay:hopper_amount){brew_varc_hopper_fire}
 
 // 415:5
 [pipe_amount]
@@ -71,8 +71,8 @@ textfont=b12_full
 text=0
 textshadow=yes
 colour=0x910000
-onload=clientscript_1758(brew_overlay:pipe_fire_model, brew_overlay:pipe_amount)
-onvarctransmit=clientscript_1758(brew_overlay:pipe_fire_model, brew_overlay:pipe_amount){brew_varc_pipe_fire}
+onload=brew_pipefires(brew_overlay:pipe_fire_model, brew_overlay:pipe_amount)
+onvarctransmit=brew_pipefires(brew_overlay:pipe_fire_model, brew_overlay:pipe_amount){brew_varc_pipe_fire}
 
 // 415:6
 [bridge_amount]
@@ -86,8 +86,8 @@ textfont=b12_full
 text=0
 textshadow=yes
 colour=0x910000
-onload=clientscript_1759(brew_overlay:bridge_fire_model, brew_overlay:bridge_amount)
-onvarctransmit=clientscript_1759(brew_overlay:bridge_fire_model, brew_overlay:bridge_amount){brew_varc_bridge_fire}
+onload=brew_bridgefires(brew_overlay:bridge_fire_model, brew_overlay:bridge_amount)
+onvarctransmit=brew_bridgefires(brew_overlay:bridge_fire_model, brew_overlay:bridge_amount){brew_varc_bridge_fire}
 
 // 415:7
 [hopper_fire_model]

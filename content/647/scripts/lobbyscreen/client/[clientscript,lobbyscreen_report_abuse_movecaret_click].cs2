@@ -1,0 +1,4 @@
+// 1878
+[clientscript,lobbyscreen_report_abuse_movecaret_click](int $int0, component $component1, component $component2)
+%lobby_caret = ~clientscript_1401(calc($int0 + if_getx($component1)), %lobbyscreen_input, verdana_11pt_regular, if_getx($component1));
+~lobbyscreen_report_abuse_movecaret($component1, $component2, %lobbyscreen_input);

@@ -28,14 +28,14 @@ if (%varclient_729 < 0) {
         if_settext($component2, $string0);
         if_sethide($component3, false);
         if_setgraphic($component3, "catcon_catapult_arrows,2");
-        if_setposition($component3, ~clientscript_4106($string0, $component4), 0, ^setpos_abs_left, ^setpos_abs_bottom);
+        if_setposition($component3, ~trade_balance_indicator_arrowpos($string0, $component4), 0, ^setpos_abs_left, ^setpos_abs_bottom);
     }
 } else if (%varclient_697 < 0) {
     $string0 = "Unknown";
     if_settext($component2, $string0);
     if_sethide($component3, false);
     if_setgraphic($component3, "catcon_catapult_arrows,0");
-    if_setposition($component3, ~clientscript_4106($string0, $component4), 0, ^setpos_abs_right, ^setpos_abs_bottom);
+    if_setposition($component3, ~trade_balance_indicator_arrowpos($string0, $component4), 0, ^setpos_abs_right, ^setpos_abs_bottom);
 } else {
     $int5 = calc(%varclient_729 - %varclient_697);
     if ($int5 > 0) {
@@ -47,7 +47,7 @@ if (%varclient_729 < 0) {
         if_settext($component2, $string0);
         if_sethide($component3, false);
         if_setgraphic($component3, "catcon_catapult_arrows,2");
-        if_setposition($component3, ~clientscript_4106($string0, $component4), 0, ^setpos_abs_left, ^setpos_abs_bottom);
+        if_setposition($component3, ~trade_balance_indicator_arrowpos($string0, $component4), 0, ^setpos_abs_left, ^setpos_abs_bottom);
     } else if ($int5 < 0) {
         $int5 = calc(0 - $int5);
         if ($int5 = 1) {
@@ -58,7 +58,7 @@ if (%varclient_729 < 0) {
         if_settext($component2, $string0);
         if_sethide($component3, false);
         if_setgraphic($component3, "catcon_catapult_arrows,0");
-        if_setposition($component3, ~clientscript_4106($string0, $component4), 0, ^setpos_abs_right, ^setpos_abs_bottom);
+        if_setposition($component3, ~trade_balance_indicator_arrowpos($string0, $component4), 0, ^setpos_abs_right, ^setpos_abs_bottom);
     } else {
         $string0 = "No net transfer";
         if_settext($component2, $string0);

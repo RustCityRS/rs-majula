@@ -263,8 +263,8 @@ layer=main_layer
 transmitop=1,10
 op1=Select-reward
 op10=    
-onmouseover=clientscript_1925(event_com)
-onmouseleave=clientscript_1926(event_com)
+onmouseover=sc_rewardshop_mouseover(event_com)
+onmouseleave=sc_rewardshop_mouseleave(event_com)
 onop=sc_set_selected_reward(event_com)
 
 // 811:22
@@ -278,8 +278,8 @@ layer=main_layer
 transmitop=1,10
 op1=Select-reward
 op10=   
-onmouseover=clientscript_1925(event_com)
-onmouseleave=clientscript_1926(event_com)
+onmouseover=sc_rewardshop_mouseover(event_com)
+onmouseleave=sc_rewardshop_mouseleave(event_com)
 onop=sc_set_selected_reward(event_com)
 
 // 811:23
@@ -292,8 +292,8 @@ height=226
 layer=main_layer
 transmitop=1
 op1=Select-reward
-onmouseover=clientscript_1925(event_com)
-onmouseleave=clientscript_1926(event_com)
+onmouseover=sc_rewardshop_mouseover(event_com)
+onmouseleave=sc_rewardshop_mouseleave(event_com)
 onop=sc_set_selected_reward(event_com)
 
 // 811:24
@@ -307,8 +307,8 @@ layer=main_layer
 transmitop=1,10
 op1=Select-reward
 op10= 
-onmouseover=clientscript_1925(event_com)
-onmouseleave=clientscript_1926(event_com)
+onmouseover=sc_rewardshop_mouseover(event_com)
+onmouseleave=sc_rewardshop_mouseleave(event_com)
 onop=sc_set_selected_reward(event_com)
 
 // 811:25
@@ -322,8 +322,8 @@ layer=main_layer
 transmitop=1,10
 op1=Select-reward
 op10=  
-onmouseover=clientscript_1925(event_com)
-onmouseleave=clientscript_1926(event_com)
+onmouseover=sc_rewardshop_mouseover(event_com)
+onmouseleave=sc_rewardshop_mouseleave(event_com)
 onop=sc_set_selected_reward(event_com)
 
 // 811:26
@@ -337,8 +337,8 @@ layer=main_layer
 transmitop=1,10
 op1=Select-reward
 op10=  
-onmouseover=clientscript_1925(event_com)
-onmouseleave=clientscript_1926(event_com)
+onmouseover=sc_rewardshop_mouseover(event_com)
+onmouseleave=sc_rewardshop_mouseleave(event_com)
 onop=sc_set_selected_reward(event_com)
 
 // 811:27
@@ -368,8 +368,8 @@ height=23
 layer=main_layer
 transmitop=1
 op1=Purchase-reward
-onmouseover=clientscript_1932
-onmouseleave=clientscript_1933
+onmouseover=sc_client_purchase_mouseover
+onmouseleave=sc_client_purchase_mouseleave
 onmouserepeat=addtooltip(event_com, sc_reward_shop:purchase_tooltip_build, "Click to confirm your purchase.", 25, 100)
 
 // 811:29
@@ -382,8 +382,8 @@ height=23
 layer=main_layer
 transmitop=1
 op1=Purchase-reward
-onmouseover=clientscript_1934
-onmouseleave=clientscript_1935
+onmouseover=sc_client_recharge_mouseover
+onmouseleave=sc_client_recharge_mouseleave
 onmouserepeat=addtooltip(event_com, sc_reward_shop:purchase_tooltip_build, "Click to recharge this item.", 25, 100)
 
 // 811:30

@@ -11,7 +11,7 @@ if ($int1 = 999) {
 if ($int2 = 999) {
     $int2 = %varplayerbit_8580;
 }
-~clientscript_4017($int0);
+~task_main_filters_pop($int0);
 if_setgraphic(task_main:area_selected_icon, enum(int, graphic, enum_3491, $int0));
 if_settext(task_main:area_selected, enum(int, string, enum_3487, $int0));
 if_sethide(task_main:area_selected, false);

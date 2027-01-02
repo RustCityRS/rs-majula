@@ -1,0 +1,9 @@
+// 3471
+[clientscript,love_houseintro_nextleg](component $component0, int $int1)
+if ($int1 < calc(spline_length(0) - 1)) {
+    cam_movealong(0, $int1, 700, 700, 1, $int1);
+    if_setoncamfinished($component0, "love_houseintro_nextleg($component0, calc($int1 + 1))");
+} else {
+    if_setoncamfinished($component0, null);
+    cam_smoothreset;
+}

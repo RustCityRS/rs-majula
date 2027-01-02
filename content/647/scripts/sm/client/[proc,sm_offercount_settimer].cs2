@@ -5,4 +5,4 @@ if (%stock_offercount_timer <= 0) {
 } else {
     %stock_offercount_timer = calc(%stock_offercount_timer + 10);
 }
-if_setontimer(stockmarket:offercount, "clientscript_603");
+if_setontimer(stockmarket:offercount, "stock_offercount_antilag");

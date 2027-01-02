@@ -1032,8 +1032,8 @@ heightmode=minus
 layer=side
 transmitop=10
 op10= 
-onvarctransmit=clientscript_28(event_com){last_clanchannelowner_init, last_clanchannelowner_attempttorejoin}
-onvarcstrtransmit=clientscript_28(event_com){last_clanchannelowner}
+onvarctransmit=friendschatjoin_onnametransmit(event_com){last_clanchannelowner_init, last_clanchannelowner_attempttorejoin}
+onvarcstrtransmit=friendschatjoin_onnametransmit(event_com){last_clanchannelowner}
 
 // 746:78
 [arrow]
@@ -1094,7 +1094,7 @@ xmode=abs_centre
 ymode=abs_centre
 transmitop=10
 op10= 
-onload=clientscript_4090(event_com, toplevel_fullscreen:task_hintarrow, toplevel_fullscreen:com_127)
+onload=task_hintarrow_init(event_com, toplevel_fullscreen:task_hintarrow, toplevel_fullscreen:com_127)
 
 // 746:83
 [side_border]

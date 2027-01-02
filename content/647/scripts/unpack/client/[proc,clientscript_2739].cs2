@@ -25,7 +25,7 @@ while ($int7 < $int2) {
         } else {
             cc_setoutline(1);
         }
-        cc_setonop("clientscript_1620(event_com, event_comsubid, 100, 0, 8)");
+        cc_setonop("swap_transparency_temporarily(event_com, event_comsubid, 100, 0, 8)");
         cc_setontargetenter("enable_button_acc1($component0, $int7)");
         cc_setontargetleave("enable_button_acc1($component0, -1)");
     } else {

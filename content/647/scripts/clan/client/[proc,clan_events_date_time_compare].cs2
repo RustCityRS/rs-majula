@@ -1,0 +1,10 @@
+// 4616
+[proc,clan_events_date_time_compare](int $int0, int $int1)(int)
+def_int $int2 = 0;
+$int2 = ~clan_events_date_time_convert_to_minutes($int0, $int1);
+if ($int2 = date_minutes) {
+    return(0);
+} else if ($int2 > date_minutes) {
+    return(1);
+}
+return(-1);

@@ -4,37 +4,37 @@ switch_component ($component0) {
     case interface_852:offercount_0 :
         %mob_client_invest_scenario = 0;
     case interface_852:offercount_10 :
-        if (%mob_client_invest_scenario < calc(^max_32bit_int - 10) & %mob_client_invest >= 10 & ~clientscript_2509(10) = 1) {
+        if (%mob_client_invest_scenario < calc(^max_32bit_int - 10) & %mob_client_invest >= 10 & ~mob_check_invest_limit(10) = 1) {
             %mob_client_invest_scenario = calc(%mob_client_invest_scenario + 10);
             %mob_client_invest = calc(%mob_client_invest - 10);
         }
     case interface_852:offercount_100 :
-        if (%mob_client_invest_scenario < calc(^max_32bit_int - 100) & %mob_client_invest >= 100 & ~clientscript_2509(100) = 1) {
+        if (%mob_client_invest_scenario < calc(^max_32bit_int - 100) & %mob_client_invest >= 100 & ~mob_check_invest_limit(100) = 1) {
             %mob_client_invest_scenario = calc(%mob_client_invest_scenario + 100);
             %mob_client_invest = calc(%mob_client_invest - 100);
         }
     case interface_852:offercount_500 :
-        if (%mob_client_invest_scenario < calc(^max_32bit_int - 500) & %mob_client_invest >= 500 & ~clientscript_2509(500) = 1) {
+        if (%mob_client_invest_scenario < calc(^max_32bit_int - 500) & %mob_client_invest >= 500 & ~mob_check_invest_limit(500) = 1) {
             %mob_client_invest_scenario = calc(%mob_client_invest_scenario + 500);
             %mob_client_invest = calc(%mob_client_invest - 500);
         }
     case interface_852:offercount_1k :
-        if (%mob_client_invest_scenario < calc(^max_32bit_int - 1000) & %mob_client_invest >= 1000 & ~clientscript_2509(1000) = 1) {
+        if (%mob_client_invest_scenario < calc(^max_32bit_int - 1000) & %mob_client_invest >= 1000 & ~mob_check_invest_limit(1000) = 1) {
             %mob_client_invest_scenario = calc(%mob_client_invest_scenario + 1000);
             %mob_client_invest = calc(%mob_client_invest - 1000);
         }
     case interface_852:offercount_10k :
-        if (%mob_client_invest_scenario < calc(^max_32bit_int - 10000) & %mob_client_invest >= 10000 & ~clientscript_2509(10000) = 1) {
+        if (%mob_client_invest_scenario < calc(^max_32bit_int - 10000) & %mob_client_invest >= 10000 & ~mob_check_invest_limit(10000) = 1) {
             %mob_client_invest_scenario = calc(%mob_client_invest_scenario + 10000);
             %mob_client_invest = calc(%mob_client_invest - 10000);
         }
     case interface_852:offercount_all :
-        if (%mob_client_invest < ~clientscript_2687) {
+        if (%mob_client_invest < ~mob_get_invest_limit) {
             %mob_client_invest_scenario = %mob_client_invest;
             %mob_client_invest = 0;
-        } else if (%mob_client_invest_scenario < ~clientscript_2687) {
-            %mob_client_invest_scenario = ~clientscript_2687;
-            %mob_client_invest = calc(%mob_client_invest - ~clientscript_2687);
+        } else if (%mob_client_invest_scenario < ~mob_get_invest_limit) {
+            %mob_client_invest_scenario = ~mob_get_invest_limit;
+            %mob_client_invest = calc(%mob_client_invest - ~mob_get_invest_limit);
         }
 }
 if_settext(interface_852:com_63, ~tostring_spacer(%mob_client_invest_scenario, ","));

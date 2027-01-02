@@ -21,7 +21,7 @@ if ($int1 >= 0) {
         return;
     }
     if (%snapshot_open = true) {
-        ~clientscript_675;
+        ~closemodals;
     }
     if (getwindowmode >= ^windowmode_resizable) {
         if_sethide(toplevel_fullscreen:chattop, false);
@@ -33,7 +33,7 @@ if ($int1 >= 0) {
     %meslayermode = 16;
     ~meslayer_setupinput(^string_empty);
     if_setonclick(chattop:mes_layer, null);
-    ~clientscript_2026;
+    ~meslayer_reset_continuebutton;
     if_setonkey(chattop:mes_text2, "meslayer_onkey(event_keycode, event_keychar)");
     ~clientscript_1188;
 }

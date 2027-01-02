@@ -9,12 +9,12 @@ if (if_gethide(warguild_token_choice:single_token_layer) = true & if_gethide(war
     %warguild_roller_delay = 1;
     if_clearops(warguild_token_choice:single_token_button);
     if_clearops(warguild_token_choice:multi_token_button);
-    if_setontimer($component0, "clientscript_4059(warguild_token_choice:multi_token_layer, $component0)");
+    if_setontimer($component0, "warguild_roll_down(warguild_token_choice:multi_token_layer, $component0)");
 } else {
     %warguild_roller_delay = 1;
     if_clearops(warguild_token_choice:single_token_button);
     if_clearops(warguild_token_choice:multi_token_button);
-    if_setontimer($component0, "clientscript_4058(warguild_token_choice:single_token_layer, warguild_token_choice:multi_token_layer, $component0)");
+    if_setontimer($component0, "warguild_roll_up(warguild_token_choice:single_token_layer, warguild_token_choice:multi_token_layer, $component0)");
 }
 if_setgraphic(warguild_token_choice:com_32, graphic_4464);
 if_setgraphic(warguild_token_choice:com_33, graphic_2659);

@@ -97,23 +97,23 @@ switch_int ($key0) {
         if (keyheld_shift = false) {
             return;
         }
-        %meslayer_caret = ~clientscript_1553($key0, %meslayer_caret, %meslayerinput);
+        %meslayer_caret = ~caret_movecaret_key($key0, %meslayer_caret, %meslayerinput);
     case default :
         switch_int (%meslayermode) {
             case 6, 9, 11 :
-                %meslayerinput, %meslayer_caret = ~clientscript_802(%meslayer_caret, %meslayerinput, 0, $key0, $char1);
+                %meslayerinput, %meslayer_caret = ~add_to_inputstring_for_caret(%meslayer_caret, %meslayerinput, 0, $key0, $char1);
             case 7 :
-                %meslayerinput, %meslayer_caret = ~clientscript_802(%meslayer_caret, %meslayerinput, 6, $key0, $char1);
+                %meslayerinput, %meslayer_caret = ~add_to_inputstring_for_caret(%meslayer_caret, %meslayerinput, 6, $key0, $char1);
             case 13 :
-                %meslayerinput, %meslayer_caret = ~clientscript_802(%meslayer_caret, %meslayerinput, 5, $key0, $char1);
+                %meslayerinput, %meslayer_caret = ~add_to_inputstring_for_caret(%meslayer_caret, %meslayerinput, 5, $key0, $char1);
             case 14 :
-                %meslayerinput, %meslayer_caret = ~clientscript_802(%meslayer_caret, %meslayerinput, 4, $key0, $char1);
+                %meslayerinput, %meslayer_caret = ~add_to_inputstring_for_caret(%meslayer_caret, %meslayerinput, 4, $key0, $char1);
             case default :
-                %meslayerinput, %meslayer_caret = ~clientscript_802(%meslayer_caret, %meslayerinput, 2, $key0, $char1);
+                %meslayerinput, %meslayer_caret = ~add_to_inputstring_for_caret(%meslayer_caret, %meslayerinput, 2, $key0, $char1);
         }
 }
 if_settext(chattop:mes_text2, escape(%meslayerinput));
-~clientscript_1557;
+~meslayer_movecaret;
 if (%meslayermode = 11) {
     ~bank_v2_search_update;
 } else if (%meslayermode = 14) {

@@ -1,10 +1,10 @@
 // 2998
 [proc,lobbyscreen_playerinfo_load]
-~clientscript_2999;
-if_setonclick(lobbyscreen_pane_playerinfo:com_41, "clientscript_3002(0)");
-if_setonclick(lobbyscreen_pane_playerinfo:com_29, "clientscript_3002(1)");
-if_setonclick(lobbyscreen_pane_playerinfo:com_17, "clientscript_3002(2)");
-if_setonclick(lobbyscreen_pane_playerinfo:com_55, "clientscript_3002(3)");
+~lobbyscreen_playerinfo_barsetup;
+if_setonclick(lobbyscreen_pane_playerinfo:com_41, "lobbyscreen_playerinfo_barswitch(0)");
+if_setonclick(lobbyscreen_pane_playerinfo:com_29, "lobbyscreen_playerinfo_barswitch(1)");
+if_setonclick(lobbyscreen_pane_playerinfo:com_17, "lobbyscreen_playerinfo_barswitch(2)");
+if_setonclick(lobbyscreen_pane_playerinfo:com_55, "lobbyscreen_playerinfo_barswitch(3)");
 def_int $int0 = 0;
 if (if_getgraphic(lobbyscreen_pane_playerinfo:com_34) = graphic_2672) {
     $int0 = 0;
@@ -26,7 +26,7 @@ switch_int ($int0) {
         ~lobbyscreen_playerinfo_bar_open_instant(3, ~lobbyscreen_playerinfo_bar_layers(3));
 }
 if_sethide(lobbyscreen_pane_playerinfo:info_bars, false);
-~clientscript_3001;
-if_setontimer(lobbyscreen_pane_playerinfo:login_address, "clientscript_3000");
+~lobbyscreen_playerinfo_dns;
+if_setontimer(lobbyscreen_pane_playerinfo:login_address, "lobbyscreen_playerinfo_dns");
 if_opensubclient(lobbyscreen_pane_playerinfo:message_of_the_week, lobby_message_of_the_week);
 ~lobby_message_of_the_week;

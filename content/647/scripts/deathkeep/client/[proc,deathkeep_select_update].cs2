@@ -45,7 +45,7 @@ while ($int5 < %varplayerbit_9227 & $int5 < 4) {
             .cc_setdragrenderbehaviour(2);
             .cc_setdragdeadzone(5);
             .cc_setdragdeadtime(5);
-            .cc_setonop("clientscript_1620(event_com, event_comsubid, 100, 0, 8)");
+            .cc_setonop("swap_transparency_temporarily(event_com, event_comsubid, 100, 0, 8)");
             .cc_setondragcomplete("deathkeep_select_drag(event_com, event_comsubid, event_com2, event_comsubid2, $int0)");
         }
         cc_setonmouseover("cc_graphic_swapper(event_com, event_comsubid, $graphic4)");
@@ -124,7 +124,7 @@ while ($int5 <= $int17) {
                 cc_setdragrenderbehaviour(2);
                 cc_setdragdeadzone(5);
                 cc_setdragdeadtime(5);
-                cc_setonop("clientscript_1620(event_com, event_comsubid, 100, 0, 8)");
+                cc_setonop("swap_transparency_temporarily(event_com, event_comsubid, 100, 0, 8)");
                 cc_setondragcomplete("deathkeep_select_drag(event_com, event_comsubid, event_com2, event_comsubid2, $int0)");
                 $int6 = calc($int6 + 1);
                 if ($int6 >= $int14) {
@@ -256,7 +256,7 @@ while ($int5 <= $int17) {
             cc_setonmouseleave("clientscript_743(event_com, event_comsubid, false)");
             cc_settext($string1);
             cc_setop(1, "Select");
-            cc_setonop("clientscript_747(event_op, $string1, $int0)");
+            cc_setonop("deathkeep_select_updaterespawn(event_op, $string1, $int0)");
             $int7 = calc($int7 + cc_getheight);
         } else if (.cc_find(deathkeep_select:com_29, $int0) = true) {
             .cc_settext($string1);

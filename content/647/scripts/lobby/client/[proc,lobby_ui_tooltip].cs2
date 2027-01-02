@@ -1,0 +1,7 @@
+// 3083
+[proc,lobby_ui_tooltip](component $component0, int $int1, string $string0)
+if ($int1 < 0) {
+    if_setonmouserepeat($component0, "lobby_ui_tooltip_repeat($component0, $int1, calc(clientclock + 25), $string0, event_mousex, event_mousey)");
+} else if (cc_find($component0, $int1) = true) {
+    cc_setonmouserepeat("lobby_ui_tooltip_repeat($component0, $int1, calc(clientclock + 25), $string0, event_mousex, event_mousey)");
+}

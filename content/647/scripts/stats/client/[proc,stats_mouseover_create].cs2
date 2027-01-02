@@ -8,14 +8,14 @@ if (stat_base($stat1) < 99 | $stat1 = rand & stat_base($stat1) < 120) {
     $string1 = ~tostring_spacer(calc(enum(int, int, enum_716, calc(stat_base($stat1) + 1)) - stat_visible_xp($stat1)), ",");
     $int3 = 4;
 }
-def_int $intbool4 = ~clientscript_4036(enum(stat, int, enum_1482, $stat1));
+def_int $intbool4 = ~stats_targ_get_objective(enum(stat, int, enum_1482, $stat1));
 if ($intbool4 = ^true) {
     $int3 = calc($int3 + 3);
 }
 def_int $int5 = 0;
 def_int $int6 = 0;
 def_int $intbool7 = ^false;
-$intbool7, $int5, $int6 = ~clientscript_4037(enum(stat, int, enum_1482, $stat1));
+$intbool7, $int5, $int6 = ~stats_targ_get_objective_details(enum(stat, int, enum_1482, $stat1));
 def_string $string2 = ~tostring_spacer($int5, ",");
 def_string $string3 = "<enum(stat, string, enum_680, $stat1)>: <tostring(stat($stat1))>/<tostring(stat_base($stat1))>";
 def_string $string4 = ~tostring_spacer(stat_visible_xp($stat1), ",");

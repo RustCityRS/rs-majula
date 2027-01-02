@@ -1,0 +1,14 @@
+// 3046
+[clientscript,lobbyscreen_pane_friendslist_pmfilter_op](int $int0)
+if ($int0 > 1) {
+    ~lobbyscreen_pane_friendslist_pmfilter_set(calc($int0 - 2));
+} else {
+    switch_int (chat_getfilter_private) {
+        case ^chatfilter_on :
+            ~lobbyscreen_pane_friendslist_pmfilter_set(1);
+        case ^chatfilter_friends :
+            ~lobbyscreen_pane_friendslist_pmfilter_set(2);
+        case ^chatfilter_off :
+            ~lobbyscreen_pane_friendslist_pmfilter_set(0);
+    }
+}

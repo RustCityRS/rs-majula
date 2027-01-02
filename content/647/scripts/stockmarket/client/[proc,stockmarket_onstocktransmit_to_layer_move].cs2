@@ -6,13 +6,13 @@ def_string $string0 = null;
 if (%varplayer_1112 = -1 | stockmarket_isofferempty(%varplayer_1112) = true & %varplayer_1113 = -1) {
     ~deltooltip_action(stockmarket:offertooltip);
     if_sethide(stockmarket:summarylayer, false);
-    ~clientscript_628;
+    ~sm_drawallboxes;
     if_setoninvtransmit(stockmarket:runninglayer, null);
     %stock_offerprice_timer = 0;
     %stock_offercount_timer = 0;
 } else {
     while ($int0 < 6) {
-        ~deltooltip_action(~clientscript_626($int0));
+        ~deltooltip_action(~sm_getofferboxtooltip($int0));
         $int0 = calc($int0 + 1);
     }
     if (stockmarket_isofferempty(%varplayer_1112) = false) {

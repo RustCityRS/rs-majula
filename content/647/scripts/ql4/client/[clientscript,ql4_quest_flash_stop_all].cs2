@@ -1,0 +1,7 @@
+// 2181
+[clientscript,ql4_quest_flash_stop_all]
+def_int $int0 = 0;
+while ($int0 <= %ql4_topquestid) {
+    ~ql4_quest_flash_stop($int0);
+    $int0 = calc($int0 + 1);
+}

@@ -92,8 +92,8 @@ layer=abilities_layer
 targetverb=Cast
 onmouseover=conq_command_text_highlight(event_com, 1)
 onmouseleave=conq_command_text_highlight(event_com, 0)
-ontargetleave=clientscript_431(event_com, 0)
-ontargetenter=clientscript_431(event_com, 1)
+ontargetleave=conq_command_ontarget(event_com, 0)
+ontargetenter=conq_command_ontarget(event_com, 1)
 
 // 1024:9
 [ability_layer_2]
@@ -108,8 +108,8 @@ op10=
 targetverb=Cast
 onmouseover=conq_command_text_highlight(event_com, 1)
 onmouseleave=conq_command_text_highlight(event_com, 0)
-ontargetleave=clientscript_431(event_com, 0)
-ontargetenter=clientscript_431(event_com, 1)
+ontargetleave=conq_command_ontarget(event_com, 0)
+ontargetenter=conq_command_ontarget(event_com, 1)
 
 // 1024:10
 [ability_layer_3]
@@ -124,8 +124,8 @@ op10=
 targetverb=Cast
 onmouseover=conq_command_text_highlight(event_com, 1)
 onmouseleave=conq_command_text_highlight(event_com, 0)
-ontargetleave=clientscript_431(event_com, 0)
-ontargetenter=clientscript_431(event_com, 1)
+ontargetleave=conq_command_ontarget(event_com, 0)
+ontargetenter=conq_command_ontarget(event_com, 1)
 
 // 1024:11
 [ability_layer_4]
@@ -140,8 +140,8 @@ op10=
 targetverb=Cast
 onmouseover=conq_command_text_highlight(event_com, 1)
 onmouseleave=conq_command_text_highlight(event_com, 0)
-ontargetleave=clientscript_431(event_com, 0)
-ontargetenter=clientscript_431(event_com, 1)
+ontargetleave=conq_command_ontarget(event_com, 0)
+ontargetenter=conq_command_ontarget(event_com, 1)
 
 // 1024:12
 [opponents_turn_layer]
@@ -178,7 +178,7 @@ colour=0xffffffff
 transmitop=10
 opbase= 
 op10=     
-onmouseleave=clientscript_433
+onmouseleave=conq_command_side_clear_tooltip
 
 // 1024:15
 [left_4]
@@ -426,7 +426,7 @@ colour=0xffffffff
 transmitop=10
 opbase= 
 op10=     
-onmouseleave=clientscript_433
+onmouseleave=conq_command_side_clear_tooltip
 
 // 1024:32
 [left_3]
@@ -674,7 +674,7 @@ colour=0xffffffff
 transmitop=10
 opbase= 
 op10=     
-onmouseleave=clientscript_433
+onmouseleave=conq_command_side_clear_tooltip
 
 // 1024:49
 [left_2]
@@ -922,7 +922,7 @@ colour=0xffffffff
 transmitop=10
 opbase= 
 op10=    
-onmouseleave=clientscript_433
+onmouseleave=conq_command_side_clear_tooltip
 
 // 1024:66
 [left_1]

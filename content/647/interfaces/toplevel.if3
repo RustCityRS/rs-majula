@@ -483,7 +483,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=main
-ontimer=clientscript_3970
+ontimer=task_popup_main_ontimer
 
 // 548:41
 [xpx2sidelayer]
@@ -2047,7 +2047,7 @@ type=layer
 y=4
 width=4
 height=334
-onload=clientscript_4090(event_com, null, toplevel:com_136)
+onload=task_hintarrow_init(event_com, null, toplevel:com_136)
 
 // 548:164
 [com_164]
@@ -2398,8 +2398,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=side
-onvarctransmit=clientscript_28(event_com){last_clanchannelowner_init, last_clanchannelowner_attempttorejoin}
-onvarcstrtransmit=clientscript_28(event_com){last_clanchannelowner}
+onvarctransmit=friendschatjoin_onnametransmit(event_com){last_clanchannelowner_init, last_clanchannelowner_attempttorejoin}
+onvarcstrtransmit=friendschatjoin_onnametransmit(event_com){last_clanchannelowner}
 
 // 548:198
 [sidemodal]

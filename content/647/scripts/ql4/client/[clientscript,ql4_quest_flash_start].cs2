@@ -1,0 +1,5 @@
+// 2177
+[clientscript,ql4_quest_flash_start](int $int0)
+if (cc_find(questlist_v4:quests, $int0) = true) {
+    cc_setontimer("ql4_quest_flash_timer($int0, cc_gettext)");
+}

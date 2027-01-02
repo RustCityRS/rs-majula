@@ -8,9 +8,9 @@ if ($int2 = 2) {
     if_setonmouseover($component0, "aif_child_fade(event_com, 0, 0)");
     if_setonmouseleave($component0, "aif_child_fade(event_com, 255, 0)");
 } else if ($int2 = 3) {
-    if_setonclick($component0, "clientscript_4162(event_com)");
-    if_setonrelease($component0, "clientscript_4163(event_com)");
-    if_setonmouseleave($component0, "clientscript_4163(event_com)");
+    if_setonclick($component0, "aif_button_jump_to_solid(event_com)");
+    if_setonrelease($component0, "aif_button_jump_to_transparent(event_com)");
+    if_setonmouseleave($component0, "aif_button_jump_to_transparent(event_com)");
 } else if ($int2 = 5) {
     return;
 }

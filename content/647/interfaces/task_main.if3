@@ -1089,7 +1089,7 @@ heightmode=minus
 ymode=abs_bottom
 hide=yes
 noclickthrough=yes
-onload=clientscript_4016
+onload=task_main_filters_pop
 
 // 917:93
 [summary_tooltip]
@@ -1238,7 +1238,7 @@ graphic="task_filter_but,3"
 transmitop=1
 op1=Filter-done
 onmouseleave=deltooltip(task_main:tooltip)
-onvartransmit=clientscript_4016{varplayer_1960}
+onvartransmit=task_main_filters_pop{varplayer_1960}
 onop=task_main_list_filter_done
 onmouserepeat=addtooltip(task_main:tooltip_layer, task_main:tooltip, "Click to hide completed Tasks.", 45, 150)
 
@@ -1343,7 +1343,7 @@ colour=0xffffffff
 transmitop=1
 op1=Filter-sets
 onmouseleave=deltooltip(task_main:tooltip)
-onvartransmit=clientscript_4016{varplayer_1960}
+onvartransmit=task_main_filters_pop{varplayer_1960}
 onop=task_main_list_filter_set
 onmouserepeat=addtooltip(task_main:tooltip_layer, task_main:tooltip, "Click to hide Tasks which are not in a set.", 45, 150)
 

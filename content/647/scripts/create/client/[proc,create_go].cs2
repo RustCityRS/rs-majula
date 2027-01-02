@@ -2,8 +2,8 @@
 [proc,create_go](int $int0)
 ~clientscript_3209;
 ~create_please_wait(1);
-def_boolean $boolean1 = ~clientscript_3228(7, 0, 0);
-def_boolean $boolean2 = ~clientscript_3228(8, 0, 0);
+def_boolean $boolean1 = ~create_validate_password(7, 0, 0);
+def_boolean $boolean2 = ~create_validate_password(8, 0, 0);
 def_int $int3 = 1;
 if (compare(%varclient_1643, %varclient_1644) ! 0 & string_length(%varclient_1643) > 0 & string_length(%varclient_1644) > 0) {
     ~create_error("Please ensure both passwords match.", account_create:com_61);

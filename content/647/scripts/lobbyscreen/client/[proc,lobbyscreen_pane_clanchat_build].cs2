@@ -40,8 +40,8 @@ while ($int8 < $int7) {
     } else {
         cc_setcolour(0x292016);
     }
-    cc_setonmouseover("clientscript_3167($component3, $int8, $int16)");
-    cc_setonmouseleave("clientscript_3169($component3, $int8)");
+    cc_setonmouseover("lobby_clan_clanmo($component3, $int8, $int16)");
+    cc_setonmouseleave("lobby_clan_clanml($component3, $int8)");
     if (activeclanchannel_getuserslot(chat_playername_unfiltered) ! $int8) {
         cc_setonop("lobbyscreen_pane_clanchat_op($string1, event_op)");
         if (friend_test(removetags($string1)) = true) {

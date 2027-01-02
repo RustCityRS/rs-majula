@@ -1,14 +1,14 @@
 // 4128
 [clientscript,glo3_cutscenes](component $component0)
 if (%glo3_cutscene <= 100) {
-    ~clientscript_4130($component0);
+    ~glo3_ops_cs($component0);
     return;
 }
 if (%glo3_cutscene <= 200) {
-    ~clientscript_4131($component0, ~coord_0_0(coord));
+    ~glo3_tortoise_cs($component0, ~coord_0_0(coord));
     return;
 }
 if (%glo3_cutscene <= 300) {
-    ~clientscript_4132($component0, ~coord_0_0(coord));
+    ~glo3_factory_cs($component0, ~coord_0_0(coord));
     return;
 }

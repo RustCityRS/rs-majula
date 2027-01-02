@@ -6,4 +6,4 @@ if (cc_find($component2, $int3) = true | $int3 = -1 & if_find($component2) = tru
 } else {
     return(0);
 }
-return(~clientscript_1551($int0, $string0, $fontmetrics1, calc($int4 - stringwidth(~clientscript_1602($string0), $fontmetrics1) / 2)));
+return(~clientscript_1551($int0, $string0, $fontmetrics1, calc($int4 - stringwidth(~escape_decode_for_stringwidth_tags($string0), $fontmetrics1) / 2)));

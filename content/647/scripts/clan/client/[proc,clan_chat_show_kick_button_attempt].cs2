@@ -1,0 +1,10 @@
+// 4470
+[proc,clan_chat_show_kick_button_attempt]
+def_int $int0 = 0;
+def_int $int1 = 0;
+if (~clanchat_can_kick = 1) {
+    if_sethide(clan_chat:kick_button_layer, false);
+    if_sethide(clan_chat:kick_button_disabled_layer, true);
+    return;
+}
+~clientscript_4471;

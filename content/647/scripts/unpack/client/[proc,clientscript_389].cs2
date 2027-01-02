@@ -22,7 +22,7 @@ while ($int5 < $int1) {
     } else {
         cc_setonop("playerdesign4_colourbutton(event_op, $colourindex6, 4)");
         cc_setonmouseover("playerdesign4_colourhighlight(event_com, event_com, event_comsubid, 0xd5b970, 0xa68852, 1, $int4)");
-        cc_setonmouseleave("clientscript_377(event_com, $int4)");
+        cc_setonmouseleave("playerdesign4_colourhighlightclear(event_com, $int4)");
     }
     $int5 = calc($int5 + 1);
 }

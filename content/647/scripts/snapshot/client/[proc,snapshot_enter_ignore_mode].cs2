@@ -1,7 +1,7 @@
 // 221
 [proc,snapshot_enter_ignore_mode]
 if (compare(%snapshot_name, ^string_empty) = 0) {
-    ~clientscript_675;
+    ~closemodals;
     return;
 }
 %snapshot_mode = 3;

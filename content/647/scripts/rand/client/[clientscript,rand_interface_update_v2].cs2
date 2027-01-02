@@ -49,9 +49,9 @@ if (%rand_dungeon_size_trans = 2) {
     $int37 = 1583;
 }
 def_int $int38 = scale(%rand_party_bonus_exploration, 10000, 1267);
-$int3, $int4, $int5 = ~clientscript_3273;
+$int3, $int4, $int5 = ~get_difficulty_numbers;
 def_int $int39 = $int5;
-def_int $int40 = ~clientscript_3274;
+def_int $int40 = ~get_complexity_nerf;
 def_int $int41 = calc(10000 - min(%rand_deaths, 6) * 1000);
 if (%rand_rewards_fade = 0 & %rand_total_party_combat_points ! 0) {
     if (%rand_display_stage < 350) {
@@ -217,7 +217,7 @@ if (%rand_rewards_fade = 0 & %rand_total_party_combat_points ! 0) {
         if (%rand_display_stage = calc($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21)) {
             sound_synth(synth_8802, 1, 0);
         }
-        $int3, $int4, $int5 = ~clientscript_3273;
+        $int3, $int4, $int5 = ~get_difficulty_numbers;
         if ($int3 < 3) {
             if_sethide(rand_dungeon_rewards_v2:large_dungeon_lock, false);
         }
@@ -315,7 +315,7 @@ if (%rand_rewards_fade = 0 & %rand_total_party_combat_points ! 0) {
         $int8 = scale(calc(%rand_display_stage - ($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21 + $int22 + $int23 + $int24) + 1), $int25, 100);
         if_settrans(rand_dungeon_rewards_v2:difficulty_to_percentage_arrow, calc(255 - $int8 * 255 / 100));
         if_settrans(rand_dungeon_rewards_v2:difficulty_to_percentage_arrow_1, calc(255 - $int8 * 255 / 100));
-        $int3, $int4, $int5 = ~clientscript_3273;
+        $int3, $int4, $int5 = ~get_difficulty_numbers;
         if_settext(rand_dungeon_rewards_v2:difficulty_setting, "<tostring($int3)> : <tostring($int4)>");
         if (%rand_display_stage = calc($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21 + $int22 + $int23 + $int24)) {
             sound_synth(synth_8806, 1, 0);
@@ -418,7 +418,7 @@ if (%rand_rewards_fade = 0 & %rand_total_party_combat_points ! 0) {
         if_sethide(rand_dungeon_rewards_v2:deaths_mod, false);
         $int8 = scale(calc(%rand_display_stage - ($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21 + $int22 + $int23 + $int24 + $int25 + $int26 + $int27 + $int28 + $int29 + $int30 + $int31 + $int32) + 1), $int33, 100);
         if (%rand_deaths ! 0) {
-            $int6, $int7 = ~clientscript_3266(calc(%rand_display_stage - ($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21 + $int22 + $int23 + $int24 + $int25 + $int26 + $int27 + $int28 + $int29 + $int30 + $int31 + $int32)));
+            $int6, $int7 = ~rand_interface_deaths_now(calc(%rand_display_stage - ($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21 + $int22 + $int23 + $int24 + $int25 + $int26 + $int27 + $int28 + $int29 + $int30 + $int31 + $int32)));
             if ($int6 = 1) {
                 sound_synth(synth_9240, 1, 0);
                 switch_int ($int7) {

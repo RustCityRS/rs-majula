@@ -468,7 +468,7 @@ op1=Deposit carried items
 op10= 
 onmouseover=settrans(event_com, 100)
 onmouseleave=bank_v2_tooltipoff(event_com, bank_v2_main:tooltip)
-onop=clientscript_1722(event_com, event_comsubid, "bank_buttons_new2,2", "bank_buttons_new2,0", 10)
+onop=swap_graphic_temporarily(event_com, event_comsubid, "bank_buttons_new2,2", "bank_buttons_new2,0", 10)
 onmouserepeat=addtooltip(event_com, bank_v2_main:tooltip, "Empty your backpack into your bank", 25, 150)
 
 // 762:34
@@ -503,7 +503,7 @@ op1=Deposit worn items
 op10= 
 onmouseover=settrans(event_com, 100)
 onmouseleave=bank_v2_tooltipoff(event_com, bank_v2_main:tooltip)
-onop=clientscript_1722(event_com, event_comsubid, "bank_buttons_new2,2", "bank_buttons_new2,0", 10)
+onop=swap_graphic_temporarily(event_com, event_comsubid, "bank_buttons_new2,2", "bank_buttons_new2,0", 10)
 onmouserepeat=addtooltip(event_com, bank_v2_main:tooltip, "Empty the items you are wearing into your bank", 25, 150)
 
 // 762:36
@@ -537,7 +537,7 @@ transmitop=1
 op1=Deposit beast of burden inventory
 onmouseover=settrans(event_com, 100)
 onmouseleave=bank_v2_tooltipoff(event_com, bank_v2_main:tooltip)
-onop=clientscript_1722(event_com, event_comsubid, "bank_buttons_new2,2", "bank_buttons_new2,0", 10)
+onop=swap_graphic_temporarily(event_com, event_comsubid, "bank_buttons_new2,2", "bank_buttons_new2,0", 10)
 onmouserepeat=addtooltip(event_com, bank_v2_main:tooltip, "Empty your beast of burden's inventory into your bank", 25, 150)
 
 // 762:38
@@ -1435,7 +1435,7 @@ op1=Show Equipment Stats
 onload=v2_small_button_out_filled(event_com)
 onmouseover=v2_small_button_in_filled(event_com)
 onmouseleave=v2_small_button_out_filled(event_com)
-onop=clientscript_2318(event_op)
+onop=bank_v2_toggleequipscreen(event_op)
 
 // 762:118
 [com_118]

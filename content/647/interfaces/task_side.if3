@@ -1024,7 +1024,7 @@ transmitop=1
 op1=Set
 onmouseover=task_side_pin_hover(0)
 onmouseleave=task_side_pin_hover(1)
-onop=clientscript_3974
+onop=task_side_active_populate
 onmouserepeat=addtooltip(event_com, task_side:summary_tooltip, "Pin this Task to refer to it later.", 45, 135)
 
 // 1056:89
@@ -1128,8 +1128,8 @@ y=41
 height=58
 widthmode=minus
 heightmode=minus
-onvartransmit=clientscript_3971{varplayer_1960, varplayer_1963, varplayer_1965}
-onvarctransmit=clientscript_3972{varclient_1428}
+onvartransmit=task_side_auto_populate{varplayer_1960, varplayer_1963, varplayer_1965}
+onvarctransmit=task_side_onopen{varclient_1428}
 
 // 1056:99
 [task_layer_1]
@@ -1226,7 +1226,7 @@ textfont=verdana_11pt_regular
 text=Progress: ##
 textalignh=right
 textalignv=centre
-onvarctransmit=clientscript_4002{varclient_1424}
+onvarctransmit=task_side_display_totals{varclient_1424}
 
 // 1056:107
 [outof]
@@ -1255,7 +1255,7 @@ textfont=verdana_11pt_regular
 text=##
 textalignh=centre
 textalignv=centre
-onvarctransmit=clientscript_4002{varclient_1423}
+onvarctransmit=task_side_display_totals{varclient_1423}
 
 // 1056:109
 [title_bg]
@@ -1508,8 +1508,8 @@ layer=details_layer
 hide=yes
 transmitop=1
 op1=OK
-onmouseover=clientscript_4007(0)
-onmouseleave=clientscript_4007(1)
+onmouseover=task_side_ok_hover(0)
+onmouseleave=task_side_ok_hover(1)
 onop=deltooltip(event_com)
 onmouserepeat=addtooltip(event_com, task_side:summary_tooltip, "Clear this Task.", 45, 135)
 

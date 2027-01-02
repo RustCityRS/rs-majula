@@ -25,8 +25,8 @@ while ($int1 >= 0) {
             cc_setcolour(0x678ab0);
             cc_settrans(255);
             cc_setfill(true);
-            cc_setonmouseover("clientscript_237(event_comsubid)");
-            cc_setonmouseleave("clientscript_238(event_comsubid)");
+            cc_setonmouseover("snapshot_selectname_highlight(event_comsubid)");
+            cc_setonmouseleave("snapshot_selectname_lowlight(event_comsubid)");
             cc_create(snapshot_main_v2:selected_name_layer, ^iftype_rectangle, if_getnextsubid(snapshot_main_v2:selected_name_layer));
             cc_setposition(0, calc($int2 * 14), ^setpos_abs_left, ^setpos_abs_top);
             cc_setsize(16384, 14, ^setsize_rel, ^setsize_abs);
@@ -47,7 +47,7 @@ while ($int1 >= 0) {
         if (compare(removetags(chat_gethistoryname($int1)), chat_playername_unfiltered) ! 0 & $chattype3 ! ^chattype_privatechatout & $chattype3 ! ^chattype_quickchat_private_outgoing) {
             cc_setopbase(removetags(chat_gethistoryname($int1)));
             cc_setop(1, "Report");
-            cc_setonop("ondrag_var_client(event_comsubid)");
+            cc_setonop("snapshot_selectname_select(event_comsubid)");
             cc_setcolour(^black);
         }
         cc_settextfont(p12_full);

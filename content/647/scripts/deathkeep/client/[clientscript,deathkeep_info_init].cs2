@@ -1,7 +1,7 @@
 // 1536
 [clientscript,deathkeep_info_init](component $component0)
-if_setonvartransmit($component0, "clientscript_1537{varplayer_1747}");
-if_setoninvtransmit($component0, "clientscript_1538{inv, worn, lore_bob}");
-if_setonvarcstrtransmit($component0, "clientscript_1539{varclient_1871}");
-~clientscript_4592;
-~clientscript_4597;
+if_setonvartransmit($component0, "deathkeep_info_updateboth{varplayer_1747}");
+if_setoninvtransmit($component0, "deathkeep_info_updateitems{inv, worn, lore_bob}");
+if_setonvarcstrtransmit($component0, "deathkeep_info_updatesidepanel{varclient_1871}");
+~deathkeep_info_updateitems;
+~deathkeep_info_updatesidepanel;

@@ -2,8 +2,8 @@
 [clientscript,create_no_displayname_onload]
 if_setonkey(chatdefault:input, null);
 if_setonkey(no_displayname:com_55, "clientscript_3944(event_keycode, event_keychar, false)");
-if_setonclick(no_displayname:com_60, "clientscript_3217(event_mousex, no_displayname:com_59, no_displayname:com_60, no_displayname:com_61, 16)");
+if_setonclick(no_displayname:com_60, "create_movecaret_click(event_mousex, no_displayname:com_59, no_displayname:com_60, no_displayname:com_61, 16)");
 %login_caret = 0;
 %varclient_1849 = ^string_empty;
 %create_displayname_in_progress = false;
-~clientscript_3218(no_displayname:com_59, no_displayname:com_60, no_displayname:com_61, %varclient_1849, 16);
+~create_movecaret(no_displayname:com_59, no_displayname:com_60, no_displayname:com_61, %varclient_1849, 16);

@@ -8,7 +8,7 @@ switch_int ($key2) {
         if (keyheld_shift = false) {
             return;
         }
-        ~clientscript_1553($key2, %qfc_input_caret_varc, %qfc_input_varc);
+        ~caret_movecaret_key($key2, %qfc_input_caret_varc, %qfc_input_varc);
     case ^key_backspace :
         if (string_length(%qfc_input_varc) > 0) {
             %qfc_input_varc = substring(%qfc_input_varc, 0, calc(string_length(%qfc_input_varc) - 1));

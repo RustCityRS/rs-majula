@@ -45,7 +45,7 @@ layer=topstat_lore
 graphic="topstat_fill_full,4"
 tiling=yes
 colour=0xffffffff
-onload=clientscript_815
+onload=topstat_set_rectangle_lore
 
 // 747:5
 [topstat_text_lore]
@@ -177,9 +177,9 @@ type=layer
 width=57
 height=34
 layer=main_ops
-onload=clientscript_211
-onvartransmit=clientscript_211{follower_obj}
-onvarcstrtransmit=clientscript_211{varclient_1724}
+onload=lore_spellicon_onload
+onvartransmit=lore_spellicon_onload{follower_obj}
+onvarcstrtransmit=lore_spellicon_onload{varclient_1724}
 
 // 747:18
 [details_op1]

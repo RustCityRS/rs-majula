@@ -535,9 +535,9 @@ colour=0xff991f
 type=layer
 width=512
 height=334
-onload=clientscript_2501
-onvarctransmit=clientscript_2502{mob_client_scenario}
-onvarcstrtransmit=clientscript_2504{varclient_1699}
+onload=mob_scenario_init
+onvarctransmit=mob_scenario_showmap{mob_client_scenario}
+onvarcstrtransmit=mob_scenario_text_update{varclient_1699}
 
 // 852:40
 [com_40]

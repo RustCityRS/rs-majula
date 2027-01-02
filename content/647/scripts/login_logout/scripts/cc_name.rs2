@@ -58,14 +58,14 @@ if ($result = 1) {
     ~cc_send_suggestions();
     // Keep the submitted text. Reopening the page clears it before a server varc can arrive.
     %create_displayname_in_progress = false
-    runclientscript("clientscript_3945(0, 1, 0)")
+    runclientscript("create_transmit_desired_displayname(0, 1, 0)")
     @cc_name_loop;
 }
 
 //Continue button
 [if_button,playerdesign4:continue]
 if (p_finduid(uid) = true) {
-    runclientscript("clientscript_3945(0, 1, 1)");
+    runclientscript("create_transmit_desired_displayname(0, 1, 1)");
 }
 
 // More suggestions button
@@ -88,17 +88,17 @@ if_sethide(playerdesign4:previous_suggestions, false)
 
 [if_button,playerdesign4:suggestion_1]
 if (p_finduid(uid) = true) {
-    runclientscript("clientscript_3945(1, 1, 0)")
+    runclientscript("create_transmit_desired_displayname(1, 1, 0)")
 }
 
 [if_button,playerdesign4:suggestion_2]
 if (p_finduid(uid) = true) {
-    runclientscript("clientscript_3945(2, 1, 0)")
+    runclientscript("create_transmit_desired_displayname(2, 1, 0)")
 }
 
 [if_button,playerdesign4:suggestion_3]
 if (p_finduid(uid) = true) {
-    runclientscript("clientscript_3945(3, 1, 0)")
+    runclientscript("create_transmit_desired_displayname(3, 1, 0)")
 }
 
 

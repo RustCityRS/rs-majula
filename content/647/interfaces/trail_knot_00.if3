@@ -299,8 +299,8 @@ textalignv=centre
 colour=0xcccccc
 transmitop=10
 op10=      
-onmouseover=clientscript_3629(trail_knot_00:hiddenrunes, event_com, ^white)
-onmouseleave=clientscript_3630(trail_knot_00:hiddenrunes, event_com, 0xcccccc)
+onmouseover=trail_show_hiddenrunes(trail_knot_00:hiddenrunes, event_com, ^white)
+onmouseleave=trail_hide_hiddenrunes(trail_knot_00:hiddenrunes, event_com, 0xcccccc)
 
 // 1002:23
 [unlock_layer]
@@ -760,7 +760,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=  
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:54
 [rune_1_01]
@@ -775,7 +775,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=  
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:55
 [track0_shade1]
@@ -944,7 +944,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=     
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:67
 [rune_0_00]
@@ -959,7 +959,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10= 
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:68
 [rune_0_01]
@@ -974,7 +974,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10= 
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:69
 [rune_0_02]
@@ -989,7 +989,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=  
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:70
 [rune_0_03]
@@ -1004,7 +1004,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=  
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:71
 [rune_0_04]
@@ -1019,7 +1019,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=  
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:72
 [rune_0_05]
@@ -1034,7 +1034,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=    
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:73
 [rune_0_06]
@@ -1049,7 +1049,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=  
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:74
 [rune_0_07]
@@ -1064,7 +1064,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=    
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:75
 [track0_14]
@@ -1093,7 +1093,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=     
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:77
 [rune_0_14]
@@ -1108,7 +1108,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=     
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:78
 [com_78]
@@ -1221,7 +1221,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=   
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:86
 [rune_2_01]
@@ -1236,7 +1236,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=   
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:87
 [track2_shade1]
@@ -1293,7 +1293,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=      
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:91
 [rune_1_09]
@@ -1308,7 +1308,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=     
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:92
 [com_92]
@@ -1463,7 +1463,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=      
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:103
 [rune_2_06]
@@ -1478,7 +1478,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=    
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:104
 [track2_shade]
@@ -1535,7 +1535,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=     
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:108
 [rune_0_11]
@@ -1550,7 +1550,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=    
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:109
 [rune_0_12]
@@ -1565,7 +1565,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=     
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:110
 [track1_4]
@@ -1622,7 +1622,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=     
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:114
 [rune_0_09]
@@ -1637,7 +1637,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=    
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:115
 [track1_shade2]
@@ -1694,7 +1694,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=   
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:119
 [rune_1_03]
@@ -1709,7 +1709,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=   
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:120
 [rune_1_04]
@@ -1724,7 +1724,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=   
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:121
 [rune_1_05]
@@ -1739,7 +1739,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=     
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:122
 [rune_1_06]
@@ -1754,7 +1754,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=   
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:123
 [rune_1_07]
@@ -1769,7 +1769,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=     
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:124
 [rune_1_10]
@@ -1784,7 +1784,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=      
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:125
 [rune_1_11]
@@ -1799,7 +1799,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=     
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:126
 [rune_1_12]
@@ -1814,7 +1814,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=      
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:127
 [rune_1_13]
@@ -1829,7 +1829,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=      
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:128
 [rune_1_14]
@@ -1844,7 +1844,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=      
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:129
 [rune_1_15]
@@ -1859,7 +1859,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=      
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:130
 [rune_2_02]
@@ -1874,7 +1874,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=    
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:131
 [rune_2_03]
@@ -1889,7 +1889,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=    
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:132
 [rune_2_04]
@@ -1904,7 +1904,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=    
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:133
 [rune_2_07]
@@ -1919,7 +1919,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=      
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:134
 [rune_2_08]
@@ -1934,7 +1934,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=       
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:135
 [rune_2_09]
@@ -1949,7 +1949,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=      
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:136
 [rune_2_10]
@@ -1964,7 +1964,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=       
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:137
 [rune_2_11]
@@ -1979,7 +1979,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=      
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:138
 [rune_2_12]
@@ -1994,7 +1994,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=       
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:139
 [rune_2_13]
@@ -2009,7 +2009,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=       
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:140
 [rune_2_14]
@@ -2024,7 +2024,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=       
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:141
 [rune_2_15]
@@ -2039,7 +2039,7 @@ modelangle=512,1024,0
 modelzoom=825
 transmitop=10
 op10=       
-onload=clientscript_3631(event_com)
+onload=trail_knot_storepos(event_com)
 
 // 1002:142
 [hiddenrunes]

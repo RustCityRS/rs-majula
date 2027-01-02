@@ -545,7 +545,7 @@ textshadow=yes
 colour=0xc4b074
 transmitop=10
 op10= 
-onvartransmit=clientscript_753{lore_npc_stats}
+onvartransmit=lore_pet_stat_update{lore_npc_stats}
 
 // 662:46
 [size_percent]
@@ -883,7 +883,7 @@ width=190
 height=261
 layer=lore_bounding_box
 hide=yes
-onvartransmit=clientscript_753{lore_npc_stats}
+onvartransmit=lore_pet_stat_update{lore_npc_stats}
 
 // 662:72
 [lore_familairs]
@@ -908,9 +908,9 @@ y=26
 width=32
 height=36
 layer=lore_familairs
-onload=clientscript_211
-onvartransmit=clientscript_211{follower_obj}
-onvarcstrtransmit=clientscript_211{varclient_1724}
+onload=lore_spellicon_onload
+onvartransmit=lore_spellicon_onload{follower_obj}
+onvarcstrtransmit=lore_spellicon_onload{varclient_1724}
 
 // 662:75
 [lore_bounding_box]
