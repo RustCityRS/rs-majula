@@ -90,17 +90,17 @@ while ($int26 < $int27) {
         cc_setsize($int22, $int23, ^setsize_abs, ^setsize_abs);
         switch_int ($int34) {
             case 0 :
-                $int35 = %varclansetting_178;
+                $int35 = %clan_permissions_recruit_canleadrcw;
             case 1 :
-                $int35 = %varclansetting_179;
+                $int35 = %clan_permissions_corporal_canleadrcw;
             case 2 :
-                $int35 = %varclansetting_180;
+                $int35 = %clan_permissions_sergeant_canleadrcw;
             case 3 :
-                $int35 = %varclansetting_181;
+                $int35 = %clan_permissions_lieutenant_canleadrcw;
             case 4 :
-                $int35 = %varclansetting_182;
+                $int35 = %clan_permissions_captain_canleadrcw;
             case 5 :
-                $int35 = %varclansetting_183;
+                $int35 = %clan_permissions_general_canleadrcw;
         }
         if ($int35 = 1 | $int34 >= 100) {
             cc_setgraphic("aif_clan_rank_icons,11");
